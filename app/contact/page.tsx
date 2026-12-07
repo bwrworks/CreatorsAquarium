@@ -8,7 +8,7 @@ import { generateBreadcrumbSchema, BASE_URL } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Contact Creators Aquarium Bengaluru | Book Service & WhatsApp",
   description:
-    "Request upfront aquarium maintenance quotations, schedule on-site tank diagnostics, or message Creators Aquarium directly on WhatsApp in Bengaluru. Call +91 91082 84157.",
+    "Request upfront aquarium setup or maintenance quotations, schedule on-site tank diagnostics, or message Creators Aquarium directly on WhatsApp in Bengaluru. Call +91 92063 36482.",
   keywords: [
     "contact aquarium cleaner Bangalore",
     "book fish tank service Bengaluru",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     description:
       "Request an upfront service quotation, schedule an on-site tank assessment, or message our team directly on WhatsApp.",
     url: `${BASE_URL}/contact`,
-    images: [`${BASE_URL}/images/hero.jpg`],
+    images: [`${BASE_URL}/images/scapes/moss-mountain-planted-aquascape.jpg`],
   },
 };
 
@@ -38,7 +38,8 @@ export default function ContactPage() {
     "@context": "https://schema.org",
     "@type": "ContactPage",
     name: "Contact Creators Aquarium Bengaluru",
-    description: "Contact information, booking form, phone, and WhatsApp communication channels for Creators Aquarium in Bengaluru.",
+    description:
+      "Contact information, booking form, phone, and WhatsApp communication channels for Creators Aquarium in Bengaluru.",
     url: `${BASE_URL}/contact`,
     mainEntity: {
       "@type": "LocalBusiness",
@@ -72,39 +73,39 @@ export default function ContactPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsJsonLd) }}
       />
-      <div className="bg-[#050505] text-[#F4F4EF] py-16 sm:py-24 w-full">
-        <div className="w-full max-w-[1750px] mx-auto px-4 sm:px-8 lg:px-14 space-y-16">
+      <div className="bg-[#F8FAF8] text-[#0F172A] py-14 sm:py-20 w-full">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
           {/* Header */}
-          <div className="max-w-4xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#101310] border border-[#242824] text-[11px] font-bold uppercase tracking-[0.14em] text-[#8BCF32]">
-              DIRECT CONTACT & BOOKINGS
+          <div className="max-w-3xl space-y-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[11px] font-bold uppercase tracking-[0.14em] text-[#065F46]">
+              DIRECT CONTACT &amp; BOOKINGS
             </div>
-            <h1 className="text-3xl sm:text-5xl font-serif text-[#F4F4EF] tracking-tight font-bold">
+            <h1 className="text-3xl sm:text-5xl font-serif text-[#0F172A] tracking-tight font-bold">
               Contact Creators Aquarium
             </h1>
-            <p className="text-sm sm:text-base text-[#A3A69F] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
               Request an upfront service quotation, schedule an on-site tank assessment, or message our team directly on WhatsApp.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             {/* Left Column: Direct Info & Coverage */}
-            <div className="lg:col-span-5 space-y-8">
-              <div className="p-8 sm:p-10 rounded-xl bg-[#0A0C0A] border border-[#242824] space-y-6 shadow-2xl">
-                <h2 className="text-2xl font-serif text-[#F4F4EF] font-bold">
+            <div className="lg:col-span-5 space-y-6">
+              <div className="p-7 sm:p-8 rounded-2xl bg-white border border-[#DCE4DF] space-y-6 shadow-xs">
+                <h2 className="text-2xl font-serif text-[#0F172A] font-bold">
                   Direct Contact Channels
                 </h2>
 
-                <div className="space-y-5 text-xs sm:text-sm text-[#A3A69F]">
+                <div className="space-y-5 text-xs sm:text-sm text-[#475569]">
                   <div className="flex items-start gap-3.5">
-                    <Phone className="w-5 h-5 text-[#8BCF32] flex-shrink-0 mt-0.5" />
+                    <Phone className="w-5 h-5 text-[#15803D] flex-shrink-0 mt-0.5" />
                     <div>
-                      <span className="block text-[10px] text-[#70756D] uppercase tracking-wider font-semibold">
+                      <span className="block text-[10px] text-[#64748B] uppercase tracking-wider font-semibold">
                         Direct Telephone
                       </span>
                       <a
                         href={`tel:${BRAND.phone.replace(/\s+/g, "")}`}
-                        className="text-base font-bold text-[#F4F4EF] hover:text-[#8BCF32] transition-colors"
+                        className="text-base font-bold text-[#0F172A] hover:text-[#15803D] transition-colors"
                       >
                         {BRAND.phoneDisplay}
                       </a>
@@ -112,31 +113,31 @@ export default function ContactPage() {
                   </div>
 
                   <div className="flex items-start gap-3.5">
-                    <MessageCircle className="w-5 h-5 text-[#8BCF32] flex-shrink-0 mt-0.5" />
+                    <MessageCircle className="w-5 h-5 text-[#15803D] flex-shrink-0 mt-0.5" />
                     <div>
-                      <span className="block text-[10px] text-[#70756D] uppercase tracking-wider font-semibold">
+                      <span className="block text-[10px] text-[#64748B] uppercase tracking-wider font-semibold">
                         WhatsApp Dispatch
                       </span>
                       <a
                         href={getWhatsAppUrl()}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-base font-bold text-[#8BCF32] hover:text-[#B4E35A] transition-colors"
+                        className="text-base font-bold text-[#15803D] hover:text-[#166534] transition-colors"
                       >
-                        +91 {BRAND.whatsappNumber} (Direct Chat)
+                        {BRAND.phoneDisplay} (Direct Chat)
                       </a>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-3.5">
-                    <Mail className="w-5 h-5 text-[#8BCF32] flex-shrink-0 mt-0.5" />
+                    <Mail className="w-5 h-5 text-[#0284C7] flex-shrink-0 mt-0.5" />
                     <div>
-                      <span className="block text-[10px] text-[#70756D] uppercase tracking-wider font-semibold">
+                      <span className="block text-[10px] text-[#64748B] uppercase tracking-wider font-semibold">
                         Email Inquiries
                       </span>
                       <a
                         href={`mailto:${BRAND.email}`}
-                        className="font-medium text-[#F4F4EF] hover:text-[#8BCF32] transition-colors"
+                        className="font-medium text-[#0F172A] hover:text-[#15803D] transition-colors"
                       >
                         {BRAND.email}
                       </a>
@@ -144,34 +145,41 @@ export default function ContactPage() {
                   </div>
 
                   <div className="flex items-start gap-3.5">
-                    <Clock className="w-5 h-5 text-[#8BCF32] flex-shrink-0 mt-0.5" />
+                    <Clock className="w-5 h-5 text-[#0284C7] flex-shrink-0 mt-0.5" />
                     <div>
-                      <span className="block text-[10px] text-[#70756D] uppercase tracking-wider font-semibold">
+                      <span className="block text-[10px] text-[#64748B] uppercase tracking-wider font-semibold">
                         Operating Hours
                       </span>
-                      <span className="text-[#F4F4EF] font-medium">{BRAND.hours}</span>
+                      <span className="text-[#0F172A] font-medium">{BRAND.hours}</span>
                     </div>
                   </div>
                 </div>
               </div>
 
               {/* Bengaluru Locality Coverage */}
-              <div className="p-6 rounded-xl bg-[#0A0C0A] border border-[#242824] space-y-2">
+              <div className="p-6 sm:p-7 rounded-2xl bg-white border border-[#DCE4DF] space-y-3 shadow-xs">
                 <div className="flex items-center gap-2">
-                  <MapPin className="w-4 h-4 text-[#8BCF32]" />
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#F4F4EF]">
+                  <MapPin className="w-4 h-4 text-[#15803D]" />
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#0F172A]">
                     Bengaluru Service Coverage
                   </h3>
                 </div>
-                <p className="text-xs text-[#A3A69F] leading-relaxed">
-                  Active visits across Indiranagar, Koramangala, Whitefield, HSR Layout, JP Nagar, and all central & suburban Bengaluru neighborhoods.
-                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {BENGALURU_LOCALITIES.filter((l) => l !== "Other Bengaluru Area").map((loc) => (
+                    <span
+                      key={loc}
+                      className="px-2.5 py-1 rounded-md bg-[#F8FAF8] border border-[#DCE4DF] text-[11px] font-medium text-[#475569]"
+                    >
+                      {loc}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
 
             {/* Right Column: Quote Intake Form */}
             <div className="lg:col-span-7">
-              <div className="p-8 sm:p-10 rounded-xl bg-[#0A0C0A] border border-[#242824] shadow-2xl">
+              <div className="p-7 sm:p-10 rounded-2xl bg-white border border-[#DCE4DF] shadow-md">
                 <ContactForm />
               </div>
             </div>

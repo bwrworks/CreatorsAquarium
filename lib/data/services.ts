@@ -55,7 +55,7 @@ export const SERVICES: ServiceItem[] = [
     category: "Planted",
     startingPrice: "₹1,499 / visit",
     priceNote: "Starting from. Final pricing depends on tank size, plant density and CO2 system complexity.",
-    image: "/images/service-planted.jpg",
+    image: "/images/scapes/moss-mountain-planted-aquascape.jpg",
     shortDescription:
       "Specialist botanical maintenance for Nature Aquariums: plant trimming, CO2 system calibration, liquid fertilization balance, and precision algae control.",
     fullDescription:

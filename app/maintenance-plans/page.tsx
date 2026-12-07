@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import { CheckCircle2, MessageCircle, Phone, ShieldCheck } from "lucide-react";
+import { CheckCircle2, MessageCircle, Phone } from "lucide-react";
 import { MAINTENANCE_PLANS } from "@/lib/data/plans";
 import { BRAND, getWhatsAppUrl } from "@/lib/constants";
 import { OpenQuoteModalButton } from "@/components/ui/OpenQuoteModalButton";
@@ -69,133 +69,145 @@ export default function MaintenancePlansPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsJsonLd) }}
       />
-      <div className="bg-[#050505] text-[#F4F4EF] py-16 sm:py-24 w-full">
-      <div className="w-full max-w-[1750px] mx-auto px-4 sm:px-8 lg:px-14 space-y-16">
-        {/* Header */}
-        <div className="max-w-4xl space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#101310] border border-[#242824] text-[11px] font-bold uppercase tracking-[0.14em] text-[#8BCF32]">
-            RECURRING CARE
-          </div>
-          <h1 className="text-3xl sm:text-5xl font-serif text-[#F4F4EF] tracking-tight font-bold">
-            Monthly Aquarium Maintenance Plans
-          </h1>
-          <p className="text-sm sm:text-base text-[#A3A69F] leading-relaxed">
-            Predictable, scheduled aquatic care tailored for Bengaluru homes, offices, and commercial establishments. Flexible monthly plans with itemized upfront quotes and zero forced online checkout.
-          </p>
-        </div>
-
-        {/* Plan Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {MAINTENANCE_PLANS.map((plan) => (
-            <div
-              key={plan.id}
-              className={`rounded-xl bg-[#0A0C0A] border p-7 flex flex-col justify-between shadow-2xl transition-all ${
-                plan.isRecommended || plan.isPopular
-                  ? "border-[#8BCF32] ring-1 ring-[#8BCF32]/40"
-                  : "border-[#242824] hover:border-[#353D35]"
-              }`}
-            >
-              <div className="space-y-4">
-                {(plan.isRecommended || plan.isPopular) && (
-                  <span className="inline-block px-3 py-1 rounded-md bg-[#8BCF32] text-[#050505] text-[10px] font-bold uppercase tracking-wider">
-                    Recommended
-                  </span>
-                )}
-
-                <div>
-                  <h3 className="text-xl font-serif text-[#F4F4EF] font-bold">
-                    {plan.name}
-                  </h3>
-                  <p className="text-[11px] text-[#70756D] mt-0.5 font-medium">
-                    {plan.cadence}
-                  </p>
-                </div>
-
-                <div className="pt-2 border-t border-[#242824]">
-                  <div className="flex items-baseline gap-1">
-                    <span className="text-3xl font-bold text-[#8BCF32]">
-                      {plan.priceMonthly}
-                    </span>
-                    <span className="text-xs text-[#70756D]">/ month</span>
-                  </div>
-                  <span className="block text-[10px] text-[#A3A69F] mt-1">
-                    {plan.targetTank}
-                  </span>
-                </div>
-
-                <ul className="space-y-2.5 pt-4 border-t border-[#242824] text-xs text-[#A3A69F]">
-                  {plan.features.map((feat, i) => (
-                    <li key={i} className="flex items-start gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#8BCF32] flex-shrink-0 mt-0.5" />
-                      <span>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="pt-6 space-y-3">
-                <OpenQuoteModalButton
-                  defaultService={`AMC Plan: ${plan.name}`}
-                  className={`w-full py-3 rounded-md text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
-                    plan.isRecommended || plan.isPopular
-                      ? "bg-[#8BCF32] text-[#050505] hover:bg-[#B4E35A]"
-                      : "bg-[#101310] text-[#F4F4EF] hover:bg-[#151915] border border-[#242824] hover:border-[#8BCF32]/50"
-                  }`}
-                >
-                  Discuss This Plan
-                </OpenQuoteModalButton>
-                <span className="block text-center text-[10px] text-[#70756D]">
-                  Starting from · Upfront quote before start
-                </span>
-              </div>
+      <div className="bg-[#F8FAF8] text-[#0F172A] py-14 sm:py-20 w-full">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-14">
+          {/* Header */}
+          <div className="max-w-3xl space-y-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[11px] font-bold uppercase tracking-[0.14em] text-[#065F46]">
+              RECURRING AMC CARE
             </div>
-          ))}
-        </div>
-
-        {/* Guarantee & Direct Action */}
-        <div className="p-8 sm:p-12 rounded-xl bg-[#0A0C0A] border border-[#242824] text-center space-y-6">
-          <div className="space-y-2 max-w-xl mx-auto">
-            <h2 className="text-2xl sm:text-3xl font-serif text-[#F4F4EF] font-bold">
-              Predictable Monthly Care
-            </h2>
-            <p className="text-xs sm:text-sm text-[#A3A69F] leading-relaxed">
-              Flexible plans with transparent pricing. Final scope confirmed before start. Cancel or pause anytime with simple notice.
+            <h1 className="text-3xl sm:text-5xl font-serif text-[#0F172A] tracking-tight font-bold">
+              Monthly Aquarium Maintenance Plans
+            </h1>
+            <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
+              Predictable, scheduled aquatic care tailored for Bengaluru homes, clinics, and corporate offices. Upfront scope confirmation with zero forced online checkout.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <OpenQuoteModalButton
-              defaultService="Monthly AMC Consultation"
-              className="px-7 py-3.5 rounded-md bg-[#8BCF32] hover:bg-[#B4E35A] text-[#050505] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer shadow-[0_2px_12px_rgba(139,207,50,0.2)]"
-            >
-              Discuss Plan Options
-            </OpenQuoteModalButton>
+          {/* Plan Cards Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {MAINTENANCE_PLANS.map((plan) => {
+              const isHighlighted = plan.isRecommended || plan.isPopular;
+              return (
+                <div
+                  key={plan.id}
+                  className={`rounded-2xl bg-white border p-7 flex flex-col justify-between transition-all ${
+                    isHighlighted
+                      ? "border-[#15803D] ring-2 ring-[#15803D]/15 shadow-lg"
+                      : "border-[#DCE4DF] hover:border-[#B8C7BE] shadow-xs"
+                  }`}
+                >
+                  <div className="space-y-4">
+                    {isHighlighted && (
+                      <span className="inline-block px-3 py-1 rounded-md bg-[#15803D] text-white text-[10px] font-bold uppercase tracking-wider">
+                        Most Popular
+                      </span>
+                    )}
 
-            <a
-              href={getWhatsAppUrl("Hi Creators Aquarium, I'd like to discuss a monthly care plan for my tank in Bengaluru.")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-7 py-3.5 rounded-md bg-[#101310] border border-[#242824] hover:border-[#8BCF32]/60 text-xs font-bold uppercase tracking-wider text-[#F4F4EF] flex items-center gap-2 shadow-xs transition-colors"
-            >
-              <MessageCircle className="w-4 h-4 text-[#8BCF32]" />
-              <span>WhatsApp Us</span>
-            </a>
+                    <div>
+                      <h2 className="text-xl font-serif text-[#0F172A] font-bold">
+                        {plan.name}
+                      </h2>
+                      <p className="text-[11px] text-[#0284C7] mt-0.5 font-semibold">
+                        {plan.cadence}
+                      </p>
+                    </div>
 
-            <a
-              href={`tel:${BRAND.phone.replace(/\s+/g, "")}`}
-              className="px-6 py-3.5 rounded-md bg-[#101310] border border-[#242824] text-xs font-bold uppercase tracking-wider text-[#F4F4EF] hover:text-[#8BCF32] flex items-center gap-2 transition-colors"
-            >
-              <Phone className="w-4 h-4 text-[#8BCF32]" />
-              <span>Call: {BRAND.phoneDisplay}</span>
-            </a>
+                    <div className="pt-3 border-t border-[#EFF4F1]">
+                      <div className="flex items-baseline gap-1">
+                        <span className="text-3xl font-bold text-[#0F172A]">
+                          {plan.priceMonthly}
+                        </span>
+                        <span className="text-xs text-[#64748B]">/ month</span>
+                      </div>
+                      <span className="block text-[11px] text-[#475569] mt-1">
+                        {plan.targetTank}
+                      </span>
+                    </div>
+
+                    <ul className="space-y-2.5 pt-4 border-t border-[#EFF4F1] text-xs text-[#475569]">
+                      {plan.features.map((feat, i) => (
+                        <li key={i} className="flex items-start gap-2">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#15803D] flex-shrink-0 mt-0.5" />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="pt-6 space-y-2.5">
+                    <OpenQuoteModalButton
+                      defaultService={`AMC Plan: ${plan.name}`}
+                      tankType={
+                        plan.id === "planted"
+                          ? "Planted"
+                          : plan.id === "marine"
+                            ? "Marine Fish-Only"
+                            : "Freshwater"
+                      }
+                      className={`w-full py-3 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+                        isHighlighted
+                          ? "bg-[#15803D] text-white hover:bg-[#166534]"
+                          : "bg-[#F8FAF8] text-[#0F172A] hover:bg-[#EFF4F1] border border-[#DCE4DF]"
+                      }`}
+                    >
+                      Discuss This Plan
+                    </OpenQuoteModalButton>
+                    <span className="block text-center text-[10px] text-[#64748B]">
+                      Starting from · Upfront quote before start
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
           </div>
 
-          <p className="text-[11px] text-[#70756D]">
-            Have an oversized or corporate display? Custom SLAs available.
-          </p>
+          {/* Direct Action Banner */}
+          <div className="p-8 sm:p-12 rounded-2xl bg-[#0B1F2A] text-white text-center space-y-6">
+            <div className="space-y-2 max-w-xl mx-auto">
+              <h2 className="text-2xl sm:text-3xl font-serif font-bold">
+                Predictable Monthly Care
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Flexible plans with transparent pricing. Final scope confirmed before start. Pause or adjust anytime with simple notice.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <OpenQuoteModalButton
+                defaultService="Monthly AMC Consultation"
+                className="px-7 py-3.5 rounded-lg bg-[#15803D] hover:bg-[#16A34A] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+              >
+                Discuss Plan Options
+              </OpenQuoteModalButton>
+
+              <a
+                href={getWhatsAppUrl(
+                  "Hi Creators Aquarium, I'd like to discuss a monthly care plan for my tank in Bengaluru."
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-7 py-3.5 rounded-lg bg-white text-[#0F172A] hover:bg-slate-100 text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-colors"
+              >
+                <MessageCircle className="w-4 h-4 text-[#15803D]" />
+                <span>WhatsApp Us</span>
+              </a>
+
+              <a
+                href={`tel:${BRAND.phone.replace(/\s+/g, "")}`}
+                className="px-6 py-3.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-bold uppercase tracking-wider text-white hover:text-[#4ADE80] flex items-center gap-2 transition-colors"
+              >
+                <Phone className="w-4 h-4 text-[#4ADE80]" />
+                <span>Call: {BRAND.phoneDisplay}</span>
+              </a>
+            </div>
+
+            <p className="text-[11px] text-slate-400">
+              Have an oversized or corporate display? Custom weekly SLAs available.
+            </p>
+          </div>
         </div>
       </div>
-    </div>
     </>
   );
 }

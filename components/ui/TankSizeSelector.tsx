@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowRight, CheckCircle2, MessageCircle, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2, MessageCircle } from "lucide-react";
 import { TANK_SIZES, TankSizeOption } from "@/lib/data/setup";
 import { useQuoteModal } from "@/components/context/QuoteModalContext";
 import { getWhatsAppUrl } from "@/lib/constants";
@@ -16,9 +16,9 @@ export function TankSizeSelector() {
   const whatsappMessage = `Hi Creators Aquarium, I would like to discuss a custom ${currentSize.size} (${currentSize.label}) aquarium setup in Bengaluru.`;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-7">
       {/* Selector Tabs Strip */}
-      <div className="flex flex-wrap items-center justify-center gap-2 p-1.5 rounded-xl bg-[#0A0C0A] border border-[#242824] max-w-4xl mx-auto shadow-inner">
+      <div className="flex flex-wrap items-center justify-center gap-2 p-2 rounded-xl bg-white border border-[#DCE4DF] max-w-3xl mx-auto shadow-xs">
         {TANK_SIZES.map((s) => {
           const isSelected = s.id === selectedSizeId;
           return (
@@ -26,10 +26,10 @@ export function TankSizeSelector() {
               key={s.id}
               type="button"
               onClick={() => setSelectedSizeId(s.id)}
-              className={`px-4 sm:px-6 py-2.5 rounded-lg text-xs font-bold tracking-wider uppercase transition-all duration-200 cursor-pointer ${
+              className={`px-4 sm:px-5 py-2.5 rounded-lg text-xs font-bold tracking-wider uppercase transition-all duration-200 cursor-pointer ${
                 isSelected
-                  ? "bg-[#8BCF32] text-[#050505] shadow-[0_2px_12px_rgba(139,207,50,0.25)] font-extrabold"
-                  : "text-[#A3A69F] hover:text-[#F4F4EF] hover:bg-[#151915]"
+                  ? "bg-[#15803D] text-white shadow-sm"
+                  : "text-[#475569] hover:text-[#0F172A] hover:bg-[#EFF4F1]"
               }`}
             >
               {s.size}
@@ -39,82 +39,78 @@ export function TankSizeSelector() {
       </div>
 
       {/* Selected Size Card */}
-      <div className="rounded-2xl bg-[#0A0C0A] border border-[#242824] p-6 sm:p-10 shadow-2xl relative overflow-hidden max-w-5xl mx-auto">
-        <div className="absolute top-0 right-0 w-80 h-80 rounded-full bg-[radial-gradient(circle,rgba(139,207,50,0.08)_0%,transparent_70%)] blur-2xl pointer-events-none" />
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+      <div className="rounded-2xl bg-white border border-[#DCE4DF] p-6 sm:p-10 shadow-md relative overflow-hidden max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Left Details */}
           <div className="lg:col-span-8 space-y-4">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="px-3 py-1 rounded-md bg-[#101310] border border-[#242824] text-[11px] font-mono font-bold text-[#8BCF32] uppercase">
+              <span className="px-3 py-1 rounded-md bg-[#ECFDF5] border border-[#A7F3D0] text-[11px] font-mono font-bold text-[#15803D] uppercase">
                 {currentSize.size} DISPLAY
               </span>
-              <span className="text-xs text-[#70756D] font-medium">
+              <span className="text-xs text-[#64748B] font-medium">
                 {currentSize.label}
               </span>
             </div>
 
-            <h3 className="text-2xl sm:text-3xl font-serif text-[#F4F4EF] font-bold">
+            <h3 className="text-2xl sm:text-3xl font-serif text-[#0F172A] font-bold">
               {currentSize.label} Configuration
             </h3>
 
             <div className="space-y-1">
-              <span className="text-[10px] uppercase font-bold tracking-[0.14em] text-[#70756D]">
-                Typical Environment
+              <span className="text-[10px] uppercase font-bold tracking-[0.14em] text-[#64748B]">
+                Ideal Placement
               </span>
-              <p className="text-xs sm:text-sm text-[#A3A69F] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
                 {currentSize.typicalUse}
               </p>
             </div>
 
-            <div className="space-y-1.5 pt-2">
-              <span className="text-[10px] uppercase font-bold tracking-[0.14em] text-[#70756D]">
+            <div className="space-y-1.5 pt-1">
+              <span className="text-[10px] uppercase font-bold tracking-[0.14em] text-[#64748B]">
                 Compatible Setup Types
               </span>
               <div className="flex flex-wrap gap-2">
                 {currentSize.suitableTypes.map((type) => (
                   <span
                     key={type}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#151915] border border-[#242824] text-xs text-[#F4F4EF] font-medium"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#F8FAF8] border border-[#DCE4DF] text-xs text-[#0F172A] font-medium"
                   >
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#8BCF32]" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#15803D]" />
                     <span>{type}</span>
                   </span>
                 ))}
               </div>
             </div>
 
-            <div className="space-y-1 pt-2">
-              <span className="text-[10px] uppercase font-bold tracking-[0.14em] text-[#70756D]">
+            <div className="space-y-1 pt-1">
+              <span className="text-[10px] uppercase font-bold tracking-[0.14em] text-[#64748B]">
                 Example Engineering Scope
               </span>
-              <p className="text-xs sm:text-sm text-[#A3A69F] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
                 {currentSize.exampleConfig}
               </p>
             </div>
           </div>
 
           {/* Right Action Column */}
-          <div className="lg:col-span-4 rounded-xl bg-[#101310] border border-[#242824] p-6 text-center space-y-4 flex flex-col justify-between">
+          <div className="lg:col-span-4 rounded-xl bg-[#F8FAF8] border border-[#DCE4DF] p-6 text-center space-y-4 flex flex-col justify-between">
             <div className="space-y-2">
-              <span className="text-[10px] uppercase font-bold tracking-[0.14em] text-[#8BCF32] block">
+              <span className="text-[10px] uppercase font-bold tracking-[0.14em] text-[#0284C7] block">
                 Turnkey Pricing
               </span>
-              <span className="text-2xl sm:text-3xl font-serif font-bold text-[#F4F4EF] block">
+              <span className="text-2xl sm:text-3xl font-serif font-bold text-[#0F172A] block">
                 Custom Quote
               </span>
-              <p className="text-[11px] text-[#70756D] leading-tight">
-                Itemized proposal based on your room dimensions, preferred cabinet finish, and livestock specifications.
+              <p className="text-[11px] text-[#64748B] leading-relaxed">
+                Itemized proposal based on room dimensions, cabinet finish, and livestock vision.
               </p>
             </div>
 
-            <div className="space-y-2.5 pt-2">
+            <div className="space-y-2.5 pt-1">
               <button
                 type="button"
-                onClick={() =>
-                  openQuoteModal("NEW SETUP", currentSize.size)
-                }
-                className="w-full py-3.5 px-4 rounded-md bg-[#8BCF32] hover:bg-[#B4E35A] active:bg-[#638F24] text-[#050505] text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-[0_2px_12px_rgba(139,207,50,0.2)]"
+                onClick={() => openQuoteModal("NEW SETUP", undefined, currentSize.size)}
+                className="w-full py-3.5 px-4 rounded-lg bg-[#15803D] hover:bg-[#166534] text-white text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-sm"
               >
                 <span>Request a Quote</span>
                 <ArrowRight className="w-4 h-4" />
@@ -124,9 +120,9 @@ export function TankSizeSelector() {
                 href={getWhatsAppUrl(whatsappMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3 px-4 rounded-md bg-[#0A0C0A] hover:bg-[#151915] border border-[#242824] hover:border-[#8BCF32]/60 text-xs font-bold uppercase tracking-wider text-[#F4F4EF] flex items-center justify-center gap-2 transition-colors shadow-xs"
+                className="w-full py-3 px-4 rounded-lg bg-white hover:bg-[#EFF4F1] border border-[#DCE4DF] text-xs font-bold uppercase tracking-wider text-[#0F172A] flex items-center justify-center gap-2 transition-colors"
               >
-                <MessageCircle className="w-4 h-4 text-[#8BCF32]" />
+                <MessageCircle className="w-4 h-4 text-[#15803D]" />
                 <span>WhatsApp Us</span>
               </a>
             </div>

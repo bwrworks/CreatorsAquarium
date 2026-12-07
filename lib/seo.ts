@@ -1,6 +1,6 @@
 import { BRAND, BENGALURU_LOCALITIES } from "./constants";
 
-export const BASE_URL = "https://creatorsaquarium.com";
+export const BASE_URL = "https://www.creatorsaquarium.com";
 
 export interface ServiceSchemaProps {
   name: string;

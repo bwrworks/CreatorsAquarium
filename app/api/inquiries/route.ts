@@ -9,9 +9,17 @@ export async function POST(request: Request) {
 
     const { name, phone, locality } = data;
 
-    if (!name || !phone || !locality) {
+    if (!name?.trim() || !phone?.trim() || !locality?.trim()) {
       return NextResponse.json(
         { error: "Missing required fields (name, phone, locality)" },
+        { status: 400 }
+      );
+    }
+
+    const digits = phone.replace(/\D/g, "");
+    if (digits.length < 10) {
+      return NextResponse.json(
+        { error: "Please provide a valid 10-digit WhatsApp or phone number" },
         { status: 400 }
       );
     }

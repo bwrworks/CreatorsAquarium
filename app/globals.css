@@ -1,35 +1,36 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg-base: #050505;
-  --color-bg-soft: #0A0C0A;
-  --color-surface: #101310;
-  --color-surface-elevated: #151915;
-  
-  --color-brand-green: #8BCF32;
-  --color-brand-green-light: #B4E35A;
-  --color-brand-green-dark: #638F24;
-  
-  --color-text-primary: #F4F4EF;
-  --color-text-secondary: #A3A69F;
-  --color-text-muted: #70756D;
-  
-  --color-border-subtle: #242824;
-  --color-border-hover: #353D35;
+  --color-bg-base: #F8FAF8;
+  --color-bg-soft: #EFF4F1;
+  --color-surface: #FFFFFF;
+  --color-surface-elevated: #F3F7F5;
+  --color-ocean-dark: #0B1F2A;
+
+  --color-brand-green: #15803D;
+  --color-brand-green-light: #16A34A;
+  --color-brand-green-dark: #14532D;
+  --color-brand-ocean: #0284C7;
+
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748B;
+
+  --color-border-subtle: #DCE4DF;
+  --color-border-hover: #B8C7BE;
 }
 
 :root {
-  --background: #050505;
-  --background-soft: #0A0C0A;
-  --surface: #101310;
-  --surface-elevated: #151915;
-  --brand-green: #8BCF32;
-  --brand-green-light: #B4E35A;
-  --brand-green-dark: #638F24;
-  --text-primary: #F4F4EF;
-  --text-secondary: #A3A69F;
-  --text-muted: #70756D;
-  --border: #242824;
+  --background: #F8FAF8;
+  --background-soft: #EFF4F1;
+  --surface: #FFFFFF;
+  --ocean-dark: #0B1F2A;
+  --brand-green: #15803D;
+  --brand-ocean: #0284C7;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --border: #DCE4DF;
 }
 
 * {
@@ -38,74 +39,37 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #050505;
-  color: #F4F4EF;
-  color-scheme: dark;
+  background-color: #F8FAF8;
+  color: #0F172A;
+  color-scheme: light;
 }
 
 body {
-  background-color: #050505;
-  color: #F4F4EF;
+  background-color: #F8FAF8;
+  color: #0F172A;
   font-family: var(--font-sans), sans-serif;
   overflow-x: hidden;
-  selection-background-color: #8BCF32;
-  selection-color: #050505;
 }
 
 ::selection {
-  background-color: #8BCF32;
-  color: #050505;
+  background-color: #15803D;
+  color: #FFFFFF;
 }
 
-/* Custom scrollbar */
+/* Custom subtle scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0A0C0A;
+  background: #EFF4F1;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #242824;
+  background: #C2D0C8;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #353D35;
-}
-
-/* Logo Loader Animations */
-@keyframes logoPulse {
-  0%, 100% {
-    transform: scale(1);
-    filter: drop-shadow(0 0 16px rgba(139, 207, 50, 0.25)) drop-shadow(0 0 32px rgba(0, 163, 255, 0.15));
-  }
-  50% {
-    transform: scale(1.03);
-    filter: drop-shadow(0 0 28px rgba(139, 207, 50, 0.45)) drop-shadow(0 0 48px rgba(0, 163, 255, 0.25));
-  }
-}
-
-@keyframes progressShimmer {
-  0% {
-    width: 0%;
-    margin-left: 0%;
-  }
-  50% {
-    width: 65%;
-    margin-left: 20%;
-  }
-  100% {
-    width: 100%;
-    margin-left: 0%;
-  }
-}
-
-.animate-logo-pulse {
-  animation: logoPulse 2.2s ease-in-out infinite;
-}
-
-.animate-progress-shimmer {
-  animation: progressShimmer 1.5s ease-in-out infinite;
+  background: #94A89C;
 }

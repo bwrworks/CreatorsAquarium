@@ -5,9 +5,9 @@ import { GalleryGrid } from "@/components/ui/GalleryGrid";
 import { generateBreadcrumbSchema, BASE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Aquarium Inspirations & Gallery Bengaluru | Creators Aquarium",
+  title: "Aquarium Gallery & Client Scapes Bengaluru",
   description:
-    "Explore our aquascaping standards, nature aquarium designs, planted layouts, and technical configurations crafted for homes and offices across Bengaluru.",
+    "Explore real client aquascapes, planted nature layouts, biotope tanks, and custom installations crafted by Creators Aquarium across Bengaluru.",
   keywords: [
     "aquarium gallery Bangalore",
     "planted aquarium designs Bengaluru",
@@ -19,11 +19,11 @@ export const metadata: Metadata = {
     canonical: `${BASE_URL}/gallery`,
   },
   openGraph: {
-    title: "Aquarium Inspirations & Scapes Bengaluru | Creators Aquarium",
+    title: "Aquarium Gallery & Client Scapes Bengaluru | Creators Aquarium",
     description:
-      "Explore our aquascaping standards, water management approach, and technical configurations in Bengaluru.",
+      "Real client planted aquascapes, biotope tanks, and technical setups across Bengaluru.",
     url: `${BASE_URL}/gallery`,
-    images: [`${BASE_URL}/images/hero.jpg`],
+    images: [`${BASE_URL}/images/scapes/moss-mountain-planted-aquascape.jpg`],
   },
 };
 
@@ -36,8 +36,9 @@ export default function GalleryPage() {
   const galleryJsonLd = {
     "@context": "https://schema.org",
     "@type": "ImageGallery",
-    name: "Creators Aquarium Inspirations Bengaluru",
-    description: "Photographic gallery of aquarium setups, planted biotopes, and technical maintenance work in Bengaluru.",
+    name: "Creators Aquarium Client Scapes & Inspirations Bengaluru",
+    description:
+      "Photographic gallery of custom aquarium setups, planted biotopes, and technical maintenance work in Bengaluru.",
     url: `${BASE_URL}/gallery`,
     image: GALLERY_ITEMS.map((item) => ({
       "@type": "ImageObject",
@@ -57,27 +58,25 @@ export default function GalleryPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsJsonLd) }}
       />
-      <div className="bg-[#050505] text-[#F4F4EF] py-16 sm:py-24 w-full">
-        <div className="w-full max-w-[1750px] mx-auto px-4 sm:px-8 lg:px-14 space-y-12">
+      <div className="bg-[#F8FAF8] text-[#0F172A] py-14 sm:py-20 w-full">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-10">
           {/* Header */}
-          <div className="max-w-4xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#101310] border border-[#242824] text-[11px] font-bold uppercase tracking-[0.14em] text-[#8BCF32]">
-              OUR APPROACH & INSPIRATIONS
+          <div className="max-w-3xl space-y-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[11px] font-bold uppercase tracking-[0.14em] text-[#065F46]">
+              PORTFOLIO &amp; INSPIRATIONS
             </div>
-            <h1 className="text-3xl sm:text-5xl font-serif text-[#F4F4EF] tracking-tight font-bold">
-              Aquarium Inspirations
+            <h1 className="text-3xl sm:text-5xl font-serif text-[#0F172A] tracking-tight font-bold">
+              Client Scapes &amp; Setup Gallery
             </h1>
-            <p className="text-sm sm:text-base text-[#A3A69F] leading-relaxed">
-              Explore our aquascaping standards, water management approach, and technical configurations designed for homes and corporate spaces across Bengaluru.
+            <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
+              Browse real custom aquariums, planted nature scapes, freshwater biotopes, and maintenance restorations built for Bengaluru homes and offices.
             </p>
           </div>
 
-          {/* Interactive Gallery with Client Filters */}
           <GalleryGrid items={GALLERY_ITEMS} />
 
-          {/* Gallery Integrity Notice */}
-          <div className="p-6 rounded-xl bg-[#0A0C0A] border border-[#242824] text-center text-xs text-[#70756D]">
-            Creators Aquarium is dedicated to authentic craftsmanship and technical transparency. Case studies featuring detailed photographic client documentation will be added as scheduled residential and commercial projects complete.
+          <div className="p-6 rounded-xl bg-white border border-[#DCE4DF] text-center text-xs text-[#64748B]">
+            Photos labeled <strong className="text-[#15803D]">Client Build</strong> showcase actual customer aquariums designed, hardscaped, or maintained by Creators Aquarium.
           </div>
         </div>
       </div>

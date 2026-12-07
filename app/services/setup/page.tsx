@@ -61,23 +61,23 @@ export default function SetupServicePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsJsonLd) }}
       />
 
-      <div className="bg-[#050505] text-[#F4F4EF] py-16 sm:py-24 w-full">
-        <div className="w-full max-w-[1750px] mx-auto px-4 sm:px-8 lg:px-14 space-y-16">
+      <div className="bg-[#F8FAF8] text-[#0F172A] py-14 sm:py-20 w-full">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-14">
           {/* Header */}
-          <div className="max-w-4xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#101310] border border-[#242824] text-[11px] font-bold uppercase tracking-[0.14em] text-[#8BCF32]">
+          <div className="max-w-3xl space-y-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[11px] font-bold uppercase tracking-[0.14em] text-[#065F46]">
               TURNKEY INSTALLATION
             </div>
-            <h1 className="text-3xl sm:text-5xl font-serif text-[#F4F4EF] tracking-tight font-bold">
-              Aquarium Setup & Commissioning
+            <h1 className="text-3xl sm:text-5xl font-serif text-[#0F172A] tracking-tight font-bold">
+              Aquarium Setup &amp; Commissioning
             </h1>
-            <p className="text-sm sm:text-base text-[#A3A69F] leading-relaxed max-w-2xl">
+            <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
               Custom aquarium installation, precision plumbing, structural stand leveling, soil stratification, and initial biological commissioning across Bengaluru residences and offices.
             </p>
           </div>
 
           {/* Hero Image */}
-          <div className="relative aspect-[16/8] w-full rounded-xl overflow-hidden border border-[#242824] bg-[#0A0C0A] shadow-2xl">
+          <div className="relative aspect-[16/8] w-full rounded-2xl overflow-hidden border border-[#DCE4DF] bg-[#0B1F2A] shadow-lg">
             <Image
               src={service.image}
               alt="Custom aquarium installation with plumbing manifold in Bengaluru"
@@ -86,73 +86,79 @@ export default function SetupServicePage() {
               className="object-cover"
               priority
             />
-            <div className="absolute bottom-4 left-4 px-4 py-2 rounded-md bg-[#050505]/85 backdrop-blur-md border border-[#242824] text-xs text-[#8BCF32] font-mono font-bold shadow-xs">
+            <div className="absolute bottom-4 left-4 px-4 py-2 rounded-lg bg-white/95 backdrop-blur-sm border border-[#DCE4DF] text-xs text-[#15803D] font-mono font-bold shadow-xs">
               Setup labour from ₹2,999
             </div>
           </div>
 
           {/* Pricing Tiers for Setup Labour */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="p-8 rounded-xl bg-[#0A0C0A] border border-[#242824] space-y-3">
-              <span className="text-[10px] uppercase font-bold tracking-wider text-[#70756D]">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="p-7 rounded-2xl bg-white border border-[#DCE4DF] space-y-3 shadow-xs">
+              <span className="text-[10px] uppercase font-bold tracking-wider text-[#64748B]">
                 Freshwater Community
               </span>
-              <h2 className="text-xl font-serif text-[#F4F4EF] font-bold">Freshwater Setup</h2>
-              <div className="text-2xl font-bold text-[#8BCF32]">from ₹2,999 <span className="text-xs text-[#70756D] font-normal">labour</span></div>
-              <p className="text-xs sm:text-sm text-[#A3A69F] leading-relaxed">
+              <h2 className="text-xl font-serif text-[#0F172A] font-bold">Freshwater Setup</h2>
+              <div className="text-2xl font-bold text-[#15803D]">
+                from ₹2,999 <span className="text-xs text-[#64748B] font-normal">labour</span>
+              </div>
+              <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
                 Cabinet leveling, filtration assembly, river gravel hardscaping, water conditioning, and biological seeding.
               </p>
             </div>
 
-            <div className="p-8 rounded-xl bg-[#0A0C0A] border border-[#242824] space-y-3">
-              <span className="text-[10px] uppercase font-bold tracking-wider text-[#8BCF32]">
+            <div className="p-7 rounded-2xl bg-white border border-[#15803D]/50 space-y-3 shadow-xs">
+              <span className="text-[10px] uppercase font-bold tracking-wider text-[#15803D]">
                 Nature Aquascape
               </span>
-              <h2 className="text-xl font-serif text-[#F4F4EF] font-bold">Planted Tank Setup</h2>
-              <div className="text-2xl font-bold text-[#8BCF32]">from ₹6,999 <span className="text-xs text-[#70756D] font-normal">labour</span></div>
-              <p className="text-xs sm:text-sm text-[#A3A69F] leading-relaxed">
-                Aquasoil grading, stone/wood hardscaping, in vitro plant tissue planting, CO2 regulator tuning, and lighting calibration.
+              <h2 className="text-xl font-serif text-[#0F172A] font-bold">Planted Tank Setup</h2>
+              <div className="text-2xl font-bold text-[#15803D]">
+                from ₹6,999 <span className="text-xs text-[#64748B] font-normal">labour</span>
+              </div>
+              <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                Aquasoil grading, stone/wood hardscaping, aquatic planting, CO₂ regulator tuning, and lighting calibration.
               </p>
             </div>
 
-            <div className="p-8 rounded-xl bg-[#0A0C0A] border border-[#242824] space-y-3">
-              <span className="text-[10px] uppercase font-bold tracking-wider text-[#8BCF32]">
+            <div className="p-7 rounded-2xl bg-white border border-[#DCE4DF] space-y-3 shadow-xs">
+              <span className="text-[10px] uppercase font-bold tracking-wider text-[#0284C7]">
                 Saltwater Fish-Only
               </span>
-              <h2 className="text-xl font-serif text-[#F4F4EF] font-bold">Marine Setup</h2>
-              <div className="text-2xl font-bold text-[#8BCF32]">from ₹12,999 <span className="text-xs text-[#70756D] font-normal">labour</span></div>
-              <p className="text-xs sm:text-sm text-[#A3A69F] leading-relaxed">
+              <h2 className="text-xl font-serif text-[#0F172A] font-bold">Marine Setup</h2>
+              <div className="text-2xl font-bold text-[#15803D]">
+                from ₹12,999 <span className="text-xs text-[#64748B] font-normal">labour</span>
+              </div>
+              <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
                 Sump plumbing, skimmer commissioning, optical salinity calibration, macro rock structure bonding, and cycle establishment.
               </p>
             </div>
           </div>
 
           {/* Inclusions & Exclusions */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="p-8 rounded-xl bg-[#0A0C0A] border border-[#242824] shadow-xl space-y-4">
-              <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-[#F4F4EF] flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#8BCF32]" />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="p-8 rounded-2xl bg-white border border-[#DCE4DF] shadow-xs space-y-4">
+              <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-[#0F172A] flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-[#15803D]" />
                 Installation Scope Included
               </h3>
-              <ul className="space-y-2.5 text-xs sm:text-sm text-[#A3A69F]">
+              <ul className="space-y-2.5 text-xs sm:text-sm text-[#475569]">
                 {service.inclusions.map((item, i) => (
                   <li key={i} className="flex items-start gap-2">
-                    <span className="text-[#8BCF32] mt-0.5 font-bold">•</span>
+                    <span className="text-[#15803D] mt-0.5 font-bold">•</span>
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="p-8 rounded-xl bg-[#0A0C0A] border border-[#242824] shadow-xl space-y-4">
-              <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-[#70756D] flex items-center gap-2">
-                <XCircle className="w-4 h-4 text-[#70756D]" />
+            <div className="p-8 rounded-2xl bg-white border border-[#DCE4DF] shadow-xs space-y-4">
+              <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-[#64748B] flex items-center gap-2">
+                <XCircle className="w-4 h-4 text-[#64748B]" />
                 Not Included in Labour Fee
               </h3>
-              <ul className="space-y-2.5 text-xs sm:text-sm text-[#70756D]">
+              <ul className="space-y-2.5 text-xs sm:text-sm text-[#64748B]">
                 {service.exclusions.map((item, i) => (
                   <li key={i} className="flex items-start gap-2">
-                    <span className="text-[#353D35] mt-0.5">•</span>
+                    <span className="text-[#94A3B8] mt-0.5">•</span>
                     <span>{item}</span>
                   </li>
                 ))}
@@ -161,43 +167,45 @@ export default function SetupServicePage() {
           </div>
 
           {/* CTAs */}
-          <div className="p-10 rounded-xl bg-[#0A0C0A] border border-[#242824] text-center space-y-6">
-            <h2 className="text-2xl sm:text-3xl font-serif text-[#F4F4EF] font-bold">
+          <div className="p-10 rounded-2xl bg-[#0B1F2A] text-white text-center space-y-6">
+            <h2 className="text-2xl sm:text-3xl font-serif font-bold">
               Plan Your Aquarium Installation
             </h2>
-            <p className="text-xs sm:text-sm text-[#A3A69F] max-w-md mx-auto">
+            <p className="text-xs sm:text-sm text-slate-300 max-w-md mx-auto">
               Discuss dimensions, aesthetic styles, and equipment options. We formulate a turnkey roadmap for your space.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4">
               <OpenQuoteModalButton
                 service="AQUARIUM SETUP & INSTALLATION"
-                className="px-7 py-3.5 rounded-md bg-[#8BCF32] hover:bg-[#B4E35A] text-[#050505] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer shadow-[0_2px_12px_rgba(139,207,50,0.2)]"
+                className="px-7 py-3.5 rounded-lg bg-[#15803D] hover:bg-[#16A34A] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
               >
                 Request Setup Consultation
               </OpenQuoteModalButton>
 
               <a
-                href={getWhatsAppUrl("Hi Creators Aquarium, I'm planning a new aquarium setup in Bengaluru and would like consultation.")}
+                href={getWhatsAppUrl(
+                  "Hi Creators Aquarium, I'm planning a new aquarium setup in Bengaluru and would like consultation."
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-7 py-3.5 rounded-md bg-[#101310] border border-[#242824] hover:border-[#8BCF32]/60 text-xs font-bold uppercase tracking-wider text-[#F4F4EF] flex items-center gap-2 shadow-xs transition-colors"
+                className="px-7 py-3.5 rounded-lg bg-white text-[#0F172A] hover:bg-slate-100 text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-colors"
               >
-                <MessageCircle className="w-4 h-4 text-[#8BCF32]" />
+                <MessageCircle className="w-4 h-4 text-[#15803D]" />
                 <span>WhatsApp Us</span>
               </a>
 
               <a
                 href={`tel:${BRAND.phone.replace(/\s+/g, "")}`}
-                className="px-6 py-3.5 rounded-md bg-[#101310] border border-[#242824] text-xs font-bold uppercase tracking-wider text-[#F4F4EF] hover:text-[#8BCF32] flex items-center gap-2 transition-colors"
+                className="px-6 py-3.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-bold uppercase tracking-wider text-white hover:text-[#4ADE80] flex items-center gap-2 transition-colors"
               >
-                <Phone className="w-4 h-4 text-[#8BCF32]" />
+                <Phone className="w-4 h-4 text-[#4ADE80]" />
                 <span>Call: {BRAND.phoneDisplay}</span>
               </a>
             </div>
 
-            <div className="text-[11px] text-[#70756D] pt-2">
-              Starting from. Final pricing depends on tank size, condition and service scope.
+            <div className="text-[11px] text-slate-400 pt-1">
+              Starting from. Final pricing depends on tank size, materials, and equipment specification.
             </div>
           </div>
         </div>

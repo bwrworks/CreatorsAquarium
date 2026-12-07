@@ -9,7 +9,7 @@ import { generateBreadcrumbSchema, BASE_URL } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "About Creators Aquarium Bengaluru | Professional Aquatic Care",
   description:
-    "Learn about Creators Aquarium: Bengaluru's premier aquarium maintenance and aquascaping team dedicated to biological balance, transparent pricing, and digital service reports.",
+    "Learn about Creators Aquarium: Bengaluru's aquarium setup and maintenance team dedicated to biological balance, transparent pricing, and digital service reports.",
   keywords: [
     "about Creators Aquarium Bangalore",
     "aquarium maintenance team Bengaluru",
@@ -42,12 +42,12 @@ export default function AboutPage() {
     },
     {
       title: "Surgical Tool Hygiene",
-      desc: "Our technicians use precision curved stainless-steel tools, felt scrubbers, and clean siphons to prevent glass scratches and cross-contamination.",
+      desc: "Our technicians use curved stainless-steel tools, felt scrubbers, and clean siphons to prevent glass scratches and cross-contamination.",
       icon: Wrench,
     },
     {
       title: "Ethical Livestock & Water Standards",
-      desc: "We prioritize biological livestock welfare, healthy freshwater communities, and pristine fish-only marine systems with natural rock hardscaping.",
+      desc: "We prioritize livestock welfare, healthy freshwater communities, and fish-only marine systems with natural rock hardscaping.",
       icon: ShieldCheck,
     },
   ];
@@ -87,65 +87,70 @@ export default function AboutPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsJsonLd) }}
       />
-      <div className="bg-[#050505] text-[#F4F4EF] py-16 sm:py-24 w-full">
-        <div className="w-full max-w-[1750px] mx-auto px-4 sm:px-8 lg:px-14 space-y-20">
+      <div className="bg-[#F8FAF8] text-[#0F172A] py-14 sm:py-20 w-full">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-16">
           {/* Header */}
-          <div className="max-w-4xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#101310] border border-[#242824] text-[11px] font-bold uppercase tracking-[0.14em] text-[#8BCF32]">
+          <div className="max-w-3xl space-y-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[11px] font-bold uppercase tracking-[0.14em] text-[#065F46]">
               OUR STANDARDS
             </div>
-            <h1 className="text-3xl sm:text-5xl font-serif text-[#F4F4EF] tracking-tight font-bold">
+            <h1 className="text-3xl sm:text-5xl font-serif text-[#0F172A] tracking-tight font-bold">
               About Creators Aquarium
             </h1>
-            <p className="text-sm sm:text-base text-[#A3A69F] leading-relaxed max-w-2xl">
-              Born from a desire to bring disciplined technical competence, transparent pricing, and high-end botanical aquascaping to Bengaluru homes and businesses.
+            <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
+              Born from a desire to bring disciplined technical competence, transparent pricing, and calm botanical aquascaping to Bengaluru homes and businesses.
             </p>
           </div>
 
           {/* Brand Mission Story */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            <div className="space-y-4 text-xs sm:text-sm text-[#A3A69F] leading-relaxed">
-              <h2 className="text-2xl sm:text-3xl font-serif text-[#F4F4EF] font-bold">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+            <div className="space-y-4 text-sm text-[#475569] leading-relaxed">
+              <h2 className="text-2xl sm:text-3xl font-serif text-[#0F172A] font-bold">
                 &ldquo;Beautiful aquariums are designed thoughtfully and maintained with discipline.&rdquo;
               </h2>
               <p>
                 In Bengaluru, aquarium owners frequently encounter informal cleaners who scrub glass with abrasive pads and crash biological stability.
               </p>
               <p>
-                <strong className="text-[#F4F4EF]">Creators Aquarium</strong> brings disciplined craftsmanship to aquatic living spaces. We design, source, build, and install custom aquariums from 1 ft to 6 ft, then provide dependable ongoing care with documented reports after every visit.
+                <strong className="text-[#0F172A]">Creators Aquarium</strong> brings disciplined craftsmanship to aquatic living spaces. We design, source, build, and install custom aquariums from 1 ft to 6 ft, then provide dependable ongoing care with documented reports after every visit.
               </p>
             </div>
 
-            <div className="relative aspect-[4/3] rounded-xl overflow-hidden border border-[#242824] bg-[#0A0C0A] shadow-2xl">
+            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-[#DCE4DF] bg-[#0B1F2A] shadow-lg">
               <Image
                 src="/images/routine-aquarium-care.jpg"
                 alt="Creators Aquarium technician meticulously maintaining a nature aquascape"
                 fill
-                sizes="(max-width: 768px) 100vw, 700px"
+                sizes="(max-width: 768px) 100vw, 640px"
                 className="object-cover"
               />
             </div>
           </div>
 
           {/* 4 Pillars of Excellence */}
-          <div className="space-y-8 pt-8 border-t border-[#242824]">
+          <div className="space-y-8 pt-10 border-t border-[#DCE4DF]">
             <div className="text-center max-w-2xl mx-auto">
-              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8BCF32]">
+              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0284C7]">
                 OPERATIONAL INTEGRITY
               </span>
-              <h2 className="text-2xl sm:text-4xl font-serif text-[#F4F4EF] mt-1 font-bold">
+              <h2 className="text-2xl sm:text-4xl font-serif text-[#0F172A] mt-1 font-bold">
                 How We Protect Your Ecosystem
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {standards.map((s, idx) => (
-                <div key={idx} className="p-7 rounded-xl bg-[#0A0C0A] border border-[#242824] shadow-xl space-y-3">
-                  <s.icon className="w-6 h-6 text-[#8BCF32]" />
-                  <h3 className="text-base font-serif text-[#F4F4EF] font-bold">
+                <div
+                  key={idx}
+                  className="p-6 rounded-2xl bg-white border border-[#DCE4DF] shadow-xs space-y-3"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] flex items-center justify-center text-[#15803D]">
+                    <s.icon className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-base font-serif text-[#0F172A] font-bold">
                     {s.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#A3A69F] leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
                     {s.desc}
                   </p>
                 </div>
@@ -154,37 +159,39 @@ export default function AboutPage() {
           </div>
 
           {/* CTA */}
-          <div className="p-10 rounded-xl bg-[#0A0C0A] border border-[#242824] text-center space-y-6">
-            <h2 className="text-2xl sm:text-3xl font-serif text-[#F4F4EF] font-bold">
+          <div className="p-10 rounded-2xl bg-[#0B1F2A] text-white text-center space-y-6">
+            <h2 className="text-2xl sm:text-3xl font-serif font-bold">
               Experience the Creators Difference
             </h2>
-            <p className="text-xs sm:text-sm text-[#A3A69F] max-w-md mx-auto">
+            <p className="text-xs sm:text-sm text-slate-300 max-w-md mx-auto">
               Get in touch with our team for an upfront assessment of your aquarium.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4">
               <OpenQuoteModalButton
                 defaultService="About Page Consultation"
-                className="px-7 py-3.5 rounded-md bg-[#8BCF32] hover:bg-[#B4E35A] text-[#050505] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer shadow-[0_2px_12px_rgba(139,207,50,0.2)]"
+                className="px-7 py-3.5 rounded-lg bg-[#15803D] hover:bg-[#16A34A] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
               >
                 Request a Service Quote
               </OpenQuoteModalButton>
 
               <a
-                href={getWhatsAppUrl("Hi Creators Aquarium, I'd like to learn more about your aquarium maintenance services in Bengaluru.")}
+                href={getWhatsAppUrl(
+                  "Hi Creators Aquarium, I'd like to learn more about your aquarium maintenance services in Bengaluru."
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-7 py-3.5 rounded-md bg-[#101310] border border-[#242824] hover:border-[#8BCF32]/60 text-xs font-bold uppercase tracking-wider text-[#F4F4EF] flex items-center gap-2 shadow-xs transition-colors"
+                className="px-7 py-3.5 rounded-lg bg-white text-[#0F172A] hover:bg-slate-100 text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-colors"
               >
-                <MessageCircle className="w-4 h-4 text-[#8BCF32]" />
+                <MessageCircle className="w-4 h-4 text-[#15803D]" />
                 <span>WhatsApp Us</span>
               </a>
 
               <a
                 href={`tel:${BRAND.phone.replace(/\s+/g, "")}`}
-                className="px-6 py-3.5 rounded-md bg-[#101310] border border-[#242824] text-xs font-bold uppercase tracking-wider text-[#F4F4EF] hover:text-[#8BCF32] flex items-center gap-2 transition-colors"
+                className="px-6 py-3.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-bold uppercase tracking-wider text-white hover:text-[#4ADE80] flex items-center gap-2 transition-colors"
               >
-                <Phone className="w-4 h-4 text-[#8BCF32]" />
+                <Phone className="w-4 h-4 text-[#4ADE80]" />
                 <span>Call: {BRAND.phoneDisplay}</span>
               </a>
             </div>

@@ -29,8 +29,18 @@ export interface InquiryPayload {
   budgetRange?: string;
   tankCondition?: string;
   serviceCadence?: string;
+  preferredTime?: string;
   notes?: string;
   source?: string;
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 function buildHtmlTemplate(data: InquiryPayload, isFallbackNotice = false): string {
@@ -54,6 +64,7 @@ function buildHtmlTemplate(data: InquiryPayload, isFallbackNotice = false): stri
     ["Budget Guidance", data.budgetRange],
     ["Current Condition", data.tankCondition],
     ["Cadence / Frequency", data.serviceCadence],
+    ["Preferred Contact Time", data.preferredTime],
     ["Customer Notes", data.notes],
     ["Inquiry Source", data.source || "Website Form"],
     ["Timestamp (IST)", new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })],
@@ -64,11 +75,11 @@ function buildHtmlTemplate(data: InquiryPayload, isFallbackNotice = false): stri
     .map(
       ([label, val]) => `
       <tr>
-        <td style="padding: 10px 14px; font-size: 12px; color: #8F9489; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid #1C201C; width: 35%; font-weight: 600;">
-          ${label}
+        <td style="padding: 10px 14px; font-size: 12px; color: #64748B; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid #E2E8F0; width: 35%; font-weight: 600;">
+          ${escapeHtml(label)}
         </td>
-        <td style="padding: 10px 14px; font-size: 14px; color: #F4F4EF; border-bottom: 1px solid #1C201C; font-weight: 500;">
-          ${val}
+        <td style="padding: 10px 14px; font-size: 14px; color: #0F172A; border-bottom: 1px solid #E2E8F0; font-weight: 500;">
+          ${escapeHtml(val || "")}
         </td>
       </tr>`
     )
@@ -76,10 +87,17 @@ function buildHtmlTemplate(data: InquiryPayload, isFallbackNotice = false): stri
 
   const fallbackBanner = isFallbackNotice
     ? `
-    <div style="background-color: #1A1A12; border: 1px solid #786C20; border-radius: 8px; padding: 12px 16px; margin-bottom: 20px; font-size: 12px; color: #E8D98C; line-height: 1.5;">
-      <strong>Domain Setup Note:</strong> This alert was delivered via the Resend onboarding sandbox. To have outbound emails send natively from <code>contact@creatorsaquarium.com</code>, verify <code>creatorsaquarium.com</code> in your <a href="https://resend.com/domains" style="color: #8BCF32; text-decoration: underline;">Resend Domains</a> dashboard.
+    <div style="background-color: #FEFCE8; border: 1px solid #FDE047; border-radius: 8px; padding: 12px 16px; margin-bottom: 20px; font-size: 12px; color: #854D0E; line-height: 1.5;">
+      <strong>Domain Setup Note:</strong> This alert was delivered via the Resend onboarding sandbox. To send natively from <code>contact@creatorsaquarium.com</code>, verify <code>creatorsaquarium.com</code> in your <a href="https://resend.com/domains" style="color: #15803D; text-decoration: underline;">Resend Domains</a> dashboard.
     </div>`
     : "";
+
+  const safeName = escapeHtml(data.name);
+  const safeLocality = escapeHtml(data.locality);
+  const safeService = escapeHtml(
+    data.service || (data.mode === "setup" ? "New Turnkey Setup Consultation" : "Aquarium Maintenance")
+  );
+  const safeTankSize = escapeHtml(data.tankSize || "Custom Size");
 
   return `
 <!DOCTYPE html>
@@ -88,19 +106,19 @@ function buildHtmlTemplate(data: InquiryPayload, isFallbackNotice = false): stri
   <meta charset="UTF-8">
   <title>New Inquiry - Creators Aquarium</title>
 </head>
-<body style="margin: 0; padding: 24px; background-color: #050605; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #F4F4EF;">
-  <div style="max-width: 620px; margin: 0 auto; background-color: #0E110E; border: 1px solid #242924; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+<body style="margin: 0; padding: 24px; background-color: #F8FAF8; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #0F172A;">
+  <div style="max-width: 620px; margin: 0 auto; background-color: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(15,23,42,0.08);">
     
     <!-- Header -->
-    <div style="background: linear-gradient(180deg, #151A15 0%, #0E110E 100%); padding: 28px 24px 20px; border-bottom: 1px solid #242924;">
-      <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.15em; color: #8BCF32; text-transform: uppercase; margin-bottom: 6px;">
+    <div style="background-color: #0B1F2A; padding: 28px 24px 20px;">
+      <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.15em; color: #4ADE80; text-transform: uppercase; margin-bottom: 6px;">
         CREATORS AQUARIUM · NEW INQUIRY ALERT
       </div>
-      <h1 style="margin: 0; font-size: 22px; font-weight: 700; color: #F4F4EF; letter-spacing: -0.01em;">
-        ${data.name} · ${data.locality}
+      <h1 style="margin: 0; font-size: 22px; font-weight: 700; color: #FFFFFF; letter-spacing: -0.01em;">
+        ${safeName} · ${safeLocality}
       </h1>
-      <p style="margin: 6px 0 0; font-size: 13px; color: #A3A69F;">
-        ${data.service || (data.mode === "setup" ? "New Turnkey Setup Consultation" : "Aquarium Maintenance")} · ${data.tankSize || "Custom Size"}
+      <p style="margin: 6px 0 0; font-size: 13px; color: #CBD5E1;">
+        ${safeService} · ${safeTankSize}
       </p>
     </div>
 
@@ -109,27 +127,27 @@ function buildHtmlTemplate(data: InquiryPayload, isFallbackNotice = false): stri
       ${fallbackBanner}
 
       <!-- Action Buttons -->
-      <div style="margin-bottom: 24px; display: flex; gap: 12px;">
-        <a href="${waReplyUrl}" style="display: inline-block; background-color: #8BCF32; color: #050505; text-decoration: none; padding: 12px 20px; border-radius: 6px; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; text-align: center; margin-right: 10px;">
-          💬 Reply via WhatsApp
+      <div style="margin-bottom: 24px;">
+        <a href="${waReplyUrl}" style="display: inline-block; background-color: #15803D; color: #FFFFFF; text-decoration: none; padding: 12px 20px; border-radius: 6px; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; text-align: center; margin-right: 10px;">
+          Reply via WhatsApp
         </a>
-        <a href="tel:${cleanPhone}" style="display: inline-block; background-color: #171C17; color: #F4F4EF; border: 1px solid #2E362E; text-decoration: none; padding: 12px 18px; border-radius: 6px; font-weight: 600; font-size: 12px; text-align: center;">
-          📞 Call Customer
+        <a href="tel:${escapeHtml(cleanPhone)}" style="display: inline-block; background-color: #F1F5F9; color: #0F172A; border: 1px solid #CBD5E1; text-decoration: none; padding: 12px 18px; border-radius: 6px; font-weight: 600; font-size: 12px; text-align: center;">
+          Call Customer
         </a>
       </div>
 
       <!-- Detail Table -->
-      <table style="width: 100%; border-collapse: collapse; background-color: #090B09; border-radius: 8px; overflow: hidden; border: 1px solid #1C201C;">
+      <table style="width: 100%; border-collapse: collapse; background-color: #FFFFFF; border-radius: 8px; overflow: hidden; border: 1px solid #E2E8F0;">
         <tbody>
           ${rowsHtml}
         </tbody>
       </table>
 
       <!-- Footer Note -->
-      <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #1C201C; font-size: 11px; color: #70756D; line-height: 1.6;">
+      <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #E2E8F0; font-size: 11px; color: #64748B; line-height: 1.6;">
         <p style="margin: 0;">
-          This inquiry was received from <a href="https://creatorsaquarium.com" style="color: #8BCF32; text-decoration: none;">creatorsaquarium.com</a>.
-          Reply directly to this email to reach <strong>${REPLY_TO_EMAIL}</strong>.
+          This inquiry was received from <a href="https://creatorsaquarium.com" style="color: #0284C7; text-decoration: none;">creatorsaquarium.com</a>.
+          Reply directly to this email to reach <strong>${escapeHtml(REPLY_TO_EMAIL)}</strong>.
         </p>
       </div>
     </div>

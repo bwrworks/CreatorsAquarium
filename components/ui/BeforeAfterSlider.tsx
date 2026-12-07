@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef, useCallback } from "react";
+import React, { useState, useRef, useCallback, useEffect } from "react";
 import Image from "next/image";
 
 interface BeforeAfterSliderProps {
@@ -28,12 +28,21 @@ export function BeforeAfterSlider({
     setSliderPos(percent);
   }, []);
 
-  const onMouseDown = () => {
-    isDragging.current = true;
-  };
+  useEffect(() => {
+    const stopDragging = () => {
+      isDragging.current = false;
+    };
+    window.addEventListener("mouseup", stopDragging);
+    window.addEventListener("touchend", stopDragging);
+    return () => {
+      window.removeEventListener("mouseup", stopDragging);
+      window.removeEventListener("touchend", stopDragging);
+    };
+  }, []);
 
-  const onMouseUp = () => {
-    isDragging.current = false;
+  const onMouseDown = (e: React.MouseEvent) => {
+    isDragging.current = true;
+    handleMove(e.clientX);
   };
 
   const onMouseMove = (e: React.MouseEvent) => {
@@ -42,36 +51,50 @@ export function BeforeAfterSlider({
     }
   };
 
+  const onTouchStart = (e: React.TouchEvent) => {
+    isDragging.current = true;
+    handleMove(e.touches[0].clientX);
+  };
+
   const onTouchMove = (e: React.TouchEvent) => {
     handleMove(e.touches[0].clientX);
   };
 
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      setSliderPos((prev) => Math.max(5, prev - 5));
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      setSliderPos((prev) => Math.min(95, prev + 5));
+    }
+  };
+
   return (
-    <div className="w-full max-w-[1750px] mx-auto">
+    <div className="w-full max-w-5xl mx-auto">
       <div
         ref={containerRef}
+        onMouseDown={onMouseDown}
         onMouseMove={onMouseMove}
-        onMouseUp={onMouseUp}
-        onMouseLeave={onMouseUp}
+        onTouchStart={onTouchStart}
         onTouchMove={onTouchMove}
-        className="relative aspect-video w-full overflow-hidden rounded-xl border border-[#242824] select-none bg-[#050505] cursor-ew-resize shadow-2xl"
+        className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[#DCE4DF] select-none bg-[#0B1F2A] cursor-ew-resize shadow-lg"
       >
-        {/* AFTER Image (Full background) */}
+        {/* AFTER Image */}
         <div className="absolute inset-0">
           <Image
             src={afterImage}
             alt={afterAlt}
             fill
-            sizes="(max-width: 1750px) 100vw, 1750px"
+            sizes="(max-width: 1024px) 100vw, 1024px"
             className="object-cover"
-            priority
           />
-          <div className="absolute top-4 right-4 z-10 px-3.5 py-1.5 rounded-md bg-[#050505]/85 backdrop-blur-md border border-[#8BCF32]/50 text-[11px] font-bold tracking-wider uppercase text-[#8BCF32] shadow-sm">
-            Example Transformation · After Creators Care
+          <div className="absolute top-3.5 right-3.5 z-10 px-3 py-1.5 rounded-lg bg-white/95 backdrop-blur-sm border border-[#A7F3D0] text-[11px] font-bold tracking-wide uppercase text-[#15803D] shadow-sm">
+            After Creators Care
           </div>
         </div>
 
-        {/* BEFORE Image (Clipped overlay using clipPath) */}
+        {/* BEFORE Image */}
         <div
           className="absolute inset-0"
           style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
@@ -80,34 +103,38 @@ export function BeforeAfterSlider({
             src={beforeImage}
             alt={beforeAlt}
             fill
-            sizes="(max-width: 1750px) 100vw, 1750px"
+            sizes="(max-width: 1024px) 100vw, 1024px"
             className="object-cover pointer-events-none"
-            priority
           />
-          <div className="absolute top-4 left-4 z-10 px-3.5 py-1.5 rounded-md bg-[#050505]/85 backdrop-blur-md border border-[#242824] text-[11px] font-bold tracking-wider uppercase text-[#A3A69F] shadow-sm">
+          <div className="absolute top-3.5 left-3.5 z-10 px-3 py-1.5 rounded-lg bg-[#0B1F2A]/90 backdrop-blur-sm border border-slate-700 text-[11px] font-bold tracking-wide uppercase text-white shadow-sm">
             Before Maintenance
           </div>
         </div>
 
-        {/* Split Divider Line & Handle */}
+        {/* Divider Line & Accessible Handle */}
         <div
-          className="absolute top-0 bottom-0 w-[3px] bg-[#8BCF32] z-20 cursor-ew-resize flex items-center justify-center pointer-events-none shadow-[0_0_12px_rgba(139,207,50,0.5)]"
+          className="absolute top-0 bottom-0 w-[3px] bg-white z-20 flex items-center justify-center pointer-events-none shadow-[0_0_12px_rgba(15,23,42,0.5)]"
           style={{ left: `${sliderPos}%` }}
         >
           <div
-            onMouseDown={onMouseDown}
-            onTouchStart={onMouseDown}
-            className="w-9 h-9 rounded-full bg-[#050505] border-2 border-[#8BCF32] flex items-center justify-center text-[#8BCF32] shadow-[0_0_16px_rgba(139,207,50,0.4)] pointer-events-auto"
+            role="slider"
+            tabIndex={0}
+            aria-label="Before and after comparison slider"
+            aria-valuemin={5}
+            aria-valuemax={95}
+            aria-valuenow={Math.round(sliderPos)}
+            onKeyDown={onKeyDown}
+            className="w-10 h-10 rounded-full bg-white border-2 border-[#15803D] flex items-center justify-center text-[#15803D] shadow-lg pointer-events-auto focus:outline-none focus:ring-4 focus:ring-[#15803D]/30"
           >
-            <div className="flex items-center gap-0.5">
-              <span className="w-1 h-3 bg-[#8BCF32] rounded-full" />
-              <span className="w-1 h-3 bg-[#8BCF32] rounded-full" />
+            <div className="flex items-center gap-1">
+              <span className="w-0.5 h-3.5 bg-[#15803D] rounded-full" />
+              <span className="w-0.5 h-3.5 bg-[#15803D] rounded-full" />
             </div>
           </div>
         </div>
       </div>
-      <div className="mt-3 text-center text-xs text-[#70756D]">
-        Drag slider left or right to inspect water clarity, hardscape detailing, and plant recovery
+      <div className="mt-3 text-center text-xs text-[#64748B]">
+        Drag or use arrow keys to inspect algae removal, glass clarity, and plant recovery
       </div>
     </div>
   );

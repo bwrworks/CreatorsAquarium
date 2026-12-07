@@ -6,8 +6,6 @@ import { Footer } from "@/components/footer/Footer";
 import { QuoteModalProvider } from "@/components/context/QuoteModalContext";
 import { QuoteModal } from "@/components/ui/QuoteModal";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
-import { PageLoader } from "@/components/ui/PageLoader";
-import { BRAND } from "@/lib/constants";
 import { getLocalBusinessSchema } from "@/lib/seo";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -25,9 +23,9 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://creatorsaquarium.com"),
+  metadataBase: new URL("https://www.creatorsaquarium.com"),
   alternates: {
-    canonical: "https://creatorsaquarium.com",
+    canonical: "https://www.creatorsaquarium.com",
   },
   title: {
     default: "Creators Aquarium | Custom Aquarium Design, Setup & Maintenance Bengaluru",
@@ -74,17 +72,17 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://creatorsaquarium.com",
+    url: "https://www.creatorsaquarium.com",
     title: "Creators Aquarium | Custom Aquarium Design, Setup & Maintenance",
     description:
       "We design, source, build and install complete custom aquariums from 1 ft to 6 ft, then provide disciplined ongoing care across Bengaluru.",
     siteName: "Creators Aquarium",
     images: [
       {
-        url: "https://creatorsaquarium.com/images/hero.jpg",
-        width: 1200,
-        height: 675,
-        alt: "Creators Aquarium Bengaluru Custom Planted & Marine Aquariums",
+        url: "https://www.creatorsaquarium.com/images/scapes/moss-mountain-planted-aquascape.jpg",
+        width: 1280,
+        height: 584,
+        alt: "Creators Aquarium Bengaluru Custom Planted Aquascape",
       },
     ],
   },
@@ -97,13 +95,13 @@ export const metadata: Metadata = {
     title: "Creators Aquarium | Custom Aquarium Design & Care Bengaluru",
     description:
       "We design, source, build and install complete custom aquariums from 1 ft to 6 ft, then provide disciplined ongoing care across Bengaluru.",
-    images: ["https://creatorsaquarium.com/images/hero.jpg"],
+    images: ["https://www.creatorsaquarium.com/images/scapes/moss-mountain-planted-aquascape.jpg"],
   },
   other: {
     "geo.region": "IN-KA",
     "geo.placename": "Bengaluru",
     "geo.position": "12.9716;77.5946",
-    "ICBM": "12.9716, 77.5946",
+    ICBM: "12.9716, 77.5946",
   },
 };
 
@@ -122,12 +120,11 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="bg-[#050505] text-[#F4F4EF] antialiased selection:bg-[#8BCF32] selection:text-[#050505]">
-        <PageLoader />
+      <body className="bg-[#F8FAF8] text-[#0F172A] antialiased selection:bg-[#15803D] selection:text-white">
         <QuoteModalProvider>
-          <div className="flex flex-col min-h-screen bg-[#050505]">
+          <div className="flex flex-col min-h-screen bg-[#F8FAF8]">
             <Navbar />
-            <main className="flex-grow pt-[72px]">{children}</main>
+            <main className="flex-grow pt-[72px] pb-16 md:pb-0">{children}</main>
             <Footer />
           </div>
           <QuoteModal />
