@@ -182,21 +182,20 @@ export function ReviewSection({ initialReviews }: ReviewSectionProps) {
   };
 
   const inputClass =
-    "w-full px-3.5 py-2.5 rounded-lg bg-[#F8FAF8] border border-[#DCE4DF] text-xs text-[#0F172A] focus:outline-none focus:border-[#15803D] focus:ring-2 focus:ring-[#15803D]/15 transition-colors placeholder-[#94A3B8]";
+    "w-full px-3.5 py-2.5 rounded-lg bg-white border border-neutral-300 text-xs text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A] focus:ring-2 focus:ring-neutral-900/10 transition-colors placeholder-neutral-400";
 
   return (
-    <section id="reviews" className="py-16 border-b border-[#DCE4DF] bg-white">
+    <section id="reviews" className="py-16 border-b border-neutral-200 bg-white">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
-        {/* Header Bar */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-1.5 max-w-2xl">
-            <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#15803D]">
+            <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-neutral-500">
               CLIENT FEEDBACK &amp; TANK PHOTOS
             </span>
-            <h2 className="text-2xl sm:text-4xl font-serif text-[#0F172A] font-bold">
+            <h2 className="text-2xl sm:text-4xl font-serif text-[#0A0A0A] font-bold">
               Client Reviews
             </h2>
-            <p className="text-xs sm:text-sm text-[#475569]">
+            <p className="text-xs sm:text-sm text-neutral-600">
               Already worked with Creators Aquarium in Bengaluru? Share your experience and upload photos of your tank.
             </p>
           </div>
@@ -208,40 +207,38 @@ export function ReviewSection({ initialReviews }: ReviewSectionProps) {
               setSuccessMsg("");
               setErrorMsg("");
             }}
-            className="px-5 py-3 rounded-lg bg-[#15803D] hover:bg-[#166534] text-white text-xs font-bold uppercase tracking-wider transition-colors inline-flex items-center gap-2 cursor-pointer self-start sm:self-auto shadow-xs"
+            className="px-5 py-3 rounded-lg bg-[#0A0A0A] hover:bg-neutral-800 text-white text-xs font-bold uppercase tracking-wider transition-colors inline-flex items-center gap-2 cursor-pointer self-start sm:self-auto shadow-xs"
           >
             <MessageSquarePlus className="w-4 h-4" />
             <span>{showForm ? "Close Review Form" : "Write a Review"}</span>
           </button>
         </div>
 
-        {/* Success Message */}
         {successMsg && (
-          <div className="p-4 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] text-xs sm:text-sm text-[#065F46] flex items-center gap-2.5">
-            <CheckCircle2 className="w-5 h-5 text-[#15803D] flex-shrink-0" />
+          <div className="p-4 rounded-xl bg-neutral-100 border border-neutral-300 text-xs sm:text-sm text-[#0A0A0A] flex items-center gap-2.5">
+            <CheckCircle2 className="w-5 h-5 text-[#0A0A0A] flex-shrink-0" />
             <span>{successMsg}</span>
           </div>
         )}
 
-        {/* Interactive Review + Photo Upload Form */}
         {showForm && (
           <form
             onSubmit={handleSubmit}
-            className="p-6 sm:p-8 rounded-2xl bg-[#F8FAF8] border border-[#DCE4DF] space-y-5 shadow-sm"
+            className="p-6 sm:p-8 rounded-2xl bg-neutral-50 border border-neutral-200 space-y-5 shadow-sm"
           >
-            <div className="flex items-center justify-between border-b border-[#DCE4DF] pb-4">
+            <div className="flex items-center justify-between border-b border-neutral-200 pb-4">
               <div>
-                <h3 className="text-lg font-serif font-bold text-[#0F172A]">
+                <h3 className="text-lg font-serif font-bold text-[#0A0A0A]">
                   Share Your Aquarium Review
                 </h3>
-                <p className="text-xs text-[#64748B]">
+                <p className="text-xs text-neutral-500">
                   Attach up to 3 photos of your setup or maintenance result (optional).
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setShowForm(false)}
-                className="p-1.5 rounded-lg text-[#64748B] hover:text-[#0F172A] cursor-pointer"
+                className="p-1.5 rounded-lg text-neutral-500 hover:text-[#0A0A0A] cursor-pointer"
                 aria-label="Close review form"
               >
                 <X className="w-4 h-4" />
@@ -251,7 +248,7 @@ export function ReviewSection({ initialReviews }: ReviewSectionProps) {
             {errorMsg && (
               <div
                 role="alert"
-                className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700 font-medium"
+                className="p-3 rounded-lg bg-neutral-900 text-white text-xs font-medium"
               >
                 {errorMsg}
               </div>
@@ -261,9 +258,9 @@ export function ReviewSection({ initialReviews }: ReviewSectionProps) {
               <div>
                 <label
                   htmlFor={`${formId}-name`}
-                  className="block text-[11px] uppercase tracking-wider font-semibold text-[#475569] mb-1"
+                  className="block text-[11px] uppercase tracking-wider font-semibold text-neutral-600 mb-1"
                 >
-                  Your Name <span className="text-[#15803D]">*</span>
+                  Your Name *
                 </label>
                 <input
                   id={`${formId}-name`}
@@ -279,9 +276,9 @@ export function ReviewSection({ initialReviews }: ReviewSectionProps) {
               <div>
                 <label
                   htmlFor={`${formId}-locality`}
-                  className="block text-[11px] uppercase tracking-wider font-semibold text-[#475569] mb-1"
+                  className="block text-[11px] uppercase tracking-wider font-semibold text-neutral-600 mb-1"
                 >
-                  Bengaluru Area <span className="text-[#15803D]">*</span>
+                  Bengaluru Area *
                 </label>
                 <select
                   id={`${formId}-locality`}
@@ -300,7 +297,7 @@ export function ReviewSection({ initialReviews }: ReviewSectionProps) {
               <div>
                 <label
                   htmlFor={`${formId}-service`}
-                  className="block text-[11px] uppercase tracking-wider font-semibold text-[#475569] mb-1"
+                  className="block text-[11px] uppercase tracking-wider font-semibold text-neutral-600 mb-1"
                 >
                   Service Taken
                 </label>
@@ -321,10 +318,9 @@ export function ReviewSection({ initialReviews }: ReviewSectionProps) {
               </div>
             </div>
 
-            {/* Star Rating Selector */}
             <div>
-              <span className="block text-[11px] uppercase tracking-wider font-semibold text-[#475569] mb-1.5">
-                Your Rating <span className="text-[#15803D]">*</span>
+              <span className="block text-[11px] uppercase tracking-wider font-semibold text-neutral-600 mb-1.5">
+                Your Rating *
               </span>
               <div className="flex items-center gap-1.5">
                 {[1, 2, 3, 4, 5].map((star) => (
@@ -338,25 +334,24 @@ export function ReviewSection({ initialReviews }: ReviewSectionProps) {
                     <Star
                       className={`w-6 h-6 ${
                         star <= rating
-                          ? "fill-amber-400 text-amber-500"
-                          : "text-[#CBD5E1]"
+                          ? "fill-[#0A0A0A] text-[#0A0A0A]"
+                          : "text-neutral-300"
                       }`}
                     />
                   </button>
                 ))}
-                <span className="ml-2 text-xs font-semibold text-[#475569]">
+                <span className="ml-2 text-xs font-semibold text-neutral-600">
                   {rating} / 5
                 </span>
               </div>
             </div>
 
-            {/* Review Comment */}
             <div>
               <label
                 htmlFor={`${formId}-comment`}
-                className="block text-[11px] uppercase tracking-wider font-semibold text-[#475569] mb-1"
+                className="block text-[11px] uppercase tracking-wider font-semibold text-neutral-600 mb-1"
               >
-                Your Review <span className="text-[#15803D]">*</span>
+                Your Review *
               </label>
               <textarea
                 id={`${formId}-comment`}
@@ -369,16 +364,15 @@ export function ReviewSection({ initialReviews }: ReviewSectionProps) {
               />
             </div>
 
-            {/* Optional Photo Upload */}
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <label
                   htmlFor={`${formId}-photos`}
-                  className="text-[11px] uppercase tracking-wider font-semibold text-[#475569]"
+                  className="text-[11px] uppercase tracking-wider font-semibold text-neutral-600"
                 >
                   Upload Tank Photos (Optional · Max {MAX_PHOTOS})
                 </label>
-                <span className="text-[11px] text-[#64748B]">
+                <span className="text-[11px] text-neutral-500">
                   {photos.length}/{MAX_PHOTOS} selected
                 </span>
               </div>
@@ -387,12 +381,12 @@ export function ReviewSection({ initialReviews }: ReviewSectionProps) {
                 {photos.length < MAX_PHOTOS && (
                   <label
                     htmlFor={`${formId}-photos`}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white hover:bg-[#EFF4F1] border border-dashed border-[#94A89C] text-xs font-semibold text-[#0F172A] cursor-pointer transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white hover:bg-neutral-100 border border-dashed border-neutral-400 text-xs font-semibold text-[#0A0A0A] cursor-pointer transition-colors"
                   >
                     {uploadingPhotos ? (
-                      <Loader2 className="w-4 h-4 animate-spin text-[#15803D]" />
+                      <Loader2 className="w-4 h-4 animate-spin" />
                     ) : (
-                      <Camera className="w-4 h-4 text-[#15803D]" />
+                      <Camera className="w-4 h-4" />
                     )}
                     <span>{uploadingPhotos ? "Processing..." : "Choose Photos"}</span>
                     <input
@@ -409,7 +403,7 @@ export function ReviewSection({ initialReviews }: ReviewSectionProps) {
                 {photos.map((photo, idx) => (
                   <div
                     key={`${photo.filename}-${idx}`}
-                    className="relative w-20 h-16 rounded-lg overflow-hidden border border-[#DCE4DF] bg-white"
+                    className="relative w-20 h-16 rounded-lg overflow-hidden border border-neutral-300 bg-white"
                   >
                     <Image
                       src={photo.dataUrl}
@@ -421,7 +415,7 @@ export function ReviewSection({ initialReviews }: ReviewSectionProps) {
                     <button
                       type="button"
                       onClick={() => removePhoto(idx)}
-                      className="absolute top-1 right-1 w-5 h-5 rounded-full bg-[#0B1F2A]/85 text-white flex items-center justify-center cursor-pointer"
+                      className="absolute top-1 right-1 w-5 h-5 rounded-full bg-[#0A0A0A]/85 text-white flex items-center justify-center cursor-pointer"
                       aria-label={`Remove photo ${idx + 1}`}
                     >
                       <X className="w-3 h-3" />
@@ -435,7 +429,7 @@ export function ReviewSection({ initialReviews }: ReviewSectionProps) {
               <button
                 type="submit"
                 disabled={submitting || uploadingPhotos}
-                className="px-6 py-3 rounded-lg bg-[#15803D] hover:bg-[#166534] text-white text-xs font-bold uppercase tracking-wider transition-colors flex items-center gap-2 cursor-pointer disabled:opacity-60"
+                className="px-6 py-3 rounded-lg bg-[#0A0A0A] hover:bg-neutral-800 text-white text-xs font-bold uppercase tracking-wider transition-colors flex items-center gap-2 cursor-pointer disabled:opacity-60"
               >
                 {submitting ? (
                   <>
@@ -450,13 +444,12 @@ export function ReviewSection({ initialReviews }: ReviewSectionProps) {
           </form>
         )}
 
-        {/* Reviews Grid or Inviting Empty State */}
         {allReviews.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {allReviews.map((rev) => (
               <div
                 key={rev.id}
-                className="rounded-2xl bg-[#F8FAF8] border border-[#DCE4DF] p-6 flex flex-col justify-between space-y-4 shadow-xs"
+                className="rounded-2xl bg-neutral-50 border border-neutral-200 p-6 flex flex-col justify-between space-y-4 shadow-xs"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
@@ -466,8 +459,8 @@ export function ReviewSection({ initialReviews }: ReviewSectionProps) {
                           key={star}
                           className={`w-4 h-4 ${
                             star <= rev.rating
-                              ? "fill-amber-400 text-amber-500"
-                              : "text-[#CBD5E1]"
+                              ? "fill-[#0A0A0A] text-[#0A0A0A]"
+                              : "text-neutral-300"
                           }`}
                         />
                       ))}
@@ -475,15 +468,15 @@ export function ReviewSection({ initialReviews }: ReviewSectionProps) {
                     <span
                       className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
                         rev.verified
-                          ? "bg-[#ECFDF5] text-[#15803D] border border-[#A7F3D0]"
-                          : "bg-amber-50 text-amber-700 border border-amber-200"
+                          ? "bg-[#0A0A0A] text-white"
+                          : "bg-neutral-200 text-[#0A0A0A]"
                       }`}
                     >
                       {rev.verified ? "Verified Client" : "Pending Approval"}
                     </span>
                   </div>
 
-                  <p className="text-xs sm:text-sm text-[#334155] leading-relaxed">
+                  <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed">
                     &ldquo;{rev.comment}&rdquo;
                   </p>
 
@@ -492,7 +485,7 @@ export function ReviewSection({ initialReviews }: ReviewSectionProps) {
                       {rev.photos.map((photoSrc, i) => (
                         <div
                           key={i}
-                          className="relative aspect-[4/3] rounded-lg overflow-hidden border border-[#DCE4DF] bg-[#0B1F2A]"
+                          className="relative aspect-[4/3] rounded-lg overflow-hidden border border-neutral-200 bg-neutral-950"
                         >
                           <Image
                             src={photoSrc}
@@ -508,15 +501,15 @@ export function ReviewSection({ initialReviews }: ReviewSectionProps) {
                   )}
                 </div>
 
-                <div className="pt-3 border-t border-[#DCE4DF] flex items-center justify-between text-xs">
+                <div className="pt-3 border-t border-neutral-200 flex items-center justify-between text-xs">
                   <div>
-                    <span className="font-bold text-[#0F172A] block">{rev.name}</span>
-                    <span className="text-[11px] text-[#64748B] flex items-center gap-1">
-                      <MapPin className="w-3 h-3 text-[#15803D]" />
+                    <span className="font-bold text-[#0A0A0A] block">{rev.name}</span>
+                    <span className="text-[11px] text-neutral-500 flex items-center gap-1">
+                      <MapPin className="w-3 h-3 text-[#0A0A0A]" />
                       {rev.locality} · {rev.service}
                     </span>
                   </div>
-                  <span className="text-[10px] text-[#64748B] font-mono">
+                  <span className="text-[10px] text-neutral-500 font-mono">
                     {rev.createdAt}
                   </span>
                 </div>
@@ -525,22 +518,22 @@ export function ReviewSection({ initialReviews }: ReviewSectionProps) {
           </div>
         ) : (
           !showForm && (
-            <div className="p-8 rounded-2xl bg-[#F8FAF8] border border-dashed border-[#CBD5E1] text-center space-y-3">
-              <div className="flex items-center justify-center gap-1 text-amber-500">
+            <div className="p-8 rounded-2xl bg-neutral-50 border border-dashed border-neutral-300 text-center space-y-3">
+              <div className="flex items-center justify-center gap-1 text-[#0A0A0A]">
                 {[1, 2, 3, 4, 5].map((s) => (
-                  <Star key={s} className="w-4 h-4 fill-amber-400" />
+                  <Star key={s} className="w-4 h-4 fill-[#0A0A0A]" />
                 ))}
               </div>
-              <h3 className="text-lg font-serif font-bold text-[#0F172A]">
+              <h3 className="text-lg font-serif font-bold text-[#0A0A0A]">
                 Share Your Tank With Bengaluru Aquarists
               </h3>
-              <p className="text-xs sm:text-sm text-[#475569] max-w-md mx-auto">
+              <p className="text-xs sm:text-sm text-neutral-600 max-w-md mx-auto">
                 We only publish authentic reviews from real clients. If we built, cleaned, or relocated your aquarium, leave a review and attach photos of your setup.
               </p>
               <button
                 type="button"
                 onClick={() => setShowForm(true)}
-                className="px-5 py-2.5 rounded-lg bg-white hover:bg-[#EFF4F1] border border-[#DCE4DF] text-xs font-bold uppercase tracking-wider text-[#15803D] cursor-pointer transition-colors"
+                className="px-5 py-2.5 rounded-lg bg-white hover:bg-neutral-100 border border-neutral-300 text-xs font-bold uppercase tracking-wider text-[#0A0A0A] cursor-pointer transition-colors"
               >
                 Write the First Review + Upload Photos
               </button>

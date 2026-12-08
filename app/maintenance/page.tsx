@@ -98,28 +98,26 @@ export default function MaintenanceHubPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsJsonLd) }}
       />
 
-      <div className="bg-[#F8FAF8] text-[#0F172A] py-14 sm:py-18 w-full">
+      <div className="bg-white text-[#0A0A0A] py-14 sm:py-18 w-full">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-18">
-          {/* Header */}
           <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[11px] font-bold uppercase tracking-[0.14em] text-[#065F46]">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-100 border border-neutral-300 text-[11px] font-bold uppercase tracking-[0.14em] text-[#0A0A0A]">
               SINGLE VISITS · MONTHLY AMC · RELOCATION
             </div>
-            <h1 className="text-3xl sm:text-5xl font-serif text-[#0F172A] tracking-tight font-bold">
+            <h1 className="text-3xl sm:text-5xl font-serif text-[#0A0A0A] tracking-tight font-bold">
               Aquarium Maintenance &amp; Monthly Plans
             </h1>
-            <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
+            <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
               Disciplined cleaning, water parameter testing, filter servicing, and safe relocation across Bengaluru—with transparent starting prices and zero online checkout required.
             </p>
           </div>
 
-          {/* 1. Single-Visit Services */}
           <div className="space-y-6">
             <div className="space-y-1">
-              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0284C7]">
+              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-neutral-500">
                 ON-DEMAND VISITS
               </span>
-              <h2 className="text-2xl sm:text-3xl font-serif text-[#0F172A] font-bold">
+              <h2 className="text-2xl sm:text-3xl font-serif text-[#0A0A0A] font-bold">
                 One-Time Cleaning &amp; Specialist Care
               </h2>
             </div>
@@ -128,36 +126,36 @@ export default function MaintenanceHubPage() {
               {MAINTENANCE_SERVICES.map((svc) => (
                 <div
                   key={svc.id}
-                  className="rounded-2xl bg-white border border-[#DCE4DF] hover:border-[#15803D]/50 p-6 flex flex-col justify-between shadow-xs space-y-5"
+                  className="rounded-2xl bg-neutral-50 border border-neutral-200 hover:border-[#0A0A0A] p-6 flex flex-col justify-between shadow-xs space-y-5 transition-colors"
                 >
                   <div className="space-y-4">
                     <div>
-                      <span className="text-[10px] uppercase font-bold tracking-[0.14em] text-[#0284C7]">
+                      <span className="text-[10px] uppercase font-bold tracking-[0.14em] text-neutral-500">
                         {svc.category}
                       </span>
-                      <h3 className="text-xl font-serif text-[#0F172A] font-bold mt-0.5">
+                      <h3 className="text-xl font-serif text-[#0A0A0A] font-bold mt-0.5">
                         {svc.title}
                       </h3>
-                      <p className="text-[11px] text-[#64748B] mt-0.5">{svc.tagline}</p>
+                      <p className="text-[11px] text-neutral-500 mt-0.5">{svc.tagline}</p>
                     </div>
 
-                    <div className="pt-3 border-t border-[#EFF4F1]">
-                      <span className="text-[10px] text-[#64748B] uppercase font-bold block">
+                    <div className="pt-3 border-t border-neutral-200">
+                      <span className="text-[10px] text-neutral-500 uppercase font-bold block">
                         Starting From
                       </span>
-                      <span className="text-2xl font-bold text-[#15803D]">
+                      <span className="text-2xl font-bold text-[#0A0A0A]">
                         {svc.startingPrice}
                       </span>
                     </div>
 
-                    <p className="text-xs text-[#475569] leading-relaxed">
+                    <p className="text-xs text-neutral-600 leading-relaxed">
                       {svc.shortDescription}
                     </p>
 
-                    <ul className="space-y-2 pt-2 border-t border-[#EFF4F1] text-xs text-[#475569]">
+                    <ul className="space-y-2 pt-2 border-t border-neutral-200 text-xs text-neutral-600">
                       {svc.inclusions.map((inc, i) => (
                         <li key={i} className="flex items-start gap-2">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#15803D] flex-shrink-0 mt-0.5" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#0A0A0A] flex-shrink-0 mt-0.5" />
                           <span>{inc}</span>
                         </li>
                       ))}
@@ -173,7 +171,7 @@ export default function MaintenanceHubPage() {
                           ? "Planted"
                           : "Freshwater"
                     }
-                    className="w-full py-2.5 rounded-lg bg-[#15803D] hover:bg-[#166534] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer text-center block"
+                    className="w-full py-2.5 rounded-lg bg-[#0A0A0A] hover:bg-neutral-800 text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer text-center block"
                   >
                     Book {svc.title}
                   </OpenQuoteModalButton>
@@ -182,16 +180,15 @@ export default function MaintenanceHubPage() {
             </div>
           </div>
 
-          {/* 2. Monthly AMC Plans */}
-          <div id="plans" className="border-t border-[#DCE4DF] pt-14 space-y-8">
+          <div id="plans" className="border-t border-neutral-200 pt-14 space-y-8">
             <div className="max-w-2xl space-y-2">
-              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#15803D]">
+              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-neutral-500">
                 MONTHLY CARE PLANS (AMC)
               </span>
-              <h2 className="text-2xl sm:text-4xl font-serif text-[#0F172A] font-bold">
+              <h2 className="text-2xl sm:text-4xl font-serif text-[#0A0A0A] font-bold">
                 Predictable Monthly Maintenance
               </h2>
-              <p className="text-xs sm:text-sm text-[#475569]">
+              <p className="text-xs sm:text-sm text-neutral-600">
                 Keep your tank consistently clear without remembering to book. Pause or adjust anytime with simple notice.
               </p>
             </div>
@@ -204,42 +201,42 @@ export default function MaintenanceHubPage() {
                     key={plan.id}
                     className={`rounded-2xl bg-white border p-6 flex flex-col justify-between transition-all ${
                       isHighlighted
-                        ? "border-[#15803D] ring-2 ring-[#15803D]/15 shadow-lg"
-                        : "border-[#DCE4DF] shadow-xs"
+                        ? "border-[#0A0A0A] ring-2 ring-[#0A0A0A]/15 shadow-lg"
+                        : "border-neutral-200 shadow-xs"
                     }`}
                   >
                     <div className="space-y-4">
                       {isHighlighted && (
-                        <span className="inline-block px-3 py-1 rounded-md bg-[#15803D] text-white text-[10px] font-bold uppercase tracking-wider">
+                        <span className="inline-block px-3 py-1 rounded-md bg-[#0A0A0A] text-white text-[10px] font-bold uppercase tracking-wider">
                           Most Popular
                         </span>
                       )}
 
                       <div>
-                        <h3 className="text-xl font-serif text-[#0F172A] font-bold">
+                        <h3 className="text-xl font-serif text-[#0A0A0A] font-bold">
                           {plan.name}
                         </h3>
-                        <p className="text-[11px] text-[#0284C7] mt-0.5 font-semibold">
+                        <p className="text-[11px] text-neutral-500 mt-0.5 font-semibold">
                           {plan.cadence}
                         </p>
                       </div>
 
-                      <div className="pt-3 border-t border-[#EFF4F1]">
+                      <div className="pt-3 border-t border-neutral-100">
                         <div className="flex items-baseline gap-1">
-                          <span className="text-3xl font-bold text-[#0F172A]">
+                          <span className="text-3xl font-bold text-[#0A0A0A]">
                             {plan.priceMonthly}
                           </span>
-                          <span className="text-xs text-[#64748B]">/ month</span>
+                          <span className="text-xs text-neutral-500">/ month</span>
                         </div>
-                        <span className="block text-[11px] text-[#475569] mt-1">
+                        <span className="block text-[11px] text-neutral-600 mt-1">
                           {plan.targetTank}
                         </span>
                       </div>
 
-                      <ul className="space-y-2 pt-3 border-t border-[#EFF4F1] text-xs text-[#475569]">
+                      <ul className="space-y-2 pt-3 border-t border-neutral-100 text-xs text-neutral-600">
                         {plan.features.map((feat, i) => (
                           <li key={i} className="flex items-start gap-2">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-[#15803D] flex-shrink-0 mt-0.5" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-[#0A0A0A] flex-shrink-0 mt-0.5" />
                             <span>{feat}</span>
                           </li>
                         ))}
@@ -258,8 +255,8 @@ export default function MaintenanceHubPage() {
                         }
                         className={`w-full py-3 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
                           isHighlighted
-                            ? "bg-[#15803D] text-white hover:bg-[#166534]"
-                            : "bg-[#F8FAF8] text-[#0F172A] hover:bg-[#EFF4F1] border border-[#DCE4DF]"
+                            ? "bg-[#0A0A0A] text-white hover:bg-neutral-800"
+                            : "bg-neutral-100 text-[#0A0A0A] hover:bg-neutral-200 border border-neutral-300"
                         }`}
                       >
                         Discuss This Plan
@@ -271,26 +268,25 @@ export default function MaintenanceHubPage() {
             </div>
           </div>
 
-          {/* 3. Relocation Section */}
           <div
             id="relocation"
-            className="rounded-2xl bg-white border border-[#DCE4DF] p-7 sm:p-10 space-y-6 shadow-xs"
+            className="rounded-2xl bg-neutral-50 border border-neutral-200 p-7 sm:p-10 space-y-6 shadow-xs"
           >
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#EFF4F1] pb-6">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-neutral-200 pb-6">
               <div className="space-y-1.5">
-                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0284C7]">
+                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-neutral-500">
                   INTRA-BENGALURU TANK SHIFTING · FROM ₹1,999
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-serif text-[#0F172A] font-bold">
+                <h2 className="text-2xl sm:text-3xl font-serif text-[#0A0A0A] font-bold">
                   Safe Aquarium Relocation
                 </h2>
-                <p className="text-xs sm:text-sm text-[#475569] max-w-2xl">
+                <p className="text-xs sm:text-sm text-neutral-600 max-w-2xl">
                   Moving home or office in Bengaluru? We handle draining, livestock transport, bio-media preservation, stand leveling, and re-commissioning.
                 </p>
               </div>
               <OpenQuoteModalButton
                 service="AQUARIUM RELOCATION"
-                className="px-6 py-3 rounded-lg bg-[#15803D] hover:bg-[#166534] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer flex-shrink-0"
+                className="px-6 py-3 rounded-lg bg-[#0A0A0A] hover:bg-neutral-800 text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer flex-shrink-0"
               >
                 Request Relocation Quote
               </OpenQuoteModalButton>
@@ -298,28 +294,28 @@ export default function MaintenanceHubPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="flex items-start gap-3">
-                <HeartHandshake className="w-5 h-5 text-[#15803D] flex-shrink-0 mt-0.5" />
+                <HeartHandshake className="w-5 h-5 text-[#0A0A0A] flex-shrink-0 mt-0.5" />
                 <div>
-                  <h3 className="text-sm font-bold text-[#0F172A]">Aerated Livestock Transit</h3>
-                  <p className="text-xs text-[#475569] mt-1 leading-relaxed">
+                  <h3 className="text-sm font-bold text-[#0A0A0A]">Aerated Livestock Transit</h3>
+                  <p className="text-xs text-neutral-600 mt-1 leading-relaxed">
                     Fish moved in temperature-buffered, battery-aerated containers to minimize stress.
                   </p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <ShieldCheck className="w-5 h-5 text-[#0284C7] flex-shrink-0 mt-0.5" />
+                <ShieldCheck className="w-5 h-5 text-[#0A0A0A] flex-shrink-0 mt-0.5" />
                 <div>
-                  <h3 className="text-sm font-bold text-[#0F172A]">Wet Bio-Media Preservation</h3>
-                  <p className="text-xs text-[#475569] mt-1 leading-relaxed">
+                  <h3 className="text-sm font-bold text-[#0A0A0A]">Wet Bio-Media Preservation</h3>
+                  <p className="text-xs text-neutral-600 mt-1 leading-relaxed">
                     Filter sponges &amp; bio-rings kept submerged in mature tank water so beneficial bacteria survive.
                   </p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <Truck className="w-5 h-5 text-[#15803D] flex-shrink-0 mt-0.5" />
+                <Truck className="w-5 h-5 text-[#0A0A0A] flex-shrink-0 mt-0.5" />
                 <div>
-                  <h3 className="text-sm font-bold text-[#0F172A]">Padded Glass &amp; Re-Leveling</h3>
-                  <p className="text-xs text-[#475569] mt-1 leading-relaxed">
+                  <h3 className="text-sm font-bold text-[#0A0A0A]">Padded Glass &amp; Re-Leveling</h3>
+                  <p className="text-xs text-neutral-600 mt-1 leading-relaxed">
                     Wrapped tank transport, stand re-leveling, plumbing reconnection, and water refill at destination.
                   </p>
                 </div>
@@ -327,13 +323,12 @@ export default function MaintenanceHubPage() {
             </div>
           </div>
 
-          {/* 4. How a Visit Works + Service Report */}
-          <div id="process" className="border-t border-[#DCE4DF] pt-14 space-y-10">
+          <div id="process" className="border-t border-neutral-200 pt-14 space-y-10">
             <div className="text-center max-w-2xl mx-auto space-y-2">
-              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#15803D]">
+              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-neutral-500">
                 HOW IT WORKS
               </span>
-              <h2 className="text-2xl sm:text-4xl font-serif text-[#0F172A] font-bold">
+              <h2 className="text-2xl sm:text-4xl font-serif text-[#0A0A0A] font-bold">
                 4-Step Visit SOP &amp; Digital Report
               </h2>
             </div>
@@ -342,15 +337,15 @@ export default function MaintenanceHubPage() {
               {sopSteps.map((s) => (
                 <div
                   key={s.step}
-                  className="p-6 rounded-xl bg-white border border-[#DCE4DF] space-y-2 shadow-xs"
+                  className="p-6 rounded-xl bg-neutral-50 border border-neutral-200 space-y-2 shadow-xs"
                 >
-                  <span className="font-mono text-xl font-extrabold text-[#0284C7] block">
+                  <span className="font-mono text-xl font-extrabold text-[#0A0A0A] block">
                     {s.step}
                   </span>
-                  <h3 className="text-base font-serif text-[#0F172A] font-bold">
+                  <h3 className="text-base font-serif text-[#0A0A0A] font-bold">
                     {s.title}
                   </h3>
-                  <p className="text-xs text-[#475569] leading-relaxed">{s.desc}</p>
+                  <p className="text-xs text-neutral-600 leading-relaxed">{s.desc}</p>
                 </div>
               ))}
             </div>
@@ -358,19 +353,18 @@ export default function MaintenanceHubPage() {
             <ServiceReportCard />
           </div>
 
-          {/* Final CTA */}
-          <div className="p-10 rounded-2xl bg-[#0B1F2A] text-white text-center space-y-6">
+          <div className="p-10 rounded-2xl bg-[#0A0A0A] text-white text-center space-y-6">
             <h2 className="text-2xl sm:text-3xl font-serif font-bold">
               Book Maintenance for Your Bengaluru Aquarium
             </h2>
-            <p className="text-xs sm:text-sm text-slate-300 max-w-md mx-auto">
+            <p className="text-xs sm:text-sm text-neutral-300 max-w-md mx-auto">
               Upfront quote confirmed before any visit. Zero online payment required.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4">
               <OpenQuoteModalButton
                 service="AQUARIUM MAINTENANCE"
-                className="px-7 py-3.5 rounded-lg bg-[#15803D] hover:bg-[#16A34A] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                className="px-7 py-3.5 rounded-lg bg-white hover:bg-neutral-200 text-[#0A0A0A] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
               >
                 Request Maintenance Quote
               </OpenQuoteModalButton>
@@ -381,17 +375,17 @@ export default function MaintenanceHubPage() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-7 py-3.5 rounded-lg bg-white text-[#0F172A] hover:bg-slate-100 text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-colors"
+                className="px-7 py-3.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-white text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-colors"
               >
-                <MessageCircle className="w-4 h-4 text-[#15803D]" />
+                <MessageCircle className="w-4 h-4" />
                 <span>WhatsApp Us</span>
               </a>
 
               <a
                 href={`tel:${BRAND.phone.replace(/\s+/g, "")}`}
-                className="px-6 py-3.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-bold uppercase tracking-wider text-white hover:text-[#4ADE80] flex items-center gap-2 transition-colors"
+                className="px-6 py-3.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-xs font-bold uppercase tracking-wider text-white flex items-center gap-2 transition-colors"
               >
-                <Phone className="w-4 h-4 text-[#4ADE80]" />
+                <Phone className="w-4 h-4" />
                 <span>Call: {BRAND.phoneDisplay}</span>
               </a>
             </div>

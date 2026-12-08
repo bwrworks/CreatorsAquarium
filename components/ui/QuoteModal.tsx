@@ -71,13 +71,11 @@ function QuoteModalForm({
     normalizeAquariumType(initialTankType || "Planted")
   );
 
-  // Setup Specific Fields
   const [existingTankStatus, setExistingTankStatus] = useState("I need everything");
   const [needCabinet, setNeedCabinet] = useState("Yes");
   const [setupStyle, setSetupStyle] = useState("Nature Aquascape");
   const [budgetRange, setBudgetRange] = useState("₹25,000–₹50,000");
 
-  // Maintenance Specific Fields
   const [maintenanceService, setMaintenanceService] = useState(() =>
     normalizeMaintenanceService(initialService)
   );
@@ -182,15 +180,15 @@ ${notes ? `Notes: ${notes}\n` : ""}I will share photos of my tank here on WhatsA
   if (submitted) {
     return (
       <div className="text-center py-8 space-y-5">
-        <div className="w-14 h-14 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] flex items-center justify-center mx-auto text-[#15803D]">
+        <div className="w-14 h-14 rounded-full bg-neutral-100 border border-neutral-300 flex items-center justify-center mx-auto text-[#0A0A0A]">
           <CheckCircle2 className="w-7 h-7" />
         </div>
 
         <div className="space-y-1.5">
-          <h3 className="text-2xl font-serif text-[#0F172A] font-bold">
+          <h3 className="text-2xl font-serif text-[#0A0A0A] font-bold">
             Inquiry Saved — Send Photos on WhatsApp
           </h3>
-          <p className="text-sm text-[#475569] max-w-sm mx-auto leading-relaxed">
+          <p className="text-sm text-neutral-600 max-w-sm mx-auto leading-relaxed">
             Thank you, {name}. Your {locality} inquiry has been logged. Tap below to open WhatsApp with your details pre-filled and attach space/tank photos.
           </p>
         </div>
@@ -200,7 +198,7 @@ ${notes ? `Notes: ${notes}\n` : ""}I will share photos of my tank here on WhatsA
             href={getWhatsAppUrl(buildWhatsAppMessage())}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#15803D] hover:bg-[#166534] text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-sm"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#0A0A0A] hover:bg-neutral-800 text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-sm"
           >
             <MessageCircle className="w-4 h-4" />
             <span>Continue to WhatsApp Chat</span>
@@ -210,7 +208,7 @@ ${notes ? `Notes: ${notes}\n` : ""}I will share photos of my tank here on WhatsA
         <button
           type="button"
           onClick={onClose}
-          className="text-xs text-[#64748B] hover:text-[#0F172A] transition-colors underline pt-2 block mx-auto cursor-pointer"
+          className="text-xs text-neutral-500 hover:text-[#0A0A0A] transition-colors underline pt-2 block mx-auto cursor-pointer"
         >
           Close Window
         </button>
@@ -219,39 +217,37 @@ ${notes ? `Notes: ${notes}\n` : ""}I will share photos of my tank here on WhatsA
   }
 
   const inputClass =
-    "w-full px-3.5 py-2.5 rounded-lg bg-[#F8FAF8] border border-[#DCE4DF] text-xs text-[#0F172A] focus:outline-none focus:border-[#15803D] focus:ring-2 focus:ring-[#15803D]/15 transition-colors placeholder-[#94A3B8]";
+    "w-full px-3.5 py-2.5 rounded-lg bg-neutral-50 border border-neutral-300 text-xs text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A] focus:ring-2 focus:ring-neutral-900/10 transition-colors placeholder-neutral-400";
 
   return (
     <div className="space-y-5">
-      {/* Header */}
       <div className="space-y-1.5 pr-8">
-        <span className="text-[11px] uppercase font-bold tracking-[0.14em] text-[#15803D] block">
+        <span className="text-[11px] uppercase font-bold tracking-[0.14em] text-neutral-500 block">
           CREATORS AQUARIUM · BENGALURU
         </span>
         <h2
           id={`${formId}-title`}
-          className="text-2xl font-serif font-bold text-[#0F172A]"
+          className="text-2xl font-serif font-bold text-[#0A0A0A]"
         >
           {mode === "setup"
             ? "New Aquarium Design Consultation"
             : "Schedule Aquarium Maintenance"}
         </h2>
-        <p className="text-xs text-[#475569]">
+        <p className="text-xs text-neutral-600">
           {mode === "setup"
             ? "Share your space vision. We design, source, build, and install the complete aquarium."
             : "Upfront itemized quotes for freshwater, planted, and marine fish-only systems."}
         </p>
       </div>
 
-      {/* Mode Selector Toggle */}
-      <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#EFF4F1] border border-[#DCE4DF]">
+      <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-neutral-100 border border-neutral-200">
         <button
           type="button"
           onClick={() => setMode("setup")}
           className={`py-2.5 px-3 rounded-lg text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
             mode === "setup"
-              ? "bg-[#15803D] text-white shadow-sm"
-              : "text-[#475569] hover:text-[#0F172A]"
+              ? "bg-[#0A0A0A] text-white shadow-sm"
+              : "text-neutral-600 hover:text-[#0A0A0A]"
           }`}
         >
           <Sparkles className="w-3.5 h-3.5" />
@@ -263,8 +259,8 @@ ${notes ? `Notes: ${notes}\n` : ""}I will share photos of my tank here on WhatsA
           onClick={() => setMode("maintenance")}
           className={`py-2.5 px-3 rounded-lg text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
             mode === "maintenance"
-              ? "bg-[#15803D] text-white shadow-sm"
-              : "text-[#475569] hover:text-[#0F172A]"
+              ? "bg-[#0A0A0A] text-white shadow-sm"
+              : "text-neutral-600 hover:text-[#0A0A0A]"
           }`}
         >
           <Wrench className="w-3.5 h-3.5" />
@@ -275,21 +271,20 @@ ${notes ? `Notes: ${notes}\n` : ""}I will share photos of my tank here on WhatsA
       {errorMessage && (
         <div
           role="alert"
-          className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700 font-medium"
+          className="p-3 rounded-lg bg-neutral-900 text-white text-xs font-medium"
         >
           {errorMessage}
         </div>
       )}
 
       <form onSubmit={handleSubmit} className="space-y-3.5">
-        {/* Contact Info */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
             <label
               htmlFor={`${formId}-name`}
-              className="block text-[11px] uppercase tracking-wider font-semibold text-[#475569] mb-1"
+              className="block text-[11px] uppercase tracking-wider font-semibold text-neutral-600 mb-1"
             >
-              Your Name <span className="text-[#15803D]">*</span>
+              Your Name *
             </label>
             <input
               id={`${formId}-name`}
@@ -305,9 +300,9 @@ ${notes ? `Notes: ${notes}\n` : ""}I will share photos of my tank here on WhatsA
           <div>
             <label
               htmlFor={`${formId}-phone`}
-              className="block text-[11px] uppercase tracking-wider font-semibold text-[#475569] mb-1"
+              className="block text-[11px] uppercase tracking-wider font-semibold text-neutral-600 mb-1"
             >
-              WhatsApp Number <span className="text-[#15803D]">*</span>
+              WhatsApp Number *
             </label>
             <input
               id={`${formId}-phone`}
@@ -325,9 +320,9 @@ ${notes ? `Notes: ${notes}\n` : ""}I will share photos of my tank here on WhatsA
           <div>
             <label
               htmlFor={`${formId}-locality`}
-              className="block text-[11px] uppercase tracking-wider font-semibold text-[#475569] mb-1"
+              className="block text-[11px] uppercase tracking-wider font-semibold text-neutral-600 mb-1"
             >
-              Bengaluru Locality <span className="text-[#15803D]">*</span>
+              Bengaluru Locality *
             </label>
             <select
               id={`${formId}-locality`}
@@ -346,7 +341,7 @@ ${notes ? `Notes: ${notes}\n` : ""}I will share photos of my tank here on WhatsA
           <div>
             <label
               htmlFor={`${formId}-time`}
-              className="block text-[11px] uppercase tracking-wider font-semibold text-[#475569] mb-1"
+              className="block text-[11px] uppercase tracking-wider font-semibold text-neutral-600 mb-1"
             >
               Preferred Contact Time
             </label>
@@ -364,12 +359,11 @@ ${notes ? `Notes: ${notes}\n` : ""}I will share photos of my tank here on WhatsA
           </div>
         </div>
 
-        {/* Shared Tank Size & Type */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2 border-t border-[#DCE4DF]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2 border-t border-neutral-200">
           <div>
             <label
               htmlFor={`${formId}-size`}
-              className="block text-[11px] uppercase tracking-wider font-semibold text-[#475569] mb-1"
+              className="block text-[11px] uppercase tracking-wider font-semibold text-neutral-600 mb-1"
             >
               Tank Size
             </label>
@@ -392,7 +386,7 @@ ${notes ? `Notes: ${notes}\n` : ""}I will share photos of my tank here on WhatsA
           <div>
             <label
               htmlFor={`${formId}-type`}
-              className="block text-[11px] uppercase tracking-wider font-semibold text-[#475569] mb-1"
+              className="block text-[11px] uppercase tracking-wider font-semibold text-neutral-600 mb-1"
             >
               Aquarium Type
             </label>
@@ -410,14 +404,13 @@ ${notes ? `Notes: ${notes}\n` : ""}I will share photos of my tank here on WhatsA
           </div>
         </div>
 
-        {/* Dynamic Fields for Mode A: NEW SETUP */}
         {mode === "setup" && (
           <div className="space-y-3.5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
                 <label
                   htmlFor={`${formId}-status`}
-                  className="block text-[11px] uppercase tracking-wider font-semibold text-[#475569] mb-1"
+                  className="block text-[11px] uppercase tracking-wider font-semibold text-neutral-600 mb-1"
                 >
                   Do you have a tank?
                 </label>
@@ -443,7 +436,7 @@ ${notes ? `Notes: ${notes}\n` : ""}I will share photos of my tank here on WhatsA
               <div>
                 <label
                   htmlFor={`${formId}-cabinet`}
-                  className="block text-[11px] uppercase tracking-wider font-semibold text-[#475569] mb-1"
+                  className="block text-[11px] uppercase tracking-wider font-semibold text-neutral-600 mb-1"
                 >
                   Need Cabinet / Stand?
                 </label>
@@ -464,7 +457,7 @@ ${notes ? `Notes: ${notes}\n` : ""}I will share photos of my tank here on WhatsA
               <div>
                 <label
                   htmlFor={`${formId}-style`}
-                  className="block text-[11px] uppercase tracking-wider font-semibold text-[#475569] mb-1"
+                  className="block text-[11px] uppercase tracking-wider font-semibold text-neutral-600 mb-1"
                 >
                   Preferred Style
                 </label>
@@ -488,7 +481,7 @@ ${notes ? `Notes: ${notes}\n` : ""}I will share photos of my tank here on WhatsA
               <div>
                 <label
                   htmlFor={`${formId}-budget`}
-                  className="block text-[11px] uppercase tracking-wider font-semibold text-[#475569] mb-1"
+                  className="block text-[11px] uppercase tracking-wider font-semibold text-neutral-600 mb-1"
                 >
                   Approximate Budget (Optional)
                 </label>
@@ -509,13 +502,12 @@ ${notes ? `Notes: ${notes}\n` : ""}I will share photos of my tank here on WhatsA
           </div>
         )}
 
-        {/* Dynamic Fields for Mode B: MAINTENANCE */}
         {mode === "maintenance" && (
           <div className="space-y-3.5">
             <div>
               <label
                 htmlFor={`${formId}-mservice`}
-                className="block text-[11px] uppercase tracking-wider font-semibold text-[#475569] mb-1"
+                className="block text-[11px] uppercase tracking-wider font-semibold text-neutral-600 mb-1"
               >
                 Service Requested
               </label>
@@ -529,10 +521,10 @@ ${notes ? `Notes: ${notes}\n` : ""}I will share photos of my tank here on WhatsA
                   Routine Maintenance (from ₹799)
                 </option>
                 <option value="Deep Clean & Overhaul (from ₹1,499)">
-                  Deep Clean & Overhaul (from ₹1,499)
+                  Deep Clean &amp; Overhaul (from ₹1,499)
                 </option>
                 <option value="Planted Care & Trimming (from ₹1,499)">
-                  Planted Care & Trimming (from ₹1,499)
+                  Planted Care &amp; Trimming (from ₹1,499)
                 </option>
                 <option value="Marine Fish-Only Care (from ₹2,499)">
                   Marine Fish-Only Care (from ₹2,499)
@@ -550,7 +542,7 @@ ${notes ? `Notes: ${notes}\n` : ""}I will share photos of my tank here on WhatsA
               <div>
                 <label
                   htmlFor={`${formId}-condition`}
-                  className="block text-[11px] uppercase tracking-wider font-semibold text-[#475569] mb-1"
+                  className="block text-[11px] uppercase tracking-wider font-semibold text-neutral-600 mb-1"
                 >
                   Current Condition
                 </label>
@@ -581,7 +573,7 @@ ${notes ? `Notes: ${notes}\n` : ""}I will share photos of my tank here on WhatsA
               <div>
                 <label
                   htmlFor={`${formId}-cadence`}
-                  className="block text-[11px] uppercase tracking-wider font-semibold text-[#475569] mb-1"
+                  className="block text-[11px] uppercase tracking-wider font-semibold text-neutral-600 mb-1"
                 >
                   Preferred Frequency
                 </label>
@@ -607,13 +599,12 @@ ${notes ? `Notes: ${notes}\n` : ""}I will share photos of my tank here on WhatsA
           </div>
         )}
 
-        {/* Notes */}
         <div>
           <label
             htmlFor={`${formId}-notes`}
-            className="block text-[11px] uppercase tracking-wider font-semibold text-[#475569] mb-1"
+            className="block text-[11px] uppercase tracking-wider font-semibold text-neutral-600 mb-1"
           >
-            Notes & Space Details (Optional)
+            Notes &amp; Space Details (Optional)
           </label>
           <textarea
             id={`${formId}-notes`}
@@ -629,9 +620,8 @@ ${notes ? `Notes: ${notes}\n` : ""}I will share photos of my tank here on WhatsA
           />
         </div>
 
-        {/* WhatsApp Photo Guidance */}
-        <div className="p-3 rounded-lg bg-[#ECFDF5] border border-[#A7F3D0] text-xs text-[#065F46] flex items-center gap-2.5">
-          <MessageCircle className="w-4 h-4 text-[#15803D] flex-shrink-0" />
+        <div className="p-3 rounded-lg bg-neutral-100 border border-neutral-200 text-xs text-neutral-700 flex items-center gap-2.5">
+          <MessageCircle className="w-4 h-4 text-[#0A0A0A] flex-shrink-0" />
           <span>
             After submitting, you can share photos of your room or tank directly on WhatsApp for an exact itemized estimate.
           </span>
@@ -641,7 +631,7 @@ ${notes ? `Notes: ${notes}\n` : ""}I will share photos of my tank here on WhatsA
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-3.5 px-4 rounded-lg bg-[#15803D] hover:bg-[#166534] text-white text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-sm disabled:opacity-60"
+            className="w-full py-3.5 px-4 rounded-lg bg-[#0A0A0A] hover:bg-neutral-800 text-white text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-sm disabled:opacity-60"
           >
             {submitting ? (
               <>
@@ -662,9 +652,9 @@ ${notes ? `Notes: ${notes}\n` : ""}I will share photos of my tank here on WhatsA
           </button>
         </div>
 
-        <div className="text-center text-[11px] text-[#64748B]">
+        <div className="text-center text-[11px] text-neutral-500">
           Upfront quote confirmed before service · Call:{" "}
-          <strong className="text-[#0F172A]">{BRAND.phoneDisplay}</strong>
+          <strong className="text-[#0A0A0A]">{BRAND.phoneDisplay}</strong>
         </div>
       </form>
     </div>
@@ -694,19 +684,19 @@ export function QuoteModal() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#0B1F2A]/65 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/70 backdrop-blur-sm"
       onClick={closeQuoteModal}
       role="dialog"
       aria-modal="true"
     >
       <div
-        className="relative w-full max-w-xl max-h-[92vh] overflow-y-auto bg-white border border-[#DCE4DF] rounded-2xl shadow-2xl p-6 sm:p-8 text-[#0F172A]"
+        className="relative w-full max-w-xl max-h-[92vh] overflow-y-auto bg-white border border-neutral-200 rounded-2xl shadow-2xl p-6 sm:p-8 text-[#0A0A0A]"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={closeQuoteModal}
-          className="absolute top-5 right-5 p-2 rounded-lg bg-[#F8FAF8] border border-[#DCE4DF] text-[#64748B] hover:text-[#0F172A] hover:border-[#15803D]/50 transition-colors cursor-pointer"
+          className="absolute top-5 right-5 p-2 rounded-lg bg-neutral-50 border border-neutral-200 text-neutral-500 hover:text-[#0A0A0A] transition-colors cursor-pointer"
           aria-label="Close quote modal"
         >
           <X className="w-4 h-4" />

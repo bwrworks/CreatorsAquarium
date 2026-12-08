@@ -110,8 +110,8 @@ function buildHtmlTemplate(data: InquiryPayload, isFallbackNotice = false): stri
   <div style="max-width: 620px; margin: 0 auto; background-color: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(15,23,42,0.08);">
     
     <!-- Header -->
-    <div style="background-color: #0B1F2A; padding: 28px 24px 20px;">
-      <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.15em; color: #4ADE80; text-transform: uppercase; margin-bottom: 6px;">
+    <div style="background-color: #0A0A0A; padding: 28px 24px 20px;">
+      <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.15em; color: #D4D4D4; text-transform: uppercase; margin-bottom: 6px;">
         CREATORS AQUARIUM · NEW INQUIRY ALERT
       </div>
       <h1 style="margin: 0; font-size: 22px; font-weight: 700; color: #FFFFFF; letter-spacing: -0.01em;">
@@ -128,10 +128,10 @@ function buildHtmlTemplate(data: InquiryPayload, isFallbackNotice = false): stri
 
       <!-- Action Buttons -->
       <div style="margin-bottom: 24px;">
-        <a href="${waReplyUrl}" style="display: inline-block; background-color: #15803D; color: #FFFFFF; text-decoration: none; padding: 12px 20px; border-radius: 6px; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; text-align: center; margin-right: 10px;">
+        <a href="${waReplyUrl}" style="display: inline-block; background-color: #0A0A0A; color: #FFFFFF; text-decoration: none; padding: 12px 20px; border-radius: 6px; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; text-align: center; margin-right: 10px;">
           Reply via WhatsApp
         </a>
-        <a href="tel:${escapeHtml(cleanPhone)}" style="display: inline-block; background-color: #F1F5F9; color: #0F172A; border: 1px solid #CBD5E1; text-decoration: none; padding: 12px 18px; border-radius: 6px; font-weight: 600; font-size: 12px; text-align: center;">
+        <a href="tel:${escapeHtml(cleanPhone)}" style="display: inline-block; background-color: #F5F5F5; color: #0A0A0A; border: 1px solid #D4D4D4; text-decoration: none; padding: 12px 18px; border-radius: 6px; font-weight: 600; font-size: 12px; text-align: center;">
           Call Customer
         </a>
       </div>
@@ -294,8 +294,8 @@ export async function sendReviewNotification(
 <head><meta charset="UTF-8"><title>New Client Review</title></head>
 <body style="margin:0;padding:24px;background:#F8FAF8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#0F172A;">
   <div style="max-width:620px;margin:0 auto;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;overflow:hidden;">
-    <div style="background:#0B1F2A;padding:24px;">
-      <div style="font-size:11px;font-weight:700;letter-spacing:0.14em;color:#4ADE80;text-transform:uppercase;">
+    <div style="background:#0A0A0A;padding:24px;">
+      <div style="font-size:11px;font-weight:700;letter-spacing:0.14em;color:#D4D4D4;text-transform:uppercase;">
         CREATORS AQUARIUM · NEW CLIENT REVIEW (${stars})
       </div>
       <h1 style="margin:6px 0 0;font-size:20px;color:#FFFFFF;">${safeName} · ${safeLocality}</h1>

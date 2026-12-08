@@ -132,27 +132,26 @@ export default function NewSetupPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsJsonLd) }}
       />
 
-      <div className="bg-[#F8FAF8] text-[#0F172A] py-14 sm:py-18 w-full">
+      <div className="bg-white text-[#0A0A0A] py-14 sm:py-18 w-full">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-16">
-          {/* 1. HERO */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[11px] font-bold uppercase tracking-[0.14em] text-[#065F46]">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-100 border border-neutral-300 text-[11px] font-bold uppercase tracking-[0.14em] text-[#0A0A0A]">
                 CUSTOM AQUARIUM BUILDS · 1 FT TO 6 FT
               </div>
 
-              <h1 className="text-3xl sm:text-5xl font-serif text-[#0F172A] tracking-tight leading-[1.12] font-bold">
+              <h1 className="text-3xl sm:text-5xl font-serif text-[#0A0A0A] tracking-tight leading-[1.15] font-bold">
                 Custom Aquariums, Built for Your Space.
               </h1>
 
-              <p className="text-base sm:text-lg text-[#475569] leading-relaxed max-w-2xl">
+              <p className="text-base sm:text-lg text-neutral-600 leading-relaxed max-w-2xl">
                 We design, source, fabricate, and install complete freshwater, planted, and marine fish-only systems across Bengaluru—from compact desktop cubes to 6 ft living-room displays.
               </p>
 
               <div className="flex flex-wrap items-center gap-3.5 pt-1">
                 <OpenQuoteModalButton
                   service="NEW SETUP"
-                  className="px-7 py-3.5 rounded-lg bg-[#15803D] hover:bg-[#166534] text-white text-xs font-bold uppercase tracking-wider transition-colors flex items-center gap-2 cursor-pointer shadow-sm"
+                  className="px-7 py-3.5 rounded-lg bg-[#0A0A0A] hover:bg-neutral-800 text-white text-xs font-bold uppercase tracking-wider transition-colors flex items-center gap-2 cursor-pointer shadow-sm"
                 >
                   <span>Request Setup Quote</span>
                   <ArrowRight className="w-4 h-4" />
@@ -164,9 +163,9 @@ export default function NewSetupPage() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-6 py-3.5 rounded-lg bg-white hover:bg-[#EFF4F1] border border-[#DCE4DF] text-xs font-bold uppercase tracking-wider text-[#0F172A] flex items-center gap-2 transition-colors"
+                  className="px-6 py-3.5 rounded-lg bg-white hover:bg-neutral-100 border border-neutral-300 text-xs font-bold uppercase tracking-wider text-[#0A0A0A] flex items-center gap-2 transition-colors"
                 >
-                  <MessageCircle className="w-4 h-4 text-[#15803D]" />
+                  <MessageCircle className="w-4 h-4" />
                   <span>WhatsApp Us</span>
                 </a>
               </div>
@@ -176,7 +175,7 @@ export default function NewSetupPage() {
               {setupShowcasePhotos.map((photo, idx) => (
                 <div
                   key={photo.src}
-                  className={`relative rounded-xl overflow-hidden border border-[#DCE4DF] bg-[#0B1F2A] shadow-md ${
+                  className={`relative rounded-xl overflow-hidden border border-neutral-200 bg-black shadow-md ${
                     idx === 0 ? "col-span-2 aspect-[16/9]" : "aspect-[16/10]"
                   }`}
                 >
@@ -188,7 +187,7 @@ export default function NewSetupPage() {
                     className="object-cover"
                     priority={idx === 0}
                   />
-                  <div className="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded bg-white/95 text-[10px] font-bold text-[#0F172A]">
+                  <div className="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded bg-white/95 text-[10px] font-bold text-[#0A0A0A]">
                     {photo.label}
                   </div>
                 </div>
@@ -196,16 +195,15 @@ export default function NewSetupPage() {
             </div>
           </div>
 
-          {/* 2. ECOSYSTEM TYPES & STARTING LABOUR TIERS */}
-          <div className="space-y-8 pt-12 border-t border-[#DCE4DF]">
+          <div className="space-y-8 pt-12 border-t border-neutral-200">
             <div className="max-w-2xl space-y-2">
-              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0284C7]">
+              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-neutral-500">
                 ECOSYSTEMS &amp; SETUP LABOUR
               </span>
-              <h2 className="text-2xl sm:text-4xl font-serif text-[#0F172A] font-bold">
+              <h2 className="text-2xl sm:text-4xl font-serif text-[#0A0A0A] font-bold">
                 Three Setup Categories
               </h2>
-              <p className="text-xs sm:text-sm text-[#475569]">
+              <p className="text-xs sm:text-sm text-neutral-600">
                 Already bought your own tank, or want a complete turnkey build? Setup labour rates start from:
               </p>
             </div>
@@ -216,24 +214,24 @@ export default function NewSetupPage() {
                 return (
                   <div
                     key={type.id}
-                    className="rounded-2xl bg-white border border-[#DCE4DF] hover:border-[#15803D]/50 p-7 flex flex-col justify-between shadow-xs space-y-5"
+                    className="rounded-2xl bg-neutral-50 border border-neutral-200 hover:border-[#0A0A0A] p-7 flex flex-col justify-between shadow-xs space-y-5 transition-colors"
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[10px] uppercase font-bold tracking-[0.14em] text-[#15803D]">
+                        <span className="text-[10px] uppercase font-bold tracking-[0.14em] text-neutral-500">
                           {type.subtitle}
                         </span>
-                        <span className="text-xs font-bold text-[#0284C7]">
+                        <span className="text-xs font-bold text-[#0A0A0A]">
                           Labour {labour.price}
                         </span>
                       </div>
-                      <h3 className="text-2xl font-serif text-[#0F172A] font-bold">
+                      <h3 className="text-2xl font-serif text-[#0A0A0A] font-bold">
                         {type.title}
                       </h3>
-                      <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                      <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
                         {type.description}
                       </p>
-                      <p className="text-xs text-[#64748B] leading-relaxed pt-1 border-t border-[#EFF4F1]">
+                      <p className="text-xs text-neutral-500 leading-relaxed pt-2 border-t border-neutral-200">
                         {labour.desc}
                       </p>
                     </div>
@@ -241,7 +239,7 @@ export default function NewSetupPage() {
                     <OpenQuoteModalButton
                       service={`NEW SETUP (${type.title.toUpperCase()})`}
                       tankType={type.title}
-                      className="w-full py-2.5 rounded-lg bg-[#EFF4F1] hover:bg-[#15803D] border border-[#DCE4DF] hover:border-[#15803D] text-xs font-bold uppercase tracking-wider text-[#0F172A] hover:text-white transition-colors cursor-pointer text-center block"
+                      className="w-full py-2.5 rounded-lg bg-white hover:bg-[#0A0A0A] border border-neutral-300 hover:border-[#0A0A0A] text-xs font-bold uppercase tracking-wider text-[#0A0A0A] hover:text-white transition-colors cursor-pointer text-center block"
                     >
                       Inquire About {type.title}
                     </OpenQuoteModalButton>
@@ -251,13 +249,12 @@ export default function NewSetupPage() {
             </div>
           </div>
 
-          {/* 3. TANK SIZE SELECTOR */}
-          <div className="space-y-8 border-t border-[#DCE4DF] pt-14">
+          <div className="space-y-8 border-t border-neutral-200 pt-14">
             <div className="text-center max-w-2xl mx-auto space-y-2">
-              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#15803D]">
+              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-neutral-500">
                 CHOOSE YOUR FOOTPRINT
               </span>
-              <h2 className="text-2xl sm:text-4xl font-serif text-[#0F172A] font-bold">
+              <h2 className="text-2xl sm:text-4xl font-serif text-[#0A0A0A] font-bold">
                 1 ft Desktop to 6 ft Statement Tanks
               </h2>
             </div>
@@ -265,13 +262,12 @@ export default function NewSetupPage() {
             <TankSizeSelector />
           </div>
 
-          {/* 4. TURNKEY INCLUSIONS & 4-STEP PROCESS */}
-          <div className="space-y-10 border-t border-[#DCE4DF] pt-14">
+          <div className="space-y-10 border-t border-neutral-200 pt-14">
             <div className="max-w-2xl space-y-2">
-              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0284C7]">
+              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-neutral-500">
                 WHAT WE HANDLE
               </span>
-              <h2 className="text-2xl sm:text-4xl font-serif text-[#0F172A] font-bold">
+              <h2 className="text-2xl sm:text-4xl font-serif text-[#0A0A0A] font-bold">
                 Turnkey Build &amp; Commissioning Scope
               </h2>
             </div>
@@ -280,18 +276,18 @@ export default function NewSetupPage() {
               {TURNKEY_INCLUSIONS.map((section, idx) => (
                 <div
                   key={idx}
-                  className="rounded-xl bg-white border border-[#DCE4DF] p-5 shadow-xs space-y-2.5"
+                  className="rounded-xl bg-white border border-neutral-200 p-5 shadow-xs space-y-2.5"
                 >
                   <div className="flex items-center gap-2">
-                    <Layers className="w-4 h-4 text-[#15803D]" />
-                    <h3 className="text-sm font-serif text-[#0F172A] font-bold">
+                    <Layers className="w-4 h-4 text-[#0A0A0A]" />
+                    <h3 className="text-sm font-serif text-[#0A0A0A] font-bold">
                       {section.category}
                     </h3>
                   </div>
-                  <ul className="space-y-1.5 text-xs text-[#475569]">
+                  <ul className="space-y-1.5 text-xs text-neutral-600">
                     {section.items.map((item, i) => (
                       <li key={i} className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#15803D] flex-shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#0A0A0A] flex-shrink-0 mt-0.5" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -304,33 +300,32 @@ export default function NewSetupPage() {
               {setupSteps.map((s) => (
                 <div
                   key={s.step}
-                  className="rounded-xl bg-[#EFF4F1] border border-[#DCE4DF] p-5 space-y-1.5"
+                  className="rounded-xl bg-neutral-50 border border-neutral-200 p-5 space-y-1.5"
                 >
-                  <span className="font-mono text-lg font-extrabold text-[#0284C7] block">
+                  <span className="font-mono text-lg font-extrabold text-[#0A0A0A] block">
                     {s.step}
                   </span>
-                  <h3 className="text-base font-serif text-[#0F172A] font-bold">
+                  <h3 className="text-base font-serif text-[#0A0A0A] font-bold">
                     {s.title}
                   </h3>
-                  <p className="text-xs text-[#475569] leading-relaxed">{s.desc}</p>
+                  <p className="text-xs text-neutral-600 leading-relaxed">{s.desc}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* 5. CTA */}
-          <div className="p-10 rounded-2xl bg-[#0B1F2A] text-white text-center space-y-5">
+          <div className="p-10 rounded-2xl bg-[#0A0A0A] text-white text-center space-y-5">
             <h2 className="text-2xl sm:text-3xl font-serif font-bold">
               Plan Your Custom Aquarium
             </h2>
-            <p className="text-xs sm:text-sm text-slate-300 max-w-lg mx-auto">
+            <p className="text-xs sm:text-sm text-neutral-300 max-w-lg mx-auto">
               Send a photo of the wall or corner you have in mind on WhatsApp for a free layout recommendation and quote.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4 pt-1">
               <OpenQuoteModalButton
                 service="NEW SETUP"
-                className="px-7 py-3.5 rounded-lg bg-[#15803D] hover:bg-[#16A34A] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center gap-2"
+                className="px-7 py-3.5 rounded-lg bg-white hover:bg-neutral-200 text-[#0A0A0A] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center gap-2"
               >
                 <span>Request a Quote</span>
                 <ArrowRight className="w-4 h-4" />
@@ -342,17 +337,17 @@ export default function NewSetupPage() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-7 py-3.5 rounded-lg bg-white text-[#0F172A] hover:bg-slate-100 text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-colors"
+                className="px-7 py-3.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-white text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-colors"
               >
-                <MessageCircle className="w-4 h-4 text-[#15803D]" />
+                <MessageCircle className="w-4 h-4" />
                 <span>WhatsApp Us</span>
               </a>
 
               <a
                 href={`tel:${BRAND.phone.replace(/\s+/g, "")}`}
-                className="px-6 py-3.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-bold uppercase tracking-wider text-white hover:text-[#4ADE80] flex items-center gap-2 transition-colors"
+                className="px-6 py-3.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-xs font-bold uppercase tracking-wider text-white flex items-center gap-2 transition-colors"
               >
-                <Phone className="w-4 h-4 text-[#4ADE80]" />
+                <Phone className="w-4 h-4" />
                 <span>Call: {BRAND.phoneDisplay}</span>
               </a>
             </div>

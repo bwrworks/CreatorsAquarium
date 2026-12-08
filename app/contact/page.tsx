@@ -73,39 +73,37 @@ export default function ContactPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsJsonLd) }}
       />
-      <div className="bg-[#F8FAF8] text-[#0F172A] py-14 sm:py-20 w-full">
+      <div className="bg-white text-[#0A0A0A] py-14 sm:py-20 w-full">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
-          {/* Header */}
           <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[11px] font-bold uppercase tracking-[0.14em] text-[#065F46]">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-100 border border-neutral-300 text-[11px] font-bold uppercase tracking-[0.14em] text-[#0A0A0A]">
               DIRECT CONTACT &amp; BOOKINGS
             </div>
-            <h1 className="text-3xl sm:text-5xl font-serif text-[#0F172A] tracking-tight font-bold">
+            <h1 className="text-3xl sm:text-5xl font-serif text-[#0A0A0A] tracking-tight font-bold">
               Contact Creators Aquarium
             </h1>
-            <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
+            <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
               Request an upfront service quotation, schedule an on-site tank assessment, or message our team directly on WhatsApp.
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-            {/* Left Column: Direct Info & Coverage */}
             <div className="lg:col-span-5 space-y-6">
-              <div className="p-7 sm:p-8 rounded-2xl bg-white border border-[#DCE4DF] space-y-6 shadow-xs">
-                <h2 className="text-2xl font-serif text-[#0F172A] font-bold">
+              <div className="p-7 sm:p-8 rounded-2xl bg-neutral-50 border border-neutral-200 space-y-6 shadow-xs">
+                <h2 className="text-2xl font-serif text-[#0A0A0A] font-bold">
                   Direct Contact Channels
                 </h2>
 
-                <div className="space-y-5 text-xs sm:text-sm text-[#475569]">
+                <div className="space-y-5 text-xs sm:text-sm text-neutral-600">
                   <div className="flex items-start gap-3.5">
-                    <Phone className="w-5 h-5 text-[#15803D] flex-shrink-0 mt-0.5" />
+                    <Phone className="w-5 h-5 text-[#0A0A0A] flex-shrink-0 mt-0.5" />
                     <div>
-                      <span className="block text-[10px] text-[#64748B] uppercase tracking-wider font-semibold">
+                      <span className="block text-[10px] text-neutral-500 uppercase tracking-wider font-semibold">
                         Direct Telephone
                       </span>
                       <a
                         href={`tel:${BRAND.phone.replace(/\s+/g, "")}`}
-                        className="text-base font-bold text-[#0F172A] hover:text-[#15803D] transition-colors"
+                        className="text-base font-bold text-[#0A0A0A] hover:underline"
                       >
                         {BRAND.phoneDisplay}
                       </a>
@@ -113,16 +111,16 @@ export default function ContactPage() {
                   </div>
 
                   <div className="flex items-start gap-3.5">
-                    <MessageCircle className="w-5 h-5 text-[#15803D] flex-shrink-0 mt-0.5" />
+                    <MessageCircle className="w-5 h-5 text-[#0A0A0A] flex-shrink-0 mt-0.5" />
                     <div>
-                      <span className="block text-[10px] text-[#64748B] uppercase tracking-wider font-semibold">
+                      <span className="block text-[10px] text-neutral-500 uppercase tracking-wider font-semibold">
                         WhatsApp Dispatch
                       </span>
                       <a
                         href={getWhatsAppUrl()}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-base font-bold text-[#15803D] hover:text-[#166534] transition-colors"
+                        className="text-base font-bold text-[#0A0A0A] hover:underline"
                       >
                         {BRAND.phoneDisplay} (Direct Chat)
                       </a>
@@ -130,14 +128,14 @@ export default function ContactPage() {
                   </div>
 
                   <div className="flex items-start gap-3.5">
-                    <Mail className="w-5 h-5 text-[#0284C7] flex-shrink-0 mt-0.5" />
+                    <Mail className="w-5 h-5 text-[#0A0A0A] flex-shrink-0 mt-0.5" />
                     <div>
-                      <span className="block text-[10px] text-[#64748B] uppercase tracking-wider font-semibold">
+                      <span className="block text-[10px] text-neutral-500 uppercase tracking-wider font-semibold">
                         Email Inquiries
                       </span>
                       <a
                         href={`mailto:${BRAND.email}`}
-                        className="font-medium text-[#0F172A] hover:text-[#15803D] transition-colors"
+                        className="font-medium text-[#0A0A0A] hover:underline"
                       >
                         {BRAND.email}
                       </a>
@@ -145,22 +143,21 @@ export default function ContactPage() {
                   </div>
 
                   <div className="flex items-start gap-3.5">
-                    <Clock className="w-5 h-5 text-[#0284C7] flex-shrink-0 mt-0.5" />
+                    <Clock className="w-5 h-5 text-[#0A0A0A] flex-shrink-0 mt-0.5" />
                     <div>
-                      <span className="block text-[10px] text-[#64748B] uppercase tracking-wider font-semibold">
+                      <span className="block text-[10px] text-neutral-500 uppercase tracking-wider font-semibold">
                         Operating Hours
                       </span>
-                      <span className="text-[#0F172A] font-medium">{BRAND.hours}</span>
+                      <span className="text-[#0A0A0A] font-medium">{BRAND.hours}</span>
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Bengaluru Locality Coverage */}
-              <div className="p-6 sm:p-7 rounded-2xl bg-white border border-[#DCE4DF] space-y-3 shadow-xs">
+              <div className="p-6 sm:p-7 rounded-2xl bg-neutral-50 border border-neutral-200 space-y-3 shadow-xs">
                 <div className="flex items-center gap-2">
-                  <MapPin className="w-4 h-4 text-[#15803D]" />
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#0F172A]">
+                  <MapPin className="w-4 h-4 text-[#0A0A0A]" />
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
                     Bengaluru Service Coverage
                   </h3>
                 </div>
@@ -168,7 +165,7 @@ export default function ContactPage() {
                   {BENGALURU_LOCALITIES.filter((l) => l !== "Other Bengaluru Area").map((loc) => (
                     <span
                       key={loc}
-                      className="px-2.5 py-1 rounded-md bg-[#F8FAF8] border border-[#DCE4DF] text-[11px] font-medium text-[#475569]"
+                      className="px-2.5 py-1 rounded-md bg-white border border-neutral-200 text-[11px] font-medium text-[#0A0A0A]"
                     >
                       {loc}
                     </span>
@@ -177,9 +174,8 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* Right Column: Quote Intake Form */}
             <div className="lg:col-span-7">
-              <div className="p-7 sm:p-10 rounded-2xl bg-white border border-[#DCE4DF] shadow-md">
+              <div className="p-7 sm:p-10 rounded-2xl bg-white border border-neutral-200 shadow-sm">
                 <ContactForm />
               </div>
             </div>

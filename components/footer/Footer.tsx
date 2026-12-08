@@ -8,9 +8,9 @@ export function Footer() {
   const currentYear = 2026;
 
   return (
-    <footer className="bg-[#0B1F2A] text-slate-300 pt-14 pb-10 border-t border-slate-800">
+    <footer className="bg-[#050505] text-neutral-300 pt-14 pb-10 border-t border-neutral-800">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-10 border-b border-slate-800">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-10 border-b border-neutral-800">
           {/* Col 1 & 2: Brand Logo & Contact */}
           <div className="lg:col-span-2 space-y-4">
             <Link href="/" className="inline-block group py-1">
@@ -25,24 +25,24 @@ export function Footer() {
               </div>
             </Link>
 
-            <p className="text-xs text-slate-300 leading-relaxed max-w-sm">
+            <p className="text-xs text-neutral-400 leading-relaxed max-w-sm">
               Custom aquarium design, turnkey installation (1 ft – 6 ft), and disciplined ongoing maintenance across Bengaluru.
             </p>
 
-            <div className="pt-1 space-y-2 text-xs text-slate-400">
+            <div className="pt-1 space-y-2 text-xs text-neutral-400">
               <div className="flex items-center gap-2">
-                <MapPin className="w-3.5 h-3.5 text-[#4ADE80]" />
+                <MapPin className="w-3.5 h-3.5 text-white" />
                 <span>{BRAND.address}</span>
               </div>
               <div className="flex items-center gap-2">
-                <Clock className="w-3.5 h-3.5 text-[#4ADE80]" />
+                <Clock className="w-3.5 h-3.5 text-white" />
                 <span>{BRAND.hours}</span>
               </div>
               <div className="flex items-center gap-2">
-                <Phone className="w-3.5 h-3.5 text-[#4ADE80]" />
+                <Phone className="w-3.5 h-3.5 text-white" />
                 <a
                   href={`tel:${BRAND.phone.replace(/\s+/g, "")}`}
-                  className="font-semibold text-white hover:text-[#4ADE80] transition-colors"
+                  className="font-semibold text-white hover:text-neutral-300 transition-colors"
                 >
                   {BRAND.phoneDisplay}
                 </a>
@@ -59,24 +59,24 @@ export function Footer() {
               <li>
                 <Link
                   href="/setup"
-                  className="text-white hover:text-[#4ADE80] font-semibold transition-colors flex items-center gap-1.5"
+                  className="text-white hover:text-neutral-300 font-semibold transition-colors flex items-center gap-1.5"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#4ADE80]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-white" />
                   <span>Custom Aquarium Setup</span>
                 </Link>
               </li>
               <li>
-                <Link href="/maintenance" className="hover:text-[#4ADE80] transition-colors">
+                <Link href="/maintenance" className="hover:text-white transition-colors">
                   Aquarium Maintenance
                 </Link>
               </li>
               <li>
-                <Link href="/maintenance#plans" className="hover:text-[#4ADE80] transition-colors">
+                <Link href="/maintenance#plans" className="hover:text-white transition-colors">
                   Monthly Care Plans (AMC)
                 </Link>
               </li>
               <li>
-                <Link href="/maintenance#relocation" className="hover:text-[#4ADE80] transition-colors">
+                <Link href="/maintenance#relocation" className="hover:text-white transition-colors">
                   Aquarium Relocation
                 </Link>
               </li>
@@ -90,27 +90,27 @@ export function Footer() {
             </h4>
             <ul className="space-y-2.5 text-xs">
               <li>
-                <Link href="/gallery" className="hover:text-[#4ADE80] transition-colors">
+                <Link href="/gallery" className="hover:text-white transition-colors">
                   Client Scapes Gallery
                 </Link>
               </li>
               <li>
-                <Link href="/maintenance#process" className="hover:text-[#4ADE80] transition-colors">
+                <Link href="/maintenance#process" className="hover:text-white transition-colors">
                   How Maintenance Works
                 </Link>
               </li>
               <li>
-                <Link href="/#reviews" className="hover:text-[#4ADE80] transition-colors">
+                <Link href="/#reviews" className="hover:text-white transition-colors">
                   Client Reviews
                 </Link>
               </li>
               <li>
-                <Link href="/#faq" className="hover:text-[#4ADE80] transition-colors">
+                <Link href="/#faq" className="hover:text-white transition-colors">
                   FAQs
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-[#4ADE80] transition-colors">
+                <Link href="/contact" className="hover:text-white transition-colors">
                   Contact &amp; Quote Form
                 </Link>
               </li>
@@ -122,7 +122,7 @@ export function Footer() {
             <h4 className="text-[11px] font-bold uppercase tracking-[0.14em] text-white">
               Direct Contact
             </h4>
-            <p className="text-xs text-slate-400 leading-relaxed">
+            <p className="text-xs text-neutral-400 leading-relaxed">
               Send tank or room photos on WhatsApp for an upfront quote.
             </p>
             <div className="space-y-2.5 pt-1">
@@ -130,7 +130,7 @@ export function Footer() {
                 href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#15803D] hover:bg-[#16A34A] text-xs font-bold text-white transition-colors"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white hover:bg-neutral-200 text-xs font-bold text-[#0A0A0A] transition-colors"
               >
                 <MessageCircle className="w-3.5 h-3.5" />
                 <span>WhatsApp: {BRAND.phoneDisplay}</span>
@@ -139,26 +139,25 @@ export function Footer() {
 
               <a
                 href={`mailto:${BRAND.email}`}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-slate-900/70 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 transition-colors"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-xs font-semibold text-neutral-200 transition-colors"
               >
-                <Mail className="w-3.5 h-3.5 text-[#38BDF8]" />
+                <Mail className="w-3.5 h-3.5 text-white" />
                 <span>{BRAND.email}</span>
               </a>
             </div>
           </div>
         </div>
 
-        {/* Copyright and Legal Links */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-400">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-neutral-500">
           <div>
             &copy; {currentYear} Creators Aquarium. All rights reserved. Bengaluru, Karnataka.
           </div>
 
           <div className="flex items-center gap-6">
-            <Link href="/privacy" className="hover:text-[#4ADE80] transition-colors">
+            <Link href="/privacy" className="hover:text-white transition-colors">
               Privacy Notice
             </Link>
-            <Link href="/terms" className="hover:text-[#4ADE80] transition-colors">
+            <Link href="/terms" className="hover:text-white transition-colors">
               Terms &amp; Conditions
             </Link>
           </div>

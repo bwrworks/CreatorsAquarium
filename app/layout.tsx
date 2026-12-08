@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/navigation/Navbar";
 import { Footer } from "@/components/footer/Footer";
@@ -10,15 +11,15 @@ import { getLocalBusinessSchema } from "@/lib/seo";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-serif",
+const foundationDisplay = localFont({
+  src: "./fonts/FoundationTitlesHand-SemiBold.ttf",
+  variable: "--font-foundation",
   display: "swap",
 });
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-jakarta",
   display: "swap",
 });
 
@@ -113,16 +114,16 @@ export default function RootLayout({
   const jsonLd = getLocalBusinessSchema();
 
   return (
-    <html lang="en" className={`${playfair.variable} ${plusJakarta.variable}`}>
+    <html lang="en" className={`${foundationDisplay.variable} ${plusJakarta.variable}`}>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="bg-[#F8FAF8] text-[#0F172A] antialiased selection:bg-[#15803D] selection:text-white">
+      <body className="bg-white text-[#0A0A0A] antialiased selection:bg-[#0A0A0A] selection:text-white">
         <QuoteModalProvider>
-          <div className="flex flex-col min-h-screen bg-[#F8FAF8]">
+          <div className="flex flex-col min-h-screen bg-white">
             <Navbar />
             <main className="flex-grow pt-[72px] pb-16 md:pb-0">{children}</main>
             <Footer />
