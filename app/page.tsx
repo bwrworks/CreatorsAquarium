@@ -16,6 +16,7 @@ import { GALLERY_ITEMS } from "@/lib/data/gallery";
 import { FAQS } from "@/lib/data/faqs";
 import { VERIFIED_REVIEWS } from "@/lib/data/reviews";
 import { TankSizeSelector } from "@/components/ui/TankSizeSelector";
+import { HeroShowcase } from "@/components/ui/HeroShowcase";
 import { ServiceReportCard } from "@/components/ui/ServiceReportCard";
 import { ReviewSection } from "@/components/ui/ReviewSection";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
@@ -57,6 +58,7 @@ export default function HomePage() {
 
   const faqJsonLd = generateFAQSchema(FAQS);
   const reviewJsonLd = generateReviewSchema(VERIFIED_REVIEWS);
+  const heroScapes = GALLERY_ITEMS.filter((item) => item.category !== "Hardscape");
   const clientScapesPreview = GALLERY_ITEMS.slice(0, 6);
 
   return (
@@ -147,78 +149,8 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* Right: Real Client Scapes Collage */}
-              <div className="lg:col-span-6 space-y-3">
-                <div className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-neutral-200 bg-black shadow-xl">
-                  <Image
-                    src="/images/scapes/moss-mountain-planted-aquascape.jpg"
-                    alt="Creators Aquarium Moss Mountain Planted Aquascape"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 640px"
-                    className="object-cover"
-                    priority
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent pointer-events-none" />
-                  <div className="absolute top-3.5 left-3.5 px-3 py-1 rounded-md bg-white/95 backdrop-blur-sm text-[10px] font-bold uppercase tracking-wider text-[#0A0A0A] shadow-xs">
-                    Actual Client Build
-                  </div>
-                  <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-4 text-white">
-                    <div>
-                      <span className="text-[10px] uppercase tracking-wider text-neutral-300 font-bold block">
-                        Planted Nature Aquascape
-                      </span>
-                      <span className="font-serif text-base sm:text-lg font-bold">
-                        Moss Mountain Forest Scape
-                      </span>
-                    </div>
-                    <Link
-                      href="/gallery"
-                      className="px-3 py-1.5 rounded-lg bg-white hover:bg-neutral-200 text-[#0A0A0A] text-[11px] font-bold transition-colors flex-shrink-0"
-                    >
-                      View All 7 Builds →
-                    </Link>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-3 gap-3">
-                  <Link
-                    href="/gallery"
-                    className="group relative aspect-[16/10] rounded-xl overflow-hidden border border-neutral-200 bg-black"
-                  >
-                    <Image
-                      src="/images/scapes/seiryu-stone-rotala-carpet.jpg"
-                      alt="Seiryu stone and red Rotala planted aquarium"
-                      fill
-                      sizes="220px"
-                      className="object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                  </Link>
-                  <Link
-                    href="/gallery"
-                    className="group relative aspect-[16/10] rounded-xl overflow-hidden border border-neutral-200 bg-black"
-                  >
-                    <Image
-                      src="/images/scapes/nano-driftwood-planted-cube.jpg"
-                      alt="Nano driftwood planted cube aquarium"
-                      fill
-                      sizes="220px"
-                      className="object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                  </Link>
-                  <Link
-                    href="/gallery"
-                    className="group relative aspect-[16/10] rounded-xl overflow-hidden border border-neutral-200 bg-black"
-                  >
-                    <Image
-                      src="/images/scapes/dragon-stone-canyon-planted.jpg"
-                      alt="Dragon stone canyon planted aquarium"
-                      fill
-                      sizes="220px"
-                      className="object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                  </Link>
-                </div>
-              </div>
+              {/* Right: Real Client Scapes Collage (rotates on every refresh) */}
+              <HeroShowcase items={heroScapes} />
             </div>
           </div>
         </section>
