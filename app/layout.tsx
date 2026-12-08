@@ -7,6 +7,7 @@ import { Footer } from "@/components/footer/Footer";
 import { QuoteModalProvider } from "@/components/context/QuoteModalContext";
 import { QuoteModal } from "@/components/ui/QuoteModal";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { PageLoader } from "@/components/ui/PageLoader";
 import { getLocalBusinessSchema } from "@/lib/seo";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -122,6 +123,7 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-white text-[#0A0A0A] antialiased selection:bg-[#0A0A0A] selection:text-white">
+        <PageLoader />
         <QuoteModalProvider>
           <div className="flex flex-col min-h-screen bg-white">
             <Navbar />
