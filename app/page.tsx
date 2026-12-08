@@ -14,11 +14,13 @@ import {
 import { BRAND, BENGALURU_LOCALITIES, getWhatsAppUrl } from "@/lib/constants";
 import { GALLERY_ITEMS } from "@/lib/data/gallery";
 import { FAQS } from "@/lib/data/faqs";
+import { VERIFIED_REVIEWS } from "@/lib/data/reviews";
 import { TankSizeSelector } from "@/components/ui/TankSizeSelector";
 import { ServiceReportCard } from "@/components/ui/ServiceReportCard";
+import { ReviewSection } from "@/components/ui/ReviewSection";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { OpenQuoteModalButton } from "@/components/ui/OpenQuoteModalButton";
-import { BASE_URL, generateFAQSchema } from "@/lib/seo";
+import { BASE_URL, generateFAQSchema, generateReviewSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Custom Aquarium Design, Turnkey Setup & Maintenance Bengaluru",
@@ -54,6 +56,7 @@ export default function HomePage() {
   };
 
   const faqJsonLd = generateFAQSchema(FAQS);
+  const reviewJsonLd = generateReviewSchema(VERIFIED_REVIEWS);
   const clientScapesPreview = GALLERY_ITEMS.slice(0, 6);
 
   return (
@@ -66,6 +69,12 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
+      {reviewJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewJsonLd) }}
+        />
+      )}
 
       <div className="bg-[#F8FAF8] text-[#0F172A] w-full">
         {/* 1. HERO */}
@@ -433,7 +442,10 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 6. BENGALURU COVERAGE & FAQ */}
+        {/* 6. CLIENT REVIEWS & PHOTO UPLOAD */}
+        <ReviewSection initialReviews={VERIFIED_REVIEWS} />
+
+        {/* 7. BENGALURU COVERAGE & FAQ */}
         <section id="faq" className="py-16 bg-[#F8FAF8] border-b border-[#DCE4DF]">
           <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12">
             {/* Bengaluru Service Areas */}

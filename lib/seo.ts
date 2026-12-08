@@ -1,6 +1,43 @@
 import { BRAND, BENGALURU_LOCALITIES } from "./constants";
+import type { ClientReview } from "./data/reviews";
 
 export const BASE_URL = "https://www.creatorsaquarium.com";
+
+export function generateReviewSchema(reviews: ClientReview[]) {
+  if (!reviews.length) return null;
+
+  const avg =
+    reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    name: BRAND.name,
+    url: BASE_URL,
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: avg.toFixed(1),
+      reviewCount: reviews.length,
+      bestRating: 5,
+      worstRating: 1,
+    },
+    review: reviews.map((r) => ({
+      "@type": "Review",
+      author: {
+        "@type": "Person",
+        name: r.name,
+      },
+      datePublished: r.createdAt,
+      reviewBody: r.comment,
+      reviewRating: {
+        "@type": "Rating",
+        ratingValue: r.rating,
+        bestRating: 5,
+        worstRating: 1,
+      },
+    })),
+  };
+}
 
 export function generateFAQSchema(faqs: { question: string; answer: string }[]) {
   return {

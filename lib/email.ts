@@ -236,3 +236,139 @@ export async function sendInquiryNotification(
     };
   }
 }
+
+export interface ReviewPhotoAttachment {
+  filename: string;
+  contentType: string;
+  base64Data: string;
+}
+
+export interface ReviewSubmissionPayload {
+  name: string;
+  locality: string;
+  service: string;
+  rating: number;
+  comment: string;
+  photos?: ReviewPhotoAttachment[];
+}
+
+export async function sendReviewNotification(
+  data: ReviewSubmissionPayload
+): Promise<{ success: boolean; id?: string; error?: string; usedFallback?: boolean }> {
+  const subject = `[New Client Review · ${data.rating}★] ${data.name} · ${data.locality}`;
+  const toEmail = DEFAULT_NOTIFICATION_EMAIL;
+
+  const resend = getResendClient();
+  if (!resend) {
+    console.warn("[Resend Warning] RESEND_API_KEY is not configured in environment variables.");
+    return {
+      success: false,
+      error: "RESEND_API_KEY environment variable is not configured",
+    };
+  }
+
+  const reviewSnippet = JSON.stringify(
+    {
+      id: `rev-${Date.now()}`,
+      name: data.name,
+      locality: data.locality,
+      service: data.service,
+      rating: data.rating,
+      comment: data.comment,
+      createdAt: new Date().toISOString().slice(0, 10),
+      verified: true,
+    },
+    null,
+    2
+  );
+
+  const safeName = escapeHtml(data.name);
+  const safeLocality = escapeHtml(data.locality);
+  const safeService = escapeHtml(data.service);
+  const safeComment = escapeHtml(data.comment);
+  const stars = "★".repeat(data.rating) + "☆".repeat(5 - data.rating);
+
+  const buildReviewHtml = (isFallback = false) => `
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>New Client Review</title></head>
+<body style="margin:0;padding:24px;background:#F8FAF8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#0F172A;">
+  <div style="max-width:620px;margin:0 auto;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;overflow:hidden;">
+    <div style="background:#0B1F2A;padding:24px;">
+      <div style="font-size:11px;font-weight:700;letter-spacing:0.14em;color:#4ADE80;text-transform:uppercase;">
+        CREATORS AQUARIUM · NEW CLIENT REVIEW (${stars})
+      </div>
+      <h1 style="margin:6px 0 0;font-size:20px;color:#FFFFFF;">${safeName} · ${safeLocality}</h1>
+      <p style="margin:4px 0 0;font-size:13px;color:#CBD5E1;">${safeService}</p>
+    </div>
+    <div style="padding:24px;space-y:16px;">
+      ${
+        isFallback
+          ? `<div style="background:#FEFCE8;border:1px solid #FDE047;border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:12px;color:#854D0E;">Sent via Resend sandbox sender.</div>`
+          : ""
+      }
+      <p style="font-size:14px;line-height:1.6;color:#1E293B;background:#F8FAF8;padding:14px;border-radius:8px;border:1px solid #E2E8F0;">
+        &ldquo;${safeComment}&rdquo;
+      </p>
+      <p style="font-size:12px;color:#475569;">
+        Attached photos: <strong>${data.photos?.length || 0}</strong>
+      </p>
+      <div style="margin-top:16px;">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:#64748B;margin-bottom:6px;">
+          Ready-to-publish snippet for lib/data/reviews.ts:
+        </div>
+        <pre style="background:#0F172A;color:#E2E8F0;padding:12px;border-radius:8px;font-size:11px;overflow:auto;">${escapeHtml(reviewSnippet)}</pre>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+  `.trim();
+
+  const attachments = (data.photos || []).map((p) => ({
+    filename: p.filename,
+    content: Buffer.from(p.base64Data, "base64"),
+    contentType: p.contentType,
+  }));
+
+  try {
+    const primaryAttempt = await resend.emails.send({
+      from: PRIMARY_FROM_EMAIL,
+      to: toEmail,
+      replyTo: REPLY_TO_EMAIL,
+      subject,
+      html: buildReviewHtml(false),
+      attachments: attachments.length ? attachments : undefined,
+    });
+
+    if (!primaryAttempt.error) {
+      return { success: true, id: primaryAttempt.data?.id, usedFallback: false };
+    }
+
+    const errMsg = primaryAttempt.error.message || "";
+    const isUnverifiedDomain =
+      errMsg.includes("not verified") || primaryAttempt.error.name === "validation_error";
+
+    if (isUnverifiedDomain) {
+      const fallbackAttempt = await resend.emails.send({
+        from: FALLBACK_FROM_EMAIL,
+        to: toEmail,
+        replyTo: REPLY_TO_EMAIL,
+        subject: `[Creators Aquarium Review] ${subject}`,
+        html: buildReviewHtml(true),
+        attachments: attachments.length ? attachments : undefined,
+      });
+
+      if (!fallbackAttempt.error) {
+        return { success: true, id: fallbackAttempt.data?.id, usedFallback: true };
+      }
+
+      return { success: false, error: fallbackAttempt.error.message };
+    }
+
+    return { success: false, error: primaryAttempt.error.message };
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : String(err);
+    return { success: false, error: message };
+  }
+}

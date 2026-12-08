@@ -56,6 +56,11 @@ const nextConfig: NextConfig = {
         destination: "/#faq",
         permanent: true,
       },
+      {
+        source: "/reviews",
+        destination: "/#reviews",
+        permanent: true,
+      },
     ];
   },
 };
