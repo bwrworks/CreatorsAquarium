@@ -1,17 +1,9 @@
 import React from "react";
 import Image from "next/image";
-import Link from "next/link";
 import type { Metadata } from "next";
-import {
-  ArrowRight,
-  MessageCircle,
-  Phone,
-  CheckCircle2,
-  Layers,
-  Wrench,
-} from "lucide-react";
+import { ArrowRight, MessageCircle, Phone, CheckCircle2, Layers } from "lucide-react";
 import { BRAND, getWhatsAppUrl } from "@/lib/constants";
-import { AQUARIUM_TYPES, TURNKEY_INCLUSIONS, TURNKEY_STEPS } from "@/lib/data/setup";
+import { AQUARIUM_TYPES, TURNKEY_INCLUSIONS } from "@/lib/data/setup";
 import { TankSizeSelector } from "@/components/ui/TankSizeSelector";
 import { OpenQuoteModalButton } from "@/components/ui/OpenQuoteModalButton";
 import { generateBreadcrumbSchema, BASE_URL } from "@/lib/seo";
@@ -44,7 +36,7 @@ export const metadata: Metadata = {
 export default function NewSetupPage() {
   const breadcrumbsJsonLd = generateBreadcrumbSchema([
     { name: "Home", url: "/" },
-    { name: "New Setup", url: "/setup" },
+    { name: "Custom Setup", url: "/setup" },
   ]);
 
   const serviceJsonLd = {
@@ -88,6 +80,47 @@ export default function NewSetupPage() {
     },
   ];
 
+  const labourTiers = [
+    {
+      title: "Freshwater Community Setup",
+      price: "from ₹2,999",
+      desc: "Cabinet leveling, filtration assembly, gravel/sand layout, water conditioning, and biological seeding.",
+    },
+    {
+      title: "Planted Nature Aquascape",
+      price: "from ₹6,999",
+      desc: "Aquasoil grading, stone/driftwood hardscaping, aquatic planting, CO₂ regulator tuning, and lighting setup.",
+    },
+    {
+      title: "Marine Fish-Only Setup",
+      price: "from ₹12,999",
+      desc: "Sump plumbing, skimmer commissioning, optical salinity calibration, rock bonding, and cycle start.",
+    },
+  ];
+
+  const setupSteps = [
+    {
+      step: "01",
+      title: "Consult & Measure",
+      desc: "Share room photos and dimensions on WhatsApp; we recommend size, style, and filtration.",
+    },
+    {
+      step: "02",
+      title: "Itemized Quote",
+      desc: "Approve exact glass, cabinet, lighting, and hardscape specifications before we start.",
+    },
+    {
+      step: "03",
+      title: "Build & Aquascape",
+      desc: "We fabricate, deliver, level the stand, plumb filtration, scape, and test for leaks.",
+    },
+    {
+      step: "04",
+      title: "Cycle & Handover",
+      desc: "Water parameters checked and lighting timers set—with clear guidance on when to add fish.",
+    },
+  ];
+
   return (
     <>
       <script
@@ -99,13 +132,13 @@ export default function NewSetupPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsJsonLd) }}
       />
 
-      <div className="bg-[#F8FAF8] text-[#0F172A] py-14 sm:py-20 w-full">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-20">
-          {/* 1. HERO SECTION */}
+      <div className="bg-[#F8FAF8] text-[#0F172A] py-14 sm:py-18 w-full">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-16">
+          {/* 1. HERO */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-5">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[11px] font-bold uppercase tracking-[0.14em] text-[#065F46]">
-                TURNKEY AQUARIUM STUDIO
+                CUSTOM AQUARIUM BUILDS · 1 FT TO 6 FT
               </div>
 
               <h1 className="text-3xl sm:text-5xl font-serif text-[#0F172A] tracking-tight leading-[1.12] font-bold">
@@ -113,21 +146,15 @@ export default function NewSetupPage() {
               </h1>
 
               <p className="text-base sm:text-lg text-[#475569] leading-relaxed max-w-2xl">
-                From your first idea to a fully fabricated, aquascaped, and commissioned aquarium. We design and install custom freshwater, planted, and marine fish-only systems from 1 ft to 6 ft across Bengaluru.
+                We design, source, fabricate, and install complete freshwater, planted, and marine fish-only systems across Bengaluru—from compact desktop cubes to 6 ft living-room displays.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 text-xs text-[#64748B] font-mono">
-                <span className="text-[#15803D] font-bold">Setup labour from ₹2,999</span>
-                <span>•</span>
-                <span>1 FT to 6 FT &amp; Custom Architectural</span>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3.5 pt-2">
+              <div className="flex flex-wrap items-center gap-3.5 pt-1">
                 <OpenQuoteModalButton
                   service="NEW SETUP"
                   className="px-7 py-3.5 rounded-lg bg-[#15803D] hover:bg-[#166534] text-white text-xs font-bold uppercase tracking-wider transition-colors flex items-center gap-2 cursor-pointer shadow-sm"
                 >
-                  <span>Request a Quote</span>
+                  <span>Request Setup Quote</span>
                   <ArrowRight className="w-4 h-4" />
                 </OpenQuoteModalButton>
 
@@ -169,53 +196,48 @@ export default function NewSetupPage() {
             </div>
           </div>
 
-          {/* 2. THE THREE AQUARIUM TYPES */}
+          {/* 2. ECOSYSTEM TYPES & STARTING LABOUR TIERS */}
           <div className="space-y-8 pt-12 border-t border-[#DCE4DF]">
             <div className="max-w-2xl space-y-2">
               <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0284C7]">
-                SYSTEM VARIETIES
+                ECOSYSTEMS &amp; SETUP LABOUR
               </span>
               <h2 className="text-2xl sm:text-4xl font-serif text-[#0F172A] font-bold">
-                Three Distinct Living Ecosystems
+                Three Setup Categories
               </h2>
               <p className="text-xs sm:text-sm text-[#475569]">
-                Tailored around your aesthetic vision, maintenance preference, and room lighting.
+                Already bought your own tank, or want a complete turnkey build? Setup labour rates start from:
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
-              {AQUARIUM_TYPES.map((type) => (
-                <div
-                  key={type.id}
-                  className="rounded-2xl bg-white border border-[#DCE4DF] hover:border-[#15803D]/50 p-7 flex flex-col justify-between shadow-xs hover:shadow-md transition-all space-y-5"
-                >
-                  <div className="space-y-3">
-                    <div>
-                      <span className="text-[10px] uppercase font-bold tracking-[0.14em] text-[#15803D]">
-                        {type.subtitle}
-                      </span>
-                      <h3 className="text-2xl font-serif text-[#0F172A] font-bold mt-0.5">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {AQUARIUM_TYPES.map((type, idx) => {
+                const labour = labourTiers[idx];
+                return (
+                  <div
+                    key={type.id}
+                    className="rounded-2xl bg-white border border-[#DCE4DF] hover:border-[#15803D]/50 p-7 flex flex-col justify-between shadow-xs space-y-5"
+                  >
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[10px] uppercase font-bold tracking-[0.14em] text-[#15803D]">
+                          {type.subtitle}
+                        </span>
+                        <span className="text-xs font-bold text-[#0284C7]">
+                          Labour {labour.price}
+                        </span>
+                      </div>
+                      <h3 className="text-2xl font-serif text-[#0F172A] font-bold">
                         {type.title}
                       </h3>
+                      <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                        {type.description}
+                      </p>
+                      <p className="text-xs text-[#64748B] leading-relaxed pt-1 border-t border-[#EFF4F1]">
+                        {labour.desc}
+                      </p>
                     </div>
 
-                    <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
-                      {type.description}
-                    </p>
-
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {type.types.map((t, i) => (
-                        <span
-                          key={i}
-                          className="px-2.5 py-1 rounded-md bg-[#F8FAF8] border border-[#DCE4DF] text-[11px] text-[#334155] font-medium"
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="pt-4 border-t border-[#EFF4F1]">
                     <OpenQuoteModalButton
                       service={`NEW SETUP (${type.title.toUpperCase()})`}
                       tankType={type.title}
@@ -224,52 +246,41 @@ export default function NewSetupPage() {
                       Inquire About {type.title}
                     </OpenQuoteModalButton>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 
           {/* 3. TANK SIZE SELECTOR */}
-          <div className="space-y-8 border-t border-[#DCE4DF] pt-16">
+          <div className="space-y-8 border-t border-[#DCE4DF] pt-14">
             <div className="text-center max-w-2xl mx-auto space-y-2">
               <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#15803D]">
-                DIMENSIONAL PLANNING
+                CHOOSE YOUR FOOTPRINT
               </span>
               <h2 className="text-2xl sm:text-4xl font-serif text-[#0F172A] font-bold">
-                Choose Your Aquarium Size
+                1 ft Desktop to 6 ft Statement Tanks
               </h2>
-              <p className="text-xs sm:text-sm text-[#475569]">
-                Select a standard footprint or request custom architectural dimensions for room dividers and recessed alcoves.
-              </p>
             </div>
 
             <TankSizeSelector />
           </div>
 
-          {/* 4. COMPLETE TURNKEY PACKAGE & SETUP LABOUR GUIDANCE */}
-          <div className="space-y-8 border-t border-[#DCE4DF] pt-16">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-              <div className="max-w-2xl space-y-2">
-                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0284C7]">
-                  COMPLETE SPECIFICATION
-                </span>
-                <h2 className="text-2xl sm:text-4xl font-serif text-[#0F172A] font-bold">
-                  What&apos;s Included in a Turnkey Setup
-                </h2>
-              </div>
-              <Link
-                href="/services/setup"
-                className="text-xs font-bold text-[#15803D] hover:text-[#166534] uppercase tracking-wider"
-              >
-                View Setup Labour Tiers →
-              </Link>
+          {/* 4. TURNKEY INCLUSIONS & 4-STEP PROCESS */}
+          <div className="space-y-10 border-t border-[#DCE4DF] pt-14">
+            <div className="max-w-2xl space-y-2">
+              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0284C7]">
+                WHAT WE HANDLE
+              </span>
+              <h2 className="text-2xl sm:text-4xl font-serif text-[#0F172A] font-bold">
+                Turnkey Build &amp; Commissioning Scope
+              </h2>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {TURNKEY_INCLUSIONS.map((section, idx) => (
                 <div
                   key={idx}
-                  className="rounded-xl bg-white border border-[#DCE4DF] p-6 shadow-xs space-y-2.5"
+                  className="rounded-xl bg-white border border-[#DCE4DF] p-5 shadow-xs space-y-2.5"
                 >
                   <div className="flex items-center gap-2">
                     <Layers className="w-4 h-4 text-[#15803D]" />
@@ -280,7 +291,7 @@ export default function NewSetupPage() {
                   <ul className="space-y-1.5 text-xs text-[#475569]">
                     {section.items.map((item, i) => (
                       <li key={i} className="flex items-start gap-2">
-                        <span className="text-[#15803D] font-bold">•</span>
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#15803D] flex-shrink-0 mt-0.5" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -289,74 +300,31 @@ export default function NewSetupPage() {
               ))}
             </div>
 
-            {/* Commissioning Scope Box */}
-            <div className="rounded-2xl bg-[#EFF4F1] border border-[#DCE4DF] p-7 sm:p-9 space-y-4">
-              <div className="flex items-center gap-2">
-                <Wrench className="w-5 h-5 text-[#15803D]" />
-                <h3 className="text-lg font-serif text-[#0F172A] font-bold">
-                  System Commissioning Checklist
-                </h3>
-              </div>
-              <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
-                Before handover, our technicians execute a standardized operational &amp; safety checklist:
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-1">
-                {[
-                  "Leak inspection & seal verification",
-                  "Equipment testing (pumps, heaters, skimmers)",
-                  "Plumbing checks & valve calibration",
-                  "Water preparation & conditioning",
-                  "Lighting configuration & timer setup",
-                  "Initial parameter checks (pH, TDS, temperature)",
-                  "Customer handover & operation walkthrough",
-                ].map((item, i) => (
-                  <div key={i} className="flex items-center gap-2 text-xs text-[#0F172A] font-medium">
-                    <CheckCircle2 className="w-4 h-4 text-[#15803D] flex-shrink-0" />
-                    <span>{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* 5. 8-STEP TURNKEY PROCESS */}
-          <div className="space-y-8 border-t border-[#DCE4DF] pt-16">
-            <div className="text-center max-w-2xl mx-auto space-y-2">
-              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#15803D]">
-                TURNKEY TIMELINE
-              </span>
-              <h2 className="text-2xl sm:text-4xl font-serif text-[#0F172A] font-bold">
-                From Idea to Aquarium
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {TURNKEY_STEPS.map((s, idx) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-4">
+              {setupSteps.map((s) => (
                 <div
-                  key={idx}
-                  className="rounded-xl bg-white border border-[#DCE4DF] p-6 shadow-xs space-y-2.5"
+                  key={s.step}
+                  className="rounded-xl bg-[#EFF4F1] border border-[#DCE4DF] p-5 space-y-1.5"
                 >
-                  <span className="font-mono text-2xl font-extrabold text-[#0284C7] block">
+                  <span className="font-mono text-lg font-extrabold text-[#0284C7] block">
                     {s.step}
                   </span>
                   <h3 className="text-base font-serif text-[#0F172A] font-bold">
                     {s.title}
                   </h3>
-                  <p className="text-xs text-[#475569] leading-relaxed">
-                    {s.desc}
-                  </p>
+                  <p className="text-xs text-[#475569] leading-relaxed">{s.desc}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* 6. FINAL CTA */}
-          <div className="p-10 sm:p-14 rounded-2xl bg-[#0B1F2A] text-white text-center space-y-6 shadow-xl">
-            <h2 className="text-2xl sm:text-4xl font-serif font-bold">
-              Ready to Design Your Custom Aquarium?
+          {/* 5. CTA */}
+          <div className="p-10 rounded-2xl bg-[#0B1F2A] text-white text-center space-y-5">
+            <h2 className="text-2xl sm:text-3xl font-serif font-bold">
+              Plan Your Custom Aquarium
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 max-w-lg mx-auto">
-              Share your room dimensions, preferred aquarium style, and space photos on WhatsApp or request a formal design consultation.
+              Send a photo of the wall or corner you have in mind on WhatsApp for a free layout recommendation and quote.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4 pt-1">

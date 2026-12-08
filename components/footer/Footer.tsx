@@ -8,25 +8,25 @@ export function Footer() {
   const currentYear = 2026;
 
   return (
-    <footer className="bg-[#0B1F2A] text-slate-300 pt-16 pb-12 border-t border-slate-800">
+    <footer className="bg-[#0B1F2A] text-slate-300 pt-14 pb-10 border-t border-slate-800">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-800">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-10 border-b border-slate-800">
           {/* Col 1 & 2: Brand Logo & Contact */}
-          <div className="lg:col-span-2 space-y-5">
+          <div className="lg:col-span-2 space-y-4">
             <Link href="/" className="inline-block group py-1">
-              <div className="relative w-56 sm:w-64 aspect-[751/665]">
+              <div className="relative w-52 sm:w-60 aspect-[751/665]">
                 <Image
                   src="/brand/logo-clean.png"
                   alt="Creators Aquarium - Where Oceans Meet Nature"
                   fill
-                  sizes="(max-width: 640px) 224px, 256px"
+                  sizes="(max-width: 640px) 208px, 240px"
                   className="object-contain object-left transition-transform duration-300 group-hover:scale-[1.02]"
                 />
               </div>
             </Link>
 
             <p className="text-xs text-slate-300 leading-relaxed max-w-sm">
-              Custom aquarium design, build, turnkey installation, and disciplined ongoing maintenance across Bengaluru. From 1 ft nano cubes to 6 ft statement ecosystems.
+              Custom aquarium design, turnkey installation (1 ft – 6 ft), and disciplined ongoing maintenance across Bengaluru.
             </p>
 
             <div className="pt-1 space-y-2 text-xs text-slate-400">
@@ -50,10 +50,10 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Col 3: Setup & Maintenance Services */}
+          {/* Col 3: Services */}
           <div className="space-y-3">
             <h4 className="text-[11px] font-bold uppercase tracking-[0.14em] text-white">
-              Aquarium Services
+              Services
             </h4>
             <ul className="space-y-2.5 text-xs">
               <li>
@@ -71,62 +71,42 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/services/planted-aquarium" className="hover:text-[#4ADE80] transition-colors">
-                  Planted Aquascape Care
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/marine-aquarium" className="hover:text-[#4ADE80] transition-colors">
-                  Marine Fish-Only Care
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/relocation" className="hover:text-[#4ADE80] transition-colors">
-                  Aquarium Relocation
-                </Link>
-              </li>
-              <li>
-                <Link href="/maintenance-plans" className="hover:text-[#4ADE80] transition-colors">
+                <Link href="/maintenance#plans" className="hover:text-[#4ADE80] transition-colors">
                   Monthly Care Plans (AMC)
+                </Link>
+              </li>
+              <li>
+                <Link href="/maintenance#relocation" className="hover:text-[#4ADE80] transition-colors">
+                  Aquarium Relocation
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Col 4: Company & Guides */}
+          {/* Col 4: Quick Links */}
           <div className="space-y-3">
             <h4 className="text-[11px] font-bold uppercase tracking-[0.14em] text-white">
-              Company & Guides
+              Explore
             </h4>
             <ul className="space-y-2.5 text-xs">
-              <li>
-                <Link href="/about" className="hover:text-[#4ADE80] transition-colors">
-                  About Us & Standards
-                </Link>
-              </li>
-              <li>
-                <Link href="/how-it-works" className="hover:text-[#4ADE80] transition-colors">
-                  How It Works (SOP)
-                </Link>
-              </li>
-              <li>
-                <Link href="/faq" className="hover:text-[#4ADE80] transition-colors">
-                  Frequently Asked Questions
-                </Link>
-              </li>
               <li>
                 <Link href="/gallery" className="hover:text-[#4ADE80] transition-colors">
                   Client Scapes Gallery
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="hover:text-[#4ADE80] transition-colors">
-                  All Services Directory
+                <Link href="/maintenance#process" className="hover:text-[#4ADE80] transition-colors">
+                  How Maintenance Works
+                </Link>
+              </li>
+              <li>
+                <Link href="/#faq" className="hover:text-[#4ADE80] transition-colors">
+                  FAQs
                 </Link>
               </li>
               <li>
                 <Link href="/contact" className="hover:text-[#4ADE80] transition-colors">
-                  Contact & Bengaluru Areas
+                  Contact &amp; Quote Form
                 </Link>
               </li>
             </ul>
@@ -138,7 +118,7 @@ export function Footer() {
               Direct Contact
             </h4>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Send tank or room photos on WhatsApp for an itemized quote before scheduling.
+              Send tank or room photos on WhatsApp for an upfront quote.
             </p>
             <div className="space-y-2.5 pt-1">
               <a
@@ -174,7 +154,7 @@ export function Footer() {
               Privacy Notice
             </Link>
             <Link href="/terms" className="hover:text-[#4ADE80] transition-colors">
-              Terms & Conditions
+              Terms &amp; Conditions
             </Link>
           </div>
         </div>

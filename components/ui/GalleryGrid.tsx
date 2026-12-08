@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { ArrowRight, Compass, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Compass } from "lucide-react";
 import { GalleryItem } from "@/lib/data/gallery";
 import { useQuoteModal } from "@/components/context/QuoteModalContext";
 
@@ -14,7 +14,7 @@ export function GalleryGrid({ items }: GalleryGridProps) {
   const { openQuoteModal } = useQuoteModal();
   const [activeCategory, setActiveCategory] = useState<string>("All");
 
-  const categories = ["All", "Planted", "Freshwater", "Setup", "Maintenance", "Process"];
+  const categories = ["All", "Planted", "Freshwater", "Hardscape"];
 
   const filteredItems =
     activeCategory === "All"
@@ -59,12 +59,6 @@ export function GalleryGrid({ items }: GalleryGridProps) {
               <div className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-white/95 backdrop-blur-sm border border-[#DCE4DF] text-[10px] uppercase font-bold text-[#0F172A] shadow-xs">
                 {item.category}
               </div>
-              {item.isClientBuild && (
-                <div className="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-[#15803D]/95 backdrop-blur-sm text-[10px] uppercase font-bold text-white flex items-center gap-1 shadow-xs">
-                  <CheckCircle2 className="w-3 h-3" />
-                  <span>Client Build</span>
-                </div>
-              )}
             </div>
 
             <div className="p-6 flex flex-col flex-grow justify-between space-y-4">
@@ -75,9 +69,9 @@ export function GalleryGrid({ items }: GalleryGridProps) {
                   <span className="text-[#CBD5E1]">·</span>
                   <span className="font-mono text-[10px] text-[#64748B]">{item.tankSpec}</span>
                 </div>
-                <h3 className="text-lg font-serif text-[#0F172A] font-bold group-hover:text-[#15803D] transition-colors">
+                <h2 className="text-lg font-serif text-[#0F172A] font-bold group-hover:text-[#15803D] transition-colors">
                   {item.title}
-                </h3>
+                </h2>
                 <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
                   {item.description}
                 </p>
@@ -86,7 +80,12 @@ export function GalleryGrid({ items }: GalleryGridProps) {
               <div className="pt-4 border-t border-[#EFF4F1]">
                 <button
                   type="button"
-                  onClick={() => openQuoteModal(`NEW SETUP: ${item.title}`, item.category === "Freshwater" ? "Freshwater" : "Planted")}
+                  onClick={() =>
+                    openQuoteModal(
+                      `NEW SETUP: ${item.title}`,
+                      item.category === "Freshwater" ? "Freshwater" : "Planted"
+                    )
+                  }
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-[#15803D] hover:text-[#166534] transition-colors uppercase tracking-wider cursor-pointer"
                 >
                   <span>Build Similar Tank</span>

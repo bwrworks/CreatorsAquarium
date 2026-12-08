@@ -32,11 +32,9 @@ export function Navbar() {
 
   const navLinks = [
     { name: "Home", href: "/" },
-    { name: "New Setup", href: "/setup" },
-    { name: "Maintenance", href: "/maintenance" },
-    { name: "Plans", href: "/maintenance-plans" },
+    { name: "Custom Setup", href: "/setup" },
+    { name: "Maintenance & Plans", href: "/maintenance" },
     { name: "Gallery", href: "/gallery" },
-    { name: "How It Works", href: "/how-it-works" },
     { name: "Contact", href: "/contact" },
   ];
 
