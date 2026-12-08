@@ -22,7 +22,7 @@ export function ServiceReportCard() {
   ];
 
   return (
-    <div className="relative rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8 max-w-3xl mx-auto shadow-md text-[#0A0A0A]">
+    <div className="relative rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8 w-full shadow-md text-[#0A0A0A]">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 pb-5 mb-5">
         <div>
           <div className="flex items-center gap-2 mb-1">

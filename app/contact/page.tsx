@@ -74,7 +74,7 @@ export default function ContactPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsJsonLd) }}
       />
       <div className="bg-white text-[#0A0A0A] py-14 sm:py-20 w-full">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
+        <div className="w-full px-4 sm:px-8 lg:px-14 space-y-12">
           <div className="max-w-3xl space-y-4">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-100 border border-neutral-300 text-[11px] font-bold uppercase tracking-[0.14em] text-[#0A0A0A]">
               DIRECT CONTACT &amp; BOOKINGS

@@ -81,7 +81,7 @@ export default function HomePage() {
       <div className="bg-white text-[#0A0A0A] w-full">
         {/* 1. HERO */}
         <section className="relative w-full border-b border-neutral-200 py-12 lg:py-18 bg-gradient-to-b from-white to-neutral-50">
-          <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+          <div className="w-full px-4 sm:px-8 lg:px-14">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               {/* Left */}
               <div className="lg:col-span-6 space-y-6">
@@ -157,7 +157,7 @@ export default function HomePage() {
 
         {/* 2. TWO CLEAR PATHS */}
         <section className="py-14 lg:py-16 border-b border-neutral-200 bg-white">
-          <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+          <div className="w-full px-4 sm:px-8 lg:px-14">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="rounded-2xl bg-neutral-50 border border-neutral-200 hover:border-[#0A0A0A] p-7 sm:p-8 flex flex-col justify-between space-y-6 transition-all">
                 <div className="space-y-3">
@@ -234,7 +234,7 @@ export default function HomePage() {
 
         {/* 3. REAL CLIENT AQUASCAPES */}
         <section className="py-16 border-b border-neutral-200 bg-neutral-50">
-          <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
+          <div className="w-full px-4 sm:px-8 lg:px-14 space-y-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div className="space-y-1.5">
                 <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-neutral-500">
@@ -305,7 +305,7 @@ export default function HomePage() {
 
         {/* 4. TANK SIZE CONFIGURATOR */}
         <section className="py-16 border-b border-neutral-200 bg-white">
-          <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
+          <div className="w-full px-4 sm:px-8 lg:px-14 space-y-8">
             <div className="text-center max-w-2xl mx-auto space-y-2">
               <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-neutral-500">
                 CUSTOM TANK PLANNER
@@ -324,7 +324,7 @@ export default function HomePage() {
 
         {/* 5. DIGITAL SERVICE REPORT & TRANSPARENCY */}
         <section className="py-16 border-b border-neutral-200 bg-neutral-50">
-          <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+          <div className="w-full px-4 sm:px-8 lg:px-14">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               <div className="lg:col-span-5 space-y-5">
                 <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-neutral-500">
@@ -377,7 +377,7 @@ export default function HomePage() {
 
         {/* 7. BENGALURU COVERAGE & FAQ */}
         <section id="faq" className="py-16 bg-neutral-50 border-b border-neutral-200">
-          <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div className="w-full px-4 sm:px-8 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12">
             <div className="lg:col-span-5 space-y-5">
               <div className="space-y-2">
                 <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-neutral-500 flex items-center gap-1.5">

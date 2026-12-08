@@ -46,7 +46,7 @@ export function Navbar() {
             : "bg-white/90 backdrop-blur-sm border-b border-neutral-200/80"
         }`}
       >
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="w-full px-4 sm:px-8 lg:px-14">
           <div className="flex items-center justify-between gap-4">
             <Link
               href="/"

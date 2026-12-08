@@ -17,7 +17,7 @@ export function TankSizeSelector() {
 
   return (
     <div className="space-y-7">
-      <div className="flex flex-wrap items-center justify-center gap-2 p-2 rounded-xl bg-white border border-neutral-200 max-w-3xl mx-auto shadow-xs">
+      <div className="flex flex-wrap items-center justify-center gap-2 p-2 rounded-xl bg-white border border-neutral-200 w-fit mx-auto shadow-xs">
         {TANK_SIZES.map((s) => {
           const isSelected = s.id === selectedSizeId;
           return (
@@ -37,7 +37,7 @@ export function TankSizeSelector() {
         })}
       </div>
 
-      <div className="rounded-2xl bg-white border border-neutral-200 p-6 sm:p-10 shadow-sm relative overflow-hidden max-w-5xl mx-auto">
+      <div className="rounded-2xl bg-white border border-neutral-200 p-6 sm:p-10 shadow-sm relative overflow-hidden w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-8 space-y-4">
             <div className="flex flex-wrap items-center gap-2.5">

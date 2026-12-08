@@ -186,7 +186,7 @@ export function ReviewSection({ initialReviews }: ReviewSectionProps) {
 
   return (
     <section id="reviews" className="py-16 border-b border-neutral-200 bg-white">
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
+      <div className="w-full px-4 sm:px-8 lg:px-14 space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-1.5 max-w-2xl">
             <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-neutral-500">
