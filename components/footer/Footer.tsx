@@ -8,7 +8,7 @@ export function Footer() {
   const currentYear = 2026;
 
   return (
-    <footer className="bg-[#050505] text-neutral-300 pt-14 pb-10 border-t border-neutral-800">
+    <footer className="bg-[#050505] text-neutral-300 pt-14 pb-24 md:pb-10 border-t border-neutral-800">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-10 border-b border-neutral-800">
           {/* Col 1 & 2: Brand Logo & Contact */}
@@ -52,9 +52,9 @@ export function Footer() {
 
           {/* Col 3: Services */}
           <div className="space-y-3">
-            <h4 className="text-[11px] font-bold uppercase tracking-[0.14em] text-white">
+            <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-white">
               Services
-            </h4>
+            </h2>
             <ul className="space-y-2.5 text-xs">
               <li>
                 <Link
@@ -85,9 +85,9 @@ export function Footer() {
 
           {/* Col 4: Quick Links */}
           <div className="space-y-3">
-            <h4 className="text-[11px] font-bold uppercase tracking-[0.14em] text-white">
+            <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-white">
               Explore
-            </h4>
+            </h2>
             <ul className="space-y-2.5 text-xs">
               <li>
                 <Link href="/gallery" className="hover:text-white transition-colors">
@@ -119,9 +119,9 @@ export function Footer() {
 
           {/* Col 5: Direct Action */}
           <div className="space-y-4">
-            <h4 className="text-[11px] font-bold uppercase tracking-[0.14em] text-white">
+            <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-white">
               Direct Contact
-            </h4>
+            </h2>
             <p className="text-xs text-neutral-400 leading-relaxed">
               Send tank or room photos on WhatsApp for an upfront quote.
             </p>

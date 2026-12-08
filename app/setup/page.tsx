@@ -9,9 +9,9 @@ import { OpenQuoteModalButton } from "@/components/ui/OpenQuoteModalButton";
 import { generateBreadcrumbSchema, BASE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Custom Aquarium Design & Turnkey Setup Bengaluru | 1ft to 6ft",
+  title: "Custom Aquarium Setup Bengaluru (1ft – 6ft)",
   description:
-    "End-to-end custom aquarium design, sourcing, fabrication, and installation across Bengaluru. Freshwater community, planted nature aquascapes, and marine fish-only systems from 1 ft to 6 ft.",
+    "Turnkey custom freshwater, planted, and marine fish-only aquariums from 1 ft to 6 ft in Bengaluru. Design, fabrication, cabinetry, and setup.",
   keywords: [
     "custom aquarium setup Bangalore",
     "aquarium design Bengaluru",

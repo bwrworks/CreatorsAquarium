@@ -16,9 +16,9 @@ import { OpenQuoteModalButton } from "@/components/ui/OpenQuoteModalButton";
 import { generateBreadcrumbSchema, BASE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Aquarium Maintenance, Monthly AMC Plans & Relocation Bengaluru",
+  title: "Aquarium Maintenance, AMC Plans & Relocation",
   description:
-    "Aquarium cleaning, planted tank trimming, marine fish-only care, monthly AMC plans (from ₹1,499/mo), and safe tank relocation across Bengaluru. Single visits from ₹799.",
+    "Aquarium cleaning (from ₹799), planted care, marine fish-only upkeep, monthly AMC plans (from ₹1,499/mo), and safe tank relocation in Bengaluru.",
   keywords: [
     "aquarium maintenance Bangalore",
     "fish tank cleaning Bengaluru",

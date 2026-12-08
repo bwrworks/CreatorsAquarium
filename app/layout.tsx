@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter_Tight, Inter } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/navigation/Navbar";
@@ -22,6 +22,12 @@ const inter = Inter({
   variable: "--font-body",
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#0A0A0A",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.creatorsaquarium.com"),
@@ -126,7 +132,7 @@ export default function RootLayout({
         <QuoteModalProvider>
           <div className="flex flex-col min-h-screen bg-white">
             <Navbar />
-            <main className="flex-grow pt-[72px] pb-16 md:pb-0">{children}</main>
+            <main className="flex-grow pt-[68px]">{children}</main>
             <Footer />
           </div>
           <QuoteModal />

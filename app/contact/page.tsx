@@ -6,9 +6,9 @@ import { ContactForm } from "@/components/ui/ContactForm";
 import { generateBreadcrumbSchema, BASE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Contact Creators Aquarium Bengaluru | Book Service & WhatsApp",
+  title: "Contact & Book Aquarium Service Bengaluru",
   description:
-    "Request upfront aquarium setup or maintenance quotations, schedule on-site tank diagnostics, or message Creators Aquarium directly on WhatsApp in Bengaluru. Call +91 92063 36482.",
+    "Request an aquarium setup or maintenance quote in Bengaluru, or message us directly on WhatsApp. Call +91 92063 36482 (9 AM – 7:30 PM).",
   keywords: [
     "contact aquarium cleaner Bangalore",
     "book fish tank service Bengaluru",

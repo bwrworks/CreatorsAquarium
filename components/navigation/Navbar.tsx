@@ -40,10 +40,10 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
+        className={`fixed top-0 left-0 right-0 z-50 h-[68px] flex items-center transition-all duration-200 ${
           isScrolled
-            ? "bg-white/95 backdrop-blur-md border-b border-neutral-200 shadow-sm py-2.5"
-            : "bg-white/90 backdrop-blur-sm border-b border-neutral-200/80 py-3"
+            ? "bg-white/95 backdrop-blur-md border-b border-neutral-200 shadow-sm"
+            : "bg-white/90 backdrop-blur-sm border-b border-neutral-200/80"
         }`}
       >
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
@@ -129,7 +129,7 @@ export function Navbar() {
       </header>
 
       {mobileMenuOpen && (
-        <div className="fixed inset-x-0 bottom-0 top-[64px] z-40 bg-white border-t border-neutral-200 px-6 py-6 flex flex-col justify-between overflow-y-auto lg:hidden shadow-xl">
+        <div className="fixed inset-x-0 bottom-0 top-[68px] z-40 bg-white border-t border-neutral-200 px-6 py-6 flex flex-col justify-between overflow-y-auto lg:hidden shadow-xl">
           <div className="flex flex-col space-y-1">
             <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 pb-2 font-bold border-b border-neutral-200">
               Navigation

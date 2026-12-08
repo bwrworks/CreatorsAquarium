@@ -11,6 +11,12 @@ export const metadata: Metadata = {
   alternates: {
     canonical: `${BASE_URL}/terms`,
   },
+  openGraph: {
+    title: "Service Terms & Conditions | Creators Aquarium",
+    description:
+      "Service terms, upfront quotation policy, biological care standards, and Bengaluru service conditions for Creators Aquarium.",
+    url: `${BASE_URL}/terms`,
+  },
 };
 
 export default function TermsPage() {

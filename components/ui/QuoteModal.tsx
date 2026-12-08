@@ -217,7 +217,7 @@ ${notes ? `Notes: ${notes}\n` : ""}I will share photos of my tank here on WhatsA
   }
 
   const inputClass =
-    "w-full px-3.5 py-2.5 rounded-lg bg-neutral-50 border border-neutral-300 text-xs text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A] focus:ring-2 focus:ring-neutral-900/10 transition-colors placeholder-neutral-400";
+    "w-full px-3.5 py-2.5 rounded-lg bg-neutral-50 border border-neutral-300 text-base sm:text-xs text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A] focus:ring-2 focus:ring-neutral-900/10 transition-colors placeholder-neutral-400";
 
   return (
     <div className="space-y-5">

@@ -11,6 +11,12 @@ export const metadata: Metadata = {
   alternates: {
     canonical: `${BASE_URL}/privacy`,
   },
+  openGraph: {
+    title: "Privacy Notice | Creators Aquarium",
+    description:
+      "Privacy notice for Creators Aquarium in compliance with India's Digital Personal Data Protection Rules 2025.",
+    url: `${BASE_URL}/privacy`,
+  },
 };
 
 export default function PrivacyPage() {
