@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Inter_Tight, Inter } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/navigation/Navbar";
 import { Footer } from "@/components/footer/Footer";
@@ -12,15 +11,15 @@ import { getLocalBusinessSchema } from "@/lib/seo";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-const foundationDisplay = localFont({
-  src: "./fonts/FoundationOne.ttf",
-  variable: "--font-foundation",
+const interTight = Inter_Tight({
+  subsets: ["latin"],
+  variable: "--font-display",
   display: "swap",
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-jakarta",
+  variable: "--font-body",
   display: "swap",
 });
 
@@ -115,7 +114,7 @@ export default function RootLayout({
   const jsonLd = getLocalBusinessSchema();
 
   return (
-    <html lang="en" className={`${foundationDisplay.variable} ${plusJakarta.variable}`}>
+    <html lang="en" className={`${interTight.variable} ${inter.variable}`}>
       <head>
         <script
           type="application/ld+json"

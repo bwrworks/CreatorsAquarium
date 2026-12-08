@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: var(--font-foundation), var(--font-jakarta), sans-serif;
-  --font-sans: var(--font-jakarta), sans-serif;
+  --font-serif: var(--font-display), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: var(--font-body), -apple-system, BlinkMacSystemFont, sans-serif;
 
   --color-bg-base: #FFFFFF;
   --color-bg-soft: #F5F5F5;
@@ -53,7 +53,7 @@ body {
 }
 
 .font-serif {
-  letter-spacing: 0.04em;
+  letter-spacing: -0.025em;
 }
 
 /* Custom subtle scrollbar */
