@@ -46,20 +46,20 @@ export function HeroShowcase({ items }: HeroShowcaseProps) {
           src={featured.image}
           alt={featured.title}
           fill
-          sizes="(max-width: 1024px) 100vw, 640px"
+          sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 760px"
           className="object-cover transition-opacity duration-300"
           priority
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent pointer-events-none" />
         <div className="absolute top-3.5 left-3.5 px-3 py-1 rounded-md bg-white/95 backdrop-blur-sm text-[10px] font-bold uppercase tracking-wider text-[#0A0A0A] shadow-xs">
-          Actual Client Build
+          Creators Build Photo
         </div>
-        <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-4 text-white">
-          <div>
-            <span className="text-[10px] uppercase tracking-wider text-neutral-300 font-bold block">
+        <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3 text-white">
+          <div className="min-w-0">
+            <span className="text-[10px] uppercase tracking-wider text-neutral-300 font-bold block truncate">
               {featured.tankSpec}
             </span>
-            <span className="font-serif text-base sm:text-lg font-bold">
+            <span className="font-serif text-sm sm:text-lg font-bold block truncate">
               {featured.title}
             </span>
           </div>
@@ -67,7 +67,7 @@ export function HeroShowcase({ items }: HeroShowcaseProps) {
             href="/gallery"
             className="px-3 py-1.5 rounded-lg bg-white hover:bg-neutral-200 text-[#0A0A0A] text-[11px] font-bold transition-colors flex-shrink-0"
           >
-            View All Builds →
+            All Builds →
           </Link>
         </div>
       </div>
@@ -85,7 +85,7 @@ export function HeroShowcase({ items }: HeroShowcaseProps) {
               src={item.image}
               alt={item.title}
               fill
-              sizes="220px"
+              sizes="(max-width: 640px) 33vw, 240px"
               className="object-cover group-hover:scale-105 transition-transform duration-300"
             />
           </button>

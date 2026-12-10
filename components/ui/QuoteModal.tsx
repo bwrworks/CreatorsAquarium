@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useId } from "react";
+import Image from "next/image";
 import {
   X,
   CheckCircle2,
@@ -9,9 +10,13 @@ import {
   Sparkles,
   Wrench,
   Loader2,
+  Camera,
 } from "lucide-react";
 import { useQuoteModal } from "@/components/context/QuoteModalContext";
 import { BENGALURU_LOCALITIES, BRAND, getWhatsAppUrl } from "@/lib/constants";
+import { compressImageFile, UploadedImage } from "@/lib/imageUtils";
+
+const MAX_PHOTOS = 3;
 
 function normalizeMode(service: string): "setup" | "maintenance" {
   const upper = service.toUpperCase();
@@ -28,7 +33,7 @@ function normalizeMode(service: string): "setup" | "maintenance" {
 
 function normalizeAquariumType(val: string): string {
   const lower = val.toLowerCase();
-  if (lower.includes("marine") || lower.includes("saltwater")) return "Marine Fish-Only";
+  if (lower.includes("marine") || lower.includes("saltwater")) return "Marine Fish";
   if (lower.includes("planted") || lower.includes("nature")) return "Planted";
   if (lower.includes("cichlid")) return "Cichlid Biotope";
   return "Freshwater";
@@ -37,7 +42,7 @@ function normalizeAquariumType(val: string): string {
 function normalizeMaintenanceService(service: string): string {
   const upper = service.toUpperCase();
   if (upper.includes("PLANTED")) return "Planted Care & Trimming (from ₹1,499)";
-  if (upper.includes("MARINE")) return "Marine Fish-Only Care (from ₹2,499)";
+  if (upper.includes("MARINE")) return "Marine Fish Care (from ₹2,499)";
   if (upper.includes("RELOCATION")) return "Aquarium Relocation (from ₹1,999)";
   if (upper.includes("AMC") || upper.includes("PLAN")) return "Monthly AMC Plan Consultation";
   if (upper.includes("DEEP")) return "Deep Clean & Overhaul (from ₹1,499)";
@@ -82,10 +87,39 @@ function QuoteModalForm({
   const [tankCondition, setTankCondition] = useState("Moderate algae on glass/decor");
   const [serviceCadence, setServiceCadence] = useState("One-time visit");
 
+  const [photos, setPhotos] = useState<UploadedImage[]>([]);
+  const [uploadingPhotos, setUploadingPhotos] = useState(false);
+
   const [notes, setNotes] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    setErrorMessage("");
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    const remaining = MAX_PHOTOS - photos.length;
+    if (remaining <= 0) {
+      setErrorMessage(`You can attach up to ${MAX_PHOTOS} photos.`);
+      return;
+    }
+
+    setUploadingPhotos(true);
+    try {
+      const compressed = await Promise.all(files.slice(0, remaining).map(compressImageFile));
+      setPhotos((prev) => [...prev, ...compressed].slice(0, MAX_PHOTOS));
+    } catch {
+      setErrorMessage("Could not process one of the selected photos. Please use JPG, PNG, or WebP.");
+    } finally {
+      setUploadingPhotos(false);
+      e.target.value = "";
+    }
+  };
+
+  const removePhoto = (index: number) => {
+    setPhotos((prev) => prev.filter((_, i) => i !== index));
+  };
 
   const buildWhatsAppMessage = () => {
     if (mode === "setup") {
@@ -99,7 +133,7 @@ Cabinet Required: ${needCabinet}
 Preferred Style: ${setupStyle}
 Approx Budget: ${budgetRange}
 Preferred Contact Time: ${preferredTime}
-${notes ? `Notes: ${notes}\n` : ""}I will share room/space photos here on WhatsApp.`;
+${notes ? `Notes: ${notes}\n` : ""}I can also share room/space photos here on WhatsApp.`;
     }
     return `Hi Creators Aquarium, I would like to request an aquarium maintenance quote in Bengaluru.
 Name: ${name}
@@ -110,7 +144,7 @@ Aquarium Type: ${aquariumType}
 Condition: ${tankCondition}
 Frequency: ${serviceCadence}
 Preferred Contact Time: ${preferredTime}
-${notes ? `Notes: ${notes}\n` : ""}I will share photos of my tank here on WhatsApp.`;
+${notes ? `Notes: ${notes}\n` : ""}I can also share photos of my tank here on WhatsApp.`;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -154,6 +188,7 @@ ${notes ? `Notes: ${notes}\n` : ""}I will share photos of my tank here on WhatsA
           serviceCadence: mode === "maintenance" ? serviceCadence : undefined,
           preferredTime,
           notes: notes.trim() || undefined,
+          photos,
           source:
             mode === "setup"
               ? "Modal (Setup Consultation)"
@@ -170,7 +205,9 @@ ${notes ? `Notes: ${notes}\n` : ""}I will share photos of my tank here on WhatsA
         return;
       }
     } catch {
-      // Allow WhatsApp dispatch even if network call fails
+      setErrorMessage("Network error submitting inquiry. Please try WhatsApp below.");
+      setSubmitting(false);
+      return;
     }
 
     setSubmitting(false);
@@ -186,10 +223,10 @@ ${notes ? `Notes: ${notes}\n` : ""}I will share photos of my tank here on WhatsA
 
         <div className="space-y-1.5">
           <h3 className="text-2xl font-serif text-[#0A0A0A] font-bold">
-            Inquiry Saved — Send Photos on WhatsApp
+            Quote Request Saved
           </h3>
           <p className="text-sm text-neutral-600 max-w-sm mx-auto leading-relaxed">
-            Thank you, {name}. Your {locality} inquiry has been logged. Tap below to open WhatsApp with your details pre-filled and attach space/tank photos.
+            Thank you, {name}. Your {locality} inquiry{photos.length > 0 ? ` and ${photos.length} photo(s)` : ""} has been sent to our team. We&apos;ll reply with an itemized quote.
           </p>
         </div>
 
@@ -198,10 +235,10 @@ ${notes ? `Notes: ${notes}\n` : ""}I will share photos of my tank here on WhatsA
             href={getWhatsAppUrl(buildWhatsAppMessage())}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#0A0A0A] hover:bg-neutral-800 text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-sm"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-white hover:bg-neutral-100 border border-neutral-300 text-[#0A0A0A] text-xs font-bold uppercase tracking-wider transition-colors"
           >
             <MessageCircle className="w-4 h-4" />
-            <span>Continue to WhatsApp Chat</span>
+            <span>Open WhatsApp Chat (Optional)</span>
           </a>
         </div>
 
@@ -235,8 +272,8 @@ ${notes ? `Notes: ${notes}\n` : ""}I will share photos of my tank here on WhatsA
         </h2>
         <p className="text-xs text-neutral-600">
           {mode === "setup"
-            ? "Share your space vision. We design, source, build, and install the complete aquarium."
-            : "Upfront itemized quotes for freshwater, planted, and marine fish-only systems."}
+            ? "Share your space vision and optional wall/corner photos. We design, source, build, and install."
+            : "Upfront itemized quotes for freshwater, planted, and marine fish systems."}
         </p>
       </div>
 
@@ -302,7 +339,7 @@ ${notes ? `Notes: ${notes}\n` : ""}I will share photos of my tank here on WhatsA
               htmlFor={`${formId}-phone`}
               className="block text-[11px] uppercase tracking-wider font-semibold text-neutral-600 mb-1"
             >
-              WhatsApp Number *
+              WhatsApp / Mobile Number *
             </label>
             <input
               id={`${formId}-phone`}
@@ -322,7 +359,7 @@ ${notes ? `Notes: ${notes}\n` : ""}I will share photos of my tank here on WhatsA
               htmlFor={`${formId}-locality`}
               className="block text-[11px] uppercase tracking-wider font-semibold text-neutral-600 mb-1"
             >
-              Bengaluru Locality *
+              Bengaluru Location *
             </label>
             <select
               id={`${formId}-locality`}
@@ -399,7 +436,7 @@ ${notes ? `Notes: ${notes}\n` : ""}I will share photos of my tank here on WhatsA
               <option value="Freshwater">Freshwater Community</option>
               <option value="Planted">Planted Nature Aquascape</option>
               <option value="Cichlid Biotope">Cichlid Biotope</option>
-              <option value="Marine Fish-Only">Marine Fish-Only (Saltwater)</option>
+              <option value="Marine Fish">Marine Fish (Saltwater)</option>
             </select>
           </div>
         </div>
@@ -473,7 +510,7 @@ ${notes ? `Notes: ${notes}\n` : ""}I will share photos of my tank here on WhatsA
                   <option value="Minimal Clean">Minimal Clean Display</option>
                   <option value="Dense Dutch Planted">Lush Stem Planted Layout</option>
                   <option value="Cichlid Biotope">Rocky Cichlid Biotope</option>
-                  <option value="Marine FOWLR">Marine Fish-Only (Rockwork)</option>
+                  <option value="Marine Fish">Marine Fish (Saltwater Rockwork)</option>
                   <option value="Custom Vision">Custom Architectural Concept</option>
                 </select>
               </div>
@@ -483,7 +520,7 @@ ${notes ? `Notes: ${notes}\n` : ""}I will share photos of my tank here on WhatsA
                   htmlFor={`${formId}-budget`}
                   className="block text-[11px] uppercase tracking-wider font-semibold text-neutral-600 mb-1"
                 >
-                  Approximate Budget (Optional)
+                  Approximate Budget
                 </label>
                 <select
                   id={`${formId}-budget`}
@@ -526,8 +563,8 @@ ${notes ? `Notes: ${notes}\n` : ""}I will share photos of my tank here on WhatsA
                 <option value="Planted Care & Trimming (from ₹1,499)">
                   Planted Care &amp; Trimming (from ₹1,499)
                 </option>
-                <option value="Marine Fish-Only Care (from ₹2,499)">
-                  Marine Fish-Only Care (from ₹2,499)
+                <option value="Marine Fish Care (from ₹2,499)">
+                  Marine Fish Care (from ₹2,499)
                 </option>
                 <option value="Aquarium Relocation (from ₹1,999)">
                   Aquarium Relocation (from ₹1,999)
@@ -599,6 +636,68 @@ ${notes ? `Notes: ${notes}\n` : ""}I will share photos of my tank here on WhatsA
           </div>
         )}
 
+        {/* Photo Upload */}
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <label
+              htmlFor={`${formId}-photos`}
+              className="text-[11px] uppercase tracking-wider font-semibold text-neutral-600"
+            >
+              Attach Space / Tank Photos (Optional · Max {MAX_PHOTOS})
+            </label>
+            <span className="text-[11px] text-neutral-500">
+              {photos.length}/{MAX_PHOTOS}
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            {photos.length < MAX_PHOTOS && (
+              <label
+                htmlFor={`${formId}-photos`}
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-neutral-50 hover:bg-neutral-100 border border-dashed border-neutral-400 text-xs font-semibold text-[#0A0A0A] cursor-pointer transition-colors"
+              >
+                {uploadingPhotos ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : (
+                  <Camera className="w-4 h-4" />
+                )}
+                <span>{uploadingPhotos ? "Processing..." : "Upload Photos"}</span>
+                <input
+                  id={`${formId}-photos`}
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  multiple
+                  onChange={handleFileChange}
+                  className="sr-only"
+                />
+              </label>
+            )}
+
+            {photos.map((photo, idx) => (
+              <div
+                key={`${photo.filename}-${idx}`}
+                className="relative w-16 h-14 rounded-lg overflow-hidden border border-neutral-300 bg-white"
+              >
+                <Image
+                  src={photo.dataUrl}
+                  alt={`Uploaded photo ${idx + 1}`}
+                  fill
+                  unoptimized
+                  className="object-cover"
+                />
+                <button
+                  type="button"
+                  onClick={() => removePhoto(idx)}
+                  className="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-[#0A0A0A]/85 text-white flex items-center justify-center cursor-pointer"
+                  aria-label={`Remove photo ${idx + 1}`}
+                >
+                  <X className="w-2.5 h-2.5" />
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+
         <div>
           <label
             htmlFor={`${formId}-notes`}
@@ -620,36 +719,34 @@ ${notes ? `Notes: ${notes}\n` : ""}I will share photos of my tank here on WhatsA
           />
         </div>
 
-        <div className="p-3 rounded-lg bg-neutral-100 border border-neutral-200 text-xs text-neutral-700 flex items-center gap-2.5">
-          <MessageCircle className="w-4 h-4 text-[#0A0A0A] flex-shrink-0" />
-          <span>
-            After submitting, you can share photos of your room or tank directly on WhatsApp for an exact itemized estimate.
-          </span>
-        </div>
-
-        <div className="pt-1">
+        <div className="pt-1 flex flex-col sm:flex-row gap-2.5">
           <button
             type="submit"
-            disabled={submitting}
-            className="w-full py-3.5 px-4 rounded-lg bg-[#0A0A0A] hover:bg-neutral-800 text-white text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-sm disabled:opacity-60"
+            disabled={submitting || uploadingPhotos}
+            className="flex-1 py-3.5 px-4 rounded-lg bg-[#0A0A0A] hover:bg-neutral-800 text-white text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-sm disabled:opacity-60"
           >
             {submitting ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
-                <span>Sending Inquiry...</span>
+                <span>Submitting...</span>
               </>
             ) : (
               <>
-                <MessageCircle className="w-4 h-4" />
-                <span>
-                  {mode === "setup"
-                    ? "Submit & Continue on WhatsApp"
-                    : "Request Maintenance Quote"}
-                </span>
+                <span>Submit Quote Request</span>
                 <ArrowRight className="w-4 h-4" />
               </>
             )}
           </button>
+
+          <a
+            href={getWhatsAppUrl(buildWhatsAppMessage())}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="py-3.5 px-4 rounded-lg bg-white hover:bg-neutral-100 border border-neutral-300 text-[#0A0A0A] text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
+          >
+            <MessageCircle className="w-4 h-4" />
+            <span>WhatsApp</span>
+          </a>
         </div>
 
         <div className="text-center text-[11px] text-neutral-500">

@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import type { Metadata } from "next";
-import { ArrowRight, MessageCircle, Phone, CheckCircle2, Layers } from "lucide-react";
+import { ArrowRight, MessageCircle, ShieldCheck, CheckCircle2, Layers } from "lucide-react";
 import { BRAND, getWhatsAppUrl } from "@/lib/constants";
 import { AQUARIUM_TYPES, TURNKEY_INCLUSIONS } from "@/lib/data/setup";
 import { TankSizeSelector } from "@/components/ui/TankSizeSelector";
@@ -11,16 +11,7 @@ import { generateBreadcrumbSchema, BASE_URL } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Custom Aquarium Setup Bengaluru (1ft – 6ft)",
   description:
-    "Turnkey custom freshwater, planted, and marine fish-only aquariums from 1 ft to 6 ft in Bengaluru. Design, fabrication, cabinetry, and setup.",
-  keywords: [
-    "custom aquarium setup Bangalore",
-    "aquarium design Bengaluru",
-    "turnkey aquarium installation Bangalore",
-    "planted aquarium setup Bengaluru",
-    "marine aquarium setup Bangalore",
-    "fish tank maker Bangalore",
-    "custom fish tank cabinet Bengaluru",
-  ],
+    "Turnkey custom freshwater, planted, and marine fish aquariums from 1 ft to 6 ft in Bengaluru. Design, fabrication, cabinetry, leak testing, and setup.",
   alternates: {
     canonical: `${BASE_URL}/setup`,
   },
@@ -92,9 +83,9 @@ export default function NewSetupPage() {
       desc: "Aquasoil grading, stone/driftwood hardscaping, aquatic planting, CO₂ regulator tuning, and lighting setup.",
     },
     {
-      title: "Marine Fish-Only Setup",
+      title: "Marine Fish Setup",
       price: "from ₹12,999",
-      desc: "Sump plumbing, skimmer commissioning, optical salinity calibration, rock bonding, and cycle start.",
+      desc: "Sump plumbing, skimmer commissioning, optical salinity calibration, rock bonding, and saltwater cycle start.",
     },
   ];
 
@@ -145,7 +136,7 @@ export default function NewSetupPage() {
               </h1>
 
               <p className="text-base sm:text-lg text-neutral-600 leading-relaxed max-w-2xl">
-                We design, source, fabricate, and install complete freshwater, planted, and marine fish-only systems across Bengaluru—from compact desktop cubes to 6 ft living-room displays.
+                We design, source, fabricate, and install complete freshwater, planted, and marine fish saltwater systems across Bengaluru—from compact desktop cubes to 6 ft living-room displays.
               </p>
 
               <div className="flex flex-wrap items-center gap-3.5 pt-1">
@@ -312,24 +303,41 @@ export default function NewSetupPage() {
                 </div>
               ))}
             </div>
+            <div className="p-6 sm:p-7 rounded-2xl bg-neutral-50 border border-neutral-200 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+              <div className="space-y-1.5 max-w-2xl">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
+                  <ShieldCheck className="w-4 h-4" />
+                  <span>On-Site Leak Test &amp; Installation Workmanship Policy</span>
+                </div>
+                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                  Every custom aquarium build we install is water-filled and pressure-inspected on site before handover. Our workmanship covers silicone seam integrity and all stand-to-sump/canister plumbing joints installed by our crew.
+                </p>
+              </div>
+              <a
+                href="/maintenance"
+                className="px-5 py-3 rounded-lg bg-[#0A0A0A] hover:bg-neutral-800 text-white text-xs font-bold uppercase tracking-wider transition-colors flex-shrink-0 text-center"
+              >
+                View Maintenance Plans
+              </a>
+            </div>
           </div>
 
-          <div className="p-10 rounded-2xl bg-[#0A0A0A] text-white text-center space-y-5">
+          <div className="p-8 sm:p-10 rounded-2xl bg-[#0A0A0A] text-white text-center space-y-5">
             <h2 className="text-2xl sm:text-3xl font-serif font-bold">
               Plan Your Custom Aquarium
             </h2>
             <p className="text-xs sm:text-sm text-neutral-300 max-w-lg mx-auto">
-              Send a photo of the wall or corner you have in mind on WhatsApp for a free layout recommendation and quote.
+              Send wall measurements or space photos via WhatsApp, or use our structured booking form with size and budget filters.
             </p>
 
-            <div className="flex flex-wrap items-center justify-center gap-4 pt-1">
-              <OpenQuoteModalButton
-                service="NEW SETUP"
-                className="px-7 py-3.5 rounded-lg bg-white hover:bg-neutral-200 text-[#0A0A0A] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center gap-2"
+            <div className="flex flex-wrap items-center justify-center gap-3.5 pt-1">
+              <a
+                href="/contact"
+                className="px-7 py-3.5 rounded-lg bg-white hover:bg-neutral-200 text-[#0A0A0A] text-xs font-bold uppercase tracking-wider transition-colors flex items-center gap-2"
               >
-                <span>Request a Quote</span>
+                <span>Open Structured Booking Form</span>
                 <ArrowRight className="w-4 h-4" />
-              </OpenQuoteModalButton>
+              </a>
 
               <a
                 href={getWhatsAppUrl(
@@ -340,15 +348,7 @@ export default function NewSetupPage() {
                 className="px-7 py-3.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-white text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-colors"
               >
                 <MessageCircle className="w-4 h-4" />
-                <span>WhatsApp Us</span>
-              </a>
-
-              <a
-                href={`tel:${BRAND.phone.replace(/\s+/g, "")}`}
-                className="px-6 py-3.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-xs font-bold uppercase tracking-wider text-white flex items-center gap-2 transition-colors"
-              >
-                <Phone className="w-4 h-4" />
-                <span>Call: {BRAND.phoneDisplay}</span>
+                <span>WhatsApp Space Photos</span>
               </a>
             </div>
           </div>

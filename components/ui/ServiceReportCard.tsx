@@ -5,13 +5,14 @@ export function ServiceReportCard() {
   const parameters = [
     { label: "Water Temperature", value: "25.2°C", target: "24°C–26°C", icon: Thermometer },
     { label: "Acidity (pH)", value: "6.8", target: "6.5–7.2", icon: Droplets },
+    { label: "Carbonate Hardness (KH)", value: "4 dKH", target: "3–6 dKH (CO₂ Planted)", icon: Droplets },
     { label: "Total Dissolved Solids (TDS)", value: "180 ppm", target: "150–220 ppm", icon: Gauge },
     { label: "Ammonia (NH₃/NH₄+)", value: "0.0 ppm", target: "0.0 ppm", icon: ShieldCheck },
     { label: "Nitrate (NO₃-)", value: "< 10 ppm", target: "< 20 ppm", icon: Droplets },
   ];
 
   const checklist = [
-    { item: "Mechanical Filter Media Rinse" },
+    { item: "Mechanical Filter Media Rinse (in tank water)" },
     { item: "Biological Sintered Glass Media Rinse" },
     { item: "Substrate Vacuum & Debris Siphoned" },
     { item: "Algae Scrubbed & Glass Detailed" },
@@ -22,7 +23,7 @@ export function ServiceReportCard() {
   ];
 
   return (
-    <div className="relative rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8 w-full shadow-md text-[#0A0A0A]">
+    <div id="sample-report" className="relative rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8 w-full shadow-md text-[#0A0A0A]">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 pb-5 mb-5">
         <div>
           <div className="flex items-center gap-2 mb-1">
@@ -77,11 +78,11 @@ export function ServiceReportCard() {
                 key={idx}
                 className="flex items-center justify-between p-2.5 rounded-lg bg-neutral-50 border border-neutral-200 text-xs"
               >
-                <div className="flex items-center gap-2">
-                  <p.icon className="w-3.5 h-3.5 text-neutral-700" />
-                  <span className="text-neutral-600 font-medium">{p.label}</span>
+                <div className="flex items-center gap-2 min-w-0">
+                  <p.icon className="w-3.5 h-3.5 text-neutral-700 flex-shrink-0" />
+                  <span className="text-neutral-600 font-medium truncate">{p.label}</span>
                 </div>
-                <div className="text-right">
+                <div className="text-right flex-shrink-0 ml-2">
                   <span className="font-mono font-bold text-[#0A0A0A]">{p.value}</span>
                   <span className="block text-[9px] text-neutral-500">Target: {p.target}</span>
                 </div>

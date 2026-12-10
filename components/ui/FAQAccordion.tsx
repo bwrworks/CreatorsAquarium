@@ -17,11 +17,6 @@ export function FAQAccordion({ faqs }: FAQAccordionProps) {
 
   const categories = ["All", "Service", "Pricing", "Process", "Safety"];
 
-  const filteredFaqs =
-    activeCategory === "All"
-      ? faqs
-      : faqs.filter((f) => f.category === activeCategory);
-
   const toggleQuestion = (question: string) => {
     setOpenQuestions((prev) =>
       prev.includes(question) ? prev.filter((q) => q !== question) : [...prev, question]
@@ -36,7 +31,7 @@ export function FAQAccordion({ faqs }: FAQAccordionProps) {
             key={cat}
             type="button"
             onClick={() => setActiveCategory(cat)}
-            className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+            className={`px-3.5 sm:px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
               activeCategory === cat
                 ? "bg-[#0A0A0A] text-white shadow-xs"
                 : "bg-white hover:bg-neutral-100 text-neutral-600 hover:text-[#0A0A0A] border border-neutral-200"
@@ -48,12 +43,15 @@ export function FAQAccordion({ faqs }: FAQAccordionProps) {
       </div>
 
       <div className="space-y-3">
-        {filteredFaqs.map((faq, idx) => {
+        {faqs.map((faq, idx) => {
           const isOpen = openQuestions.includes(faq.question);
+          const matchesFilter = activeCategory === "All" || faq.category === activeCategory;
           return (
             <div
               key={`${baseId}-${idx}`}
-              className="rounded-xl bg-white border border-neutral-200 overflow-hidden transition-colors shadow-xs"
+              className={`rounded-xl bg-white border border-neutral-200 overflow-hidden transition-colors shadow-xs ${
+                matchesFilter ? "block" : "hidden"
+              }`}
             >
               <button
                 type="button"
@@ -71,11 +69,18 @@ export function FAQAccordion({ faqs }: FAQAccordionProps) {
                 />
               </button>
 
-              {isOpen && (
-                <div className="px-5 sm:px-6 pb-5 pt-3 text-xs sm:text-sm text-neutral-600 leading-relaxed border-t border-neutral-100 bg-neutral-50/70">
-                  {faq.answer}
+              {/* Always rendered in HTML for search engines & text browsers; visually collapsed when closed */}
+              <div
+                className={`grid transition-all duration-200 ${
+                  isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                }`}
+              >
+                <div className="overflow-hidden">
+                  <div className="px-5 sm:px-6 pb-5 pt-3 text-xs sm:text-sm text-neutral-600 leading-relaxed border-t border-neutral-100 bg-neutral-50/70">
+                    {faq.answer}
+                  </div>
                 </div>
-              )}
+              </div>
             </div>
           );
         })}

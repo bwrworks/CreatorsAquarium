@@ -9,13 +9,6 @@ export const metadata: Metadata = {
   title: "Aquarium Gallery & Client Scapes Bengaluru",
   description:
     "Explore real client aquascapes, planted nature layouts, biotope tanks, and custom builds crafted by Creators Aquarium across Bengaluru.",
-  keywords: [
-    "aquarium gallery Bangalore",
-    "planted aquarium designs Bengaluru",
-    "aquascaping inspirations Bangalore",
-    "fish tank photos Bengaluru",
-    "custom aquarium setups Bangalore",
-  ],
   alternates: {
     canonical: `${BASE_URL}/gallery`,
   },

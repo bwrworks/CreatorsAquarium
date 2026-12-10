@@ -3,7 +3,7 @@ export const BRAND = {
   tagline: "Where Oceans Meet Nature",
   businessSubtitle: "Custom Aquarium Design, Setup & Maintenance",
   heroDescription:
-    "We design, source, build and install complete custom aquariums from 1 ft to 6 ft, then provide disciplined ongoing care across Bengaluru.",
+    "We design, source, build, and install custom aquariums from 1 ft to 6 ft, with scheduled maintenance and water parameter logs across Bengaluru.",
   phone: "+91 9206336482",
   phoneDisplay: "+91 92063 36482",
   whatsappNumber: "919206336482",

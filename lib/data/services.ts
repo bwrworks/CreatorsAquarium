@@ -25,7 +25,7 @@ export const MAINTENANCE_SERVICES: ServiceItem[] = [
       "25%–35% conditioned, temperature-matched water change",
       "Internal & external glass cleaning (non-scratch tools)",
       "Substrate siphon & debris extraction",
-      "Mechanical filter media rinse & impeller check",
+      "Mechanical filter media rinse in tank water & impeller check",
       "Water test (pH, TDS, temperature) + WhatsApp report",
     ],
   },
@@ -38,7 +38,7 @@ export const MAINTENANCE_SERVICES: ServiceItem[] = [
     startingPrice: "₹1,499 / visit",
     priceNote: "Based on tank volume and algae buildup.",
     shortDescription:
-      "Intensive algae removal, canister/sump overhaul, deep substrate vacuum, and safe biological re-conditioning without crashing your cycle.",
+      "Intensive algae removal, canister/sump overhaul, deep substrate vacuum, and controlled biological re-conditioning.",
     inclusions: [
       "Algae scrubbing on glass, rocks, and driftwood",
       "Full canister or sump filter clean & hose flush",
@@ -56,23 +56,23 @@ export const MAINTENANCE_SERVICES: ServiceItem[] = [
     startingPrice: "₹1,499 / visit",
     priceNote: "Depends on tank size, plant density & CO₂ setup.",
     shortDescription:
-      "Surgical plant trimming, carpet shaping, CO₂ diffuser cleaning & bubble rate tuning, algae spot-treatment, and dosing review.",
+      "Surgical plant trimming, carpet shaping, CO₂ diffuser cleaning & bubble rate tuning, algae spot-treatment, and KH/pH review.",
     inclusions: [
       "Stem & carpet trimming with curved stainless scissors",
       "CO₂ diffuser scrub, drop-checker refresh & rate check",
       "Spot algae treatment & moss detailing",
       "Macro/micro fertilizer & lighting schedule check",
-      "Water chemistry audit (pH, TDS, Nitrate)",
+      "Water chemistry audit (pH, KH, TDS, Nitrate)",
     ],
   },
   {
     id: "marine",
     slug: "marine",
-    title: "Marine Fish-Only Care",
-    tagline: "Saltwater fish-only & sump systems",
+    title: "Marine Fish Care",
+    tagline: "Saltwater fish & sump systems",
     category: "Marine",
     startingPrice: "₹2,499 / visit",
-    priceNote: "Strictly fish-only saltwater systems (no coral).",
+    priceNote: "Marine fish & saltwater fish setups.",
     shortDescription:
       "Optical refractometer salinity calibration, RO/DI synthetic saltwater mixing, protein skimmer cleaning, and sump detritus clearing.",
     inclusions: [

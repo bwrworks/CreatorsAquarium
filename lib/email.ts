@@ -13,6 +13,12 @@ function getResendClient(): Resend | null {
   return new Resend(apiKey);
 }
 
+export interface EmailPhotoAttachment {
+  filename: string;
+  contentType: string;
+  base64Data: string;
+}
+
 export interface InquiryPayload {
   name: string;
   phone: string;
@@ -32,6 +38,7 @@ export interface InquiryPayload {
   preferredTime?: string;
   notes?: string;
   source?: string;
+  photos?: EmailPhotoAttachment[];
 }
 
 function escapeHtml(value: string): string {
@@ -65,6 +72,7 @@ function buildHtmlTemplate(data: InquiryPayload, isFallbackNotice = false): stri
     ["Current Condition", data.tankCondition],
     ["Cadence / Frequency", data.serviceCadence],
     ["Preferred Contact Time", data.preferredTime],
+    ["Attached Photos", data.photos?.length ? `${data.photos.length} photo(s) attached` : undefined],
     ["Customer Notes", data.notes],
     ["Inquiry Source", data.source || "Website Form"],
     ["Timestamp (IST)", new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })],
@@ -172,6 +180,12 @@ export async function sendInquiryNotification(
     };
   }
 
+  const attachments = (data.photos || []).map((p) => ({
+    filename: p.filename,
+    content: Buffer.from(p.base64Data, "base64"),
+    contentType: p.contentType,
+  }));
+
   try {
     // 1. Try sending from custom branded domain
     const primaryAttempt = await resend.emails.send({
@@ -180,6 +194,7 @@ export async function sendInquiryNotification(
       replyTo: REPLY_TO_EMAIL,
       subject: subject,
       html: buildHtmlTemplate(data, false),
+      attachments: attachments.length ? attachments : undefined,
     });
 
     if (!primaryAttempt.error) {
@@ -205,6 +220,7 @@ export async function sendInquiryNotification(
         replyTo: REPLY_TO_EMAIL,
         subject: `[Creators Aquarium Alert] ${subject}`,
         html: buildHtmlTemplate(data, true),
+        attachments: attachments.length ? attachments : undefined,
       });
 
       if (!fallbackAttempt.error) {

@@ -1,43 +1,6 @@
 import { BRAND, BENGALURU_LOCALITIES } from "./constants";
-import type { ClientReview } from "./data/reviews";
 
 export const BASE_URL = "https://www.creatorsaquarium.com";
-
-export function generateReviewSchema(reviews: ClientReview[]) {
-  if (!reviews.length) return null;
-
-  const avg =
-    reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length;
-
-  return {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: BRAND.name,
-    url: BASE_URL,
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: avg.toFixed(1),
-      reviewCount: reviews.length,
-      bestRating: 5,
-      worstRating: 1,
-    },
-    review: reviews.map((r) => ({
-      "@type": "Review",
-      author: {
-        "@type": "Person",
-        name: r.name,
-      },
-      datePublished: r.createdAt,
-      reviewBody: r.comment,
-      reviewRating: {
-        "@type": "Rating",
-        ratingValue: r.rating,
-        bestRating: 5,
-        worstRating: 1,
-      },
-    })),
-  };
-}
 
 export function generateFAQSchema(faqs: { question: string; answer: string }[]) {
   return {
@@ -119,7 +82,7 @@ export function getLocalBusinessSchema() {
       "Fish Tank Cleaning Bengaluru",
       "Nature Aquariums & Aquascaping",
       "Planted Aquarium Botanical Care",
-      "Marine Fish-Only Saltwater Systems",
+      "Marine Fish Saltwater Systems",
       "Aquarium Relocation & Safe Moving",
     ],
     hasOfferCatalog: {
@@ -166,7 +129,7 @@ export function getLocalBusinessSchema() {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "Marine Fish-Only Saltwater Care",
+            name: "Marine Fish Saltwater Care",
             description:
               "Optical salinity calibration, protein skimmer maintenance, and sump hygiene across Bengaluru.",
             url: `${BASE_URL}/maintenance`,

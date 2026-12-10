@@ -78,7 +78,7 @@ export default function TermsPage() {
             <section className="space-y-3">
               <h2 className="text-base font-serif text-[#0A0A0A] font-bold">4. Ornamental Standards &amp; Livestock Policy</h2>
               <p>
-                Creators Aquarium complies with applicable regulations and ornamental trade guidelines. We do not source, trade, or service protected reef coral or regulated wildlife. Our marine services are restricted to fish-only saltwater systems utilizing legally compliant livestock and natural or macro rock hardscapes.
+                Creators Aquarium complies with applicable regulations and ornamental trade guidelines. We do not source, trade, or service protected marine wildlife. Our marine services are strictly marine fish and saltwater systems using legally compliant livestock and natural hardscapes.
               </p>
             </section>
 

@@ -39,24 +39,7 @@ export const metadata: Metadata = {
     template: "%s | Creators Aquarium",
   },
   description:
-    "We design, source, build and install complete custom aquariums from 1 ft to 6 ft, then provide disciplined ongoing maintenance across Bengaluru.",
-  keywords: [
-    "aquarium maintenance Bangalore",
-    "fish tank cleaning Bengaluru",
-    "aquarium maintenance Bengaluru",
-    "fish tank cleaning Bangalore",
-    "planted aquarium Bangalore",
-    "aquascaping Bangalore",
-    "aquarium setup Bangalore",
-    "custom aquarium installation Bengaluru",
-    "marine aquarium maintenance Bangalore",
-    "aquarium AMC Bangalore",
-    "aquarium relocation Bengaluru",
-    "fish tank service Indiranagar",
-    "aquarium service Koramangala",
-    "aquarium cleaning Whitefield",
-    "aquarium service HSR Layout",
-  ],
+    "We design, source, build and install complete custom aquariums from 1 ft to 6 ft, with scheduled water changes, parameter testing, and ongoing care across Bengaluru.",
   authors: [{ name: "Creators Aquarium" }],
   creator: "Creators Aquarium",
   publisher: "Creators Aquarium",
@@ -82,7 +65,7 @@ export const metadata: Metadata = {
     url: "https://www.creatorsaquarium.com",
     title: "Creators Aquarium | Custom Aquarium Design, Setup & Maintenance",
     description:
-      "We design, source, build and install complete custom aquariums from 1 ft to 6 ft, then provide disciplined ongoing care across Bengaluru.",
+      "Custom aquariums built from 1 ft to 6 ft with scheduled maintenance, water testing, and digital logs across Bengaluru.",
     siteName: "Creators Aquarium",
     images: [
       {
@@ -101,7 +84,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Creators Aquarium | Custom Aquarium Design & Care Bengaluru",
     description:
-      "We design, source, build and install complete custom aquariums from 1 ft to 6 ft, then provide disciplined ongoing care across Bengaluru.",
+      "Custom aquariums built from 1 ft to 6 ft with scheduled maintenance, water testing, and digital logs across Bengaluru.",
     images: ["https://www.creatorsaquarium.com/images/scapes/moss-mountain-planted-aquascape.jpg"],
   },
   other: {

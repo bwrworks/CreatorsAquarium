@@ -1,8 +1,12 @@
 "use client";
 
 import React, { useState, useId } from "react";
-import { ArrowRight, CheckCircle2, Loader2, MessageCircle } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, CheckCircle2, Loader2, MessageCircle, Camera, X } from "lucide-react";
 import { BRAND, BENGALURU_LOCALITIES } from "@/lib/constants";
+import { compressImageFile, UploadedImage } from "@/lib/imageUtils";
+
+const MAX_PHOTOS = 3;
 
 export function ContactForm() {
   const formId = useId();
@@ -13,13 +17,42 @@ export function ContactForm() {
   const [tankType, setTankType] = useState("Freshwater");
   const [tankSize, setTankSize] = useState("3 FT");
   const [service, setService] = useState("AQUARIUM MAINTENANCE");
+  const [budgetRange, setBudgetRange] = useState("Not sure / Quote needed");
   const [serviceCadence, setServiceCadence] = useState("One-time visit");
   const [preferredTime, setPreferredTime] = useState("Anytime (9 AM – 7:30 PM)");
   const [notes, setNotes] = useState("");
+  const [photos, setPhotos] = useState<UploadedImage[]>([]);
+  const [uploadingPhotos, setUploadingPhotos] = useState(false);
 
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
+
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    setError("");
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    const remaining = MAX_PHOTOS - photos.length;
+    if (remaining <= 0) {
+      setError(`You can attach up to ${MAX_PHOTOS} photos.`);
+      return;
+    }
+
+    setUploadingPhotos(true);
+    try {
+      const compressed = await Promise.all(files.slice(0, remaining).map(compressImageFile));
+      setPhotos((prev) => [...prev, ...compressed].slice(0, MAX_PHOTOS));
+    } catch {
+      setError("Could not process one of the selected photos. Please use JPG, PNG, or WebP.");
+    } finally {
+      setUploadingPhotos(false);
+      e.target.value = "";
+    }
+  };
+
+  const removePhoto = (index: number) => {
+    setPhotos((prev) => prev.filter((_, i) => i !== index));
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -50,10 +83,12 @@ export function ContactForm() {
           service,
           tankType,
           tankSize,
+          budgetRange,
           serviceCadence,
           preferredTime,
           notes: notes.trim() || undefined,
-          source: "Contact Page Form",
+          photos,
+          source: "Contact Page Structured Booking Form",
         }),
       });
 
@@ -66,7 +101,9 @@ export function ContactForm() {
         return;
       }
     } catch {
-      // Proceed to WhatsApp handoff if network request fails
+      setError("Network error submitting inquiry. Please try WhatsApp below.");
+      setLoading(false);
+      return;
     }
 
     setLoading(false);
@@ -74,12 +111,13 @@ export function ContactForm() {
   };
 
   const whatsappQuickMessage = [
-    `*Service Inquiry - Creators Aquarium*`,
+    `*Booking Request - Creators Aquarium*`,
     `*Name:* ${name.trim() || "Customer"}`,
     `*Phone:* ${phone.trim() || "Not provided"}`,
     `*Locality:* ${locality}`,
     `*Service:* ${service}`,
     `*Tank:* ${tankType} (${tankSize})`,
+    `*Budget:* ${budgetRange}`,
     `*Frequency:* ${serviceCadence}`,
     `*Preferred Time:* ${preferredTime}`,
     notes.trim() ? `*Notes:* ${notes.trim()}` : null,
@@ -94,10 +132,10 @@ export function ContactForm() {
           <CheckCircle2 className="w-7 h-7" />
         </div>
         <h3 className="text-2xl font-serif text-[#0A0A0A] font-bold">
-          Inquiry Received — Send Tank Photos on WhatsApp
+          Booking Inquiry Received
         </h3>
-        <p className="text-sm text-neutral-600 max-w-sm mx-auto leading-relaxed">
-          Thank you, {name}. Our team has received your inquiry for {locality}. Tap below to open WhatsApp with your details pre-filled and share tank or space photos.
+        <p className="text-sm text-neutral-600 max-w-md mx-auto leading-relaxed">
+          Thank you, {name}. Our Bengaluru team received your details{photos.length > 0 ? ` and ${photos.length} photo(s)` : ""} for {locality} and will respond with an itemized quote.
         </p>
         <div className="pt-3">
           <a
@@ -106,10 +144,10 @@ export function ContactForm() {
             )}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#0A0A0A] hover:bg-neutral-800 text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-sm"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-white hover:bg-neutral-100 border border-neutral-300 text-[#0A0A0A] text-xs font-bold uppercase tracking-wider transition-colors"
           >
             <MessageCircle className="w-4 h-4" />
-            <span>Open WhatsApp Chat Now</span>
+            <span>Message on WhatsApp (Optional)</span>
           </a>
         </div>
       </div>
@@ -123,13 +161,13 @@ export function ContactForm() {
     <div>
       <div className="mb-6">
         <span className="text-[11px] uppercase font-bold tracking-[0.14em] text-neutral-500">
-          UPFRONT ESTIMATE
+          STRUCTURED BOOKING INTAKE
         </span>
         <h2 className="text-2xl font-serif text-[#0A0A0A] mt-1 font-bold">
-          Request a Service Quote
+          Book a Setup Quote or Tank Visit
         </h2>
         <p className="text-xs sm:text-sm text-neutral-600 mt-1">
-          Share your aquarium details below. We review specs and confirm an itemized quote before scheduling.
+          Submit your tank size, area, budget, and photos directly below—we confirm pricing before scheduling.
         </p>
       </div>
 
@@ -186,7 +224,7 @@ export function ContactForm() {
               htmlFor={`${formId}-locality`}
               className="block text-[11px] uppercase tracking-wider font-semibold text-neutral-600 mb-1"
             >
-              Bengaluru Locality *
+              Bengaluru Location *
             </label>
             <select
               id={`${formId}-locality`}
@@ -219,13 +257,13 @@ export function ContactForm() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
             <label
               htmlFor={`${formId}-tankType`}
               className="block text-[11px] uppercase tracking-wider font-semibold text-neutral-600 mb-1"
             >
-              Tank Type
+              Aquarium Type
             </label>
             <select
               id={`${formId}-tankType`}
@@ -233,11 +271,9 @@ export function ContactForm() {
               onChange={(e) => setTankType(e.target.value)}
               className={inputClass}
             >
-              <option value="Freshwater">Freshwater Community</option>
-              <option value="Planted">Planted / Nature Aquascape</option>
-              <option value="Marine">Marine Fish-Only (Saltwater)</option>
-              <option value="Cichlid">Cichlid Biotope</option>
-              <option value="New Setup">Planning New Setup</option>
+              <option value="Freshwater">Freshwater</option>
+              <option value="Planted">Planted</option>
+              <option value="Marine Fish">Marine Fish (Saltwater)</option>
             </select>
           </div>
           <div>
@@ -253,17 +289,39 @@ export function ContactForm() {
               onChange={(e) => setTankSize(e.target.value)}
               className={inputClass}
             >
-              <option value="1 FT">1 FT (Nano Desktop)</option>
-              <option value="2 FT">2 FT (approx 60–80L)</option>
-              <option value="3 FT">3 FT (approx 120–160L)</option>
-              <option value="4 FT">4 FT (approx 200–280L)</option>
-              <option value="5+ FT">5–6 FT Large / Sump</option>
+              <option value="1 FT">1 FT (Nano)</option>
+              <option value="2 FT">2 FT (60–80L)</option>
+              <option value="3 FT">3 FT (120–160L)</option>
+              <option value="4 FT">4 FT (200–280L)</option>
+              <option value="5 FT">5 FT (Large)</option>
+              <option value="6 FT">6 FT (Oversized)</option>
               <option value="Custom">Custom / Commercial</option>
+            </select>
+          </div>
+          <div>
+            <label
+              htmlFor={`${formId}-budget`}
+              className="block text-[11px] uppercase tracking-wider font-semibold text-neutral-600 mb-1"
+            >
+              Budget Range
+            </label>
+            <select
+              id={`${formId}-budget`}
+              value={budgetRange}
+              onChange={(e) => setBudgetRange(e.target.value)}
+              className={inputClass}
+            >
+              <option value="Maintenance (₹799–₹3,999)">Maintenance (₹799–₹3,999)</option>
+              <option value="Under ₹25,000">Setup Under ₹25,000</option>
+              <option value="₹25,000–₹50,000">Setup ₹25,000–₹50,000</option>
+              <option value="₹50,000–₹1,00,000">Setup ₹50,000–₹1,00,000</option>
+              <option value="₹1,00,000+">Setup ₹1,00,000+</option>
+              <option value="Not sure / Quote needed">Not sure / Quote needed</option>
             </select>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
             <label
               htmlFor={`${formId}-service`}
@@ -277,13 +335,33 @@ export function ContactForm() {
               onChange={(e) => setService(e.target.value)}
               className={inputClass}
             >
-              <option value="AQUARIUM MAINTENANCE">Routine Maintenance (from ₹799)</option>
-              <option value="DEEP CLEANING">Deep Clean &amp; Overhaul (from ₹1,499)</option>
-              <option value="PLANTED AQUARIUM CARE">Planted Care &amp; Trimming (from ₹1,499)</option>
-              <option value="MARINE FISH-ONLY CARE">Marine Fish-Only Care (from ₹2,499)</option>
-              <option value="SETUP & INSTALLATION">New Setup &amp; Commissioning</option>
-              <option value="RELOCATION">Aquarium Relocation (from ₹1,999)</option>
-              <option value="MONTHLY AMC PLAN">Monthly AMC Plan Consultation</option>
+              <option value="AQUARIUM MAINTENANCE">Routine Cleaning (from ₹799)</option>
+              <option value="DEEP CLEANING">Deep Clean (from ₹1,499)</option>
+              <option value="PLANTED AQUARIUM CARE">Planted Care (from ₹1,499)</option>
+              <option value="MARINE FISH CARE">Marine Fish Care (from ₹2,499)</option>
+              <option value="SETUP & INSTALLATION">New Setup &amp; Build</option>
+              <option value="RELOCATION">Tank Relocation (from ₹1,999)</option>
+              <option value="MONTHLY AMC PLAN">Monthly AMC Plan</option>
+            </select>
+          </div>
+
+          <div>
+            <label
+              htmlFor={`${formId}-cadence`}
+              className="block text-[11px] uppercase tracking-wider font-semibold text-neutral-600 mb-1"
+            >
+              Frequency
+            </label>
+            <select
+              id={`${formId}-cadence`}
+              value={serviceCadence}
+              onChange={(e) => setServiceCadence(e.target.value)}
+              className={inputClass}
+            >
+              <option value="One-time visit">One-time / New Build</option>
+              <option value="Monthly AMC (1 visit/mo)">Essential AMC (1/mo)</option>
+              <option value="Bi-weekly AMC (2 visits/mo)">Standard AMC (2/mo)</option>
+              <option value="Weekly Commercial Care">Weekly (Commercial)</option>
             </select>
           </div>
 
@@ -292,7 +370,7 @@ export function ContactForm() {
               htmlFor={`${formId}-time`}
               className="block text-[11px] uppercase tracking-wider font-semibold text-neutral-600 mb-1"
             >
-              Preferred Contact Time
+              Preferred Time
             </label>
             <select
               id={`${formId}-time`}
@@ -308,24 +386,66 @@ export function ContactForm() {
           </div>
         </div>
 
-        <div>
-          <label
-            htmlFor={`${formId}-cadence`}
-            className="block text-[11px] uppercase tracking-wider font-semibold text-neutral-600 mb-1"
-          >
-            Frequency (Optional)
-          </label>
-          <select
-            id={`${formId}-cadence`}
-            value={serviceCadence}
-            onChange={(e) => setServiceCadence(e.target.value)}
-            className={inputClass}
-          >
-            <option value="One-time visit">One-time visit / Consultation</option>
-            <option value="Monthly AMC (1 visit/mo)">Essential AMC (1 visit/month)</option>
-            <option value="Bi-weekly AMC (2 visits/mo)">Standard AMC (2 visits/month)</option>
-            <option value="Weekly Commercial Care">Weekly Care (Commercial)</option>
-          </select>
+        {/* Photo Upload */}
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <label
+              htmlFor={`${formId}-photos`}
+              className="text-[11px] uppercase tracking-wider font-semibold text-neutral-600"
+            >
+              Upload Tank or Space Photos (Optional · Max {MAX_PHOTOS})
+            </label>
+            <span className="text-[11px] text-neutral-500">
+              {photos.length}/{MAX_PHOTOS} attached
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            {photos.length < MAX_PHOTOS && (
+              <label
+                htmlFor={`${formId}-photos`}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-neutral-50 hover:bg-neutral-100 border border-dashed border-neutral-400 text-xs font-semibold text-[#0A0A0A] cursor-pointer transition-colors"
+              >
+                {uploadingPhotos ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : (
+                  <Camera className="w-4 h-4" />
+                )}
+                <span>{uploadingPhotos ? "Compressing..." : "Attach Photos"}</span>
+                <input
+                  id={`${formId}-photos`}
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  multiple
+                  onChange={handleFileChange}
+                  className="sr-only"
+                />
+              </label>
+            )}
+
+            {photos.map((photo, idx) => (
+              <div
+                key={`${photo.filename}-${idx}`}
+                className="relative w-20 h-16 rounded-lg overflow-hidden border border-neutral-300 bg-white"
+              >
+                <Image
+                  src={photo.dataUrl}
+                  alt={`Uploaded space or tank photo ${idx + 1}`}
+                  fill
+                  unoptimized
+                  className="object-cover"
+                />
+                <button
+                  type="button"
+                  onClick={() => removePhoto(idx)}
+                  className="absolute top-1 right-1 w-5 h-5 rounded-full bg-[#0A0A0A]/85 text-white flex items-center justify-center cursor-pointer"
+                  aria-label={`Remove photo ${idx + 1}`}
+                >
+                  <X className="w-3 h-3" />
+                </button>
+              </div>
+            ))}
+          </div>
         </div>
 
         <div>
@@ -345,28 +465,40 @@ export function ContactForm() {
           />
         </div>
 
-        <div className="pt-2">
+        <div className="pt-2 flex flex-col sm:flex-row gap-3">
           <button
             type="submit"
-            disabled={loading}
-            className="w-full py-3.5 px-5 rounded-lg bg-[#0A0A0A] hover:bg-neutral-800 text-white text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-sm disabled:opacity-60"
+            disabled={loading || uploadingPhotos}
+            className="flex-1 py-3.5 px-5 rounded-lg bg-[#0A0A0A] hover:bg-neutral-800 text-white text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-sm disabled:opacity-60"
           >
             {loading ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
-                <span>Submitting Inquiry...</span>
+                <span>Submitting Booking...</span>
               </>
             ) : (
               <>
-                <span>Submit for Firm Quotation</span>
+                <span>Submit Booking Inquiry</span>
                 <ArrowRight className="w-4 h-4" />
               </>
             )}
           </button>
+
+          <a
+            href={`https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(
+              whatsappQuickMessage
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="py-3.5 px-5 rounded-lg bg-white hover:bg-neutral-100 border border-neutral-300 text-[#0A0A0A] text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
+          >
+            <MessageCircle className="w-4 h-4" />
+            <span>WhatsApp Instead</span>
+          </a>
         </div>
 
         <div className="text-center text-[11px] text-neutral-500">
-          Zero online payment required. Call / WhatsApp:{" "}
+          Zero online payment required. Direct line:{" "}
           <strong className="text-[#0A0A0A]">{BRAND.phoneDisplay}</strong>
         </div>
       </form>

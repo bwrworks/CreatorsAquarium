@@ -1,14 +1,14 @@
 import React from "react";
+import Link from "next/link";
 import type { Metadata } from "next";
 import {
   CheckCircle2,
   MessageCircle,
-  Phone,
   Truck,
   ShieldCheck,
   HeartHandshake,
 } from "lucide-react";
-import { BRAND, getWhatsAppUrl } from "@/lib/constants";
+import { getWhatsAppUrl } from "@/lib/constants";
 import { MAINTENANCE_SERVICES } from "@/lib/data/services";
 import { MAINTENANCE_PLANS } from "@/lib/data/plans";
 import { ServiceReportCard } from "@/components/ui/ServiceReportCard";
@@ -18,16 +18,7 @@ import { generateBreadcrumbSchema, BASE_URL } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Aquarium Maintenance, AMC Plans & Relocation",
   description:
-    "Aquarium cleaning (from ₹799), planted care, marine fish-only upkeep, monthly AMC plans (from ₹1,499/mo), and safe tank relocation in Bengaluru.",
-  keywords: [
-    "aquarium maintenance Bangalore",
-    "fish tank cleaning Bengaluru",
-    "aquarium AMC Bangalore",
-    "monthly aquarium maintenance Bangalore",
-    "planted aquarium maintenance Bengaluru",
-    "marine aquarium maintenance Bangalore",
-    "aquarium relocation Bengaluru",
-  ],
+    "Aquarium cleaning (from ₹799), planted care, marine fish upkeep, monthly AMC plans (from ₹1,499/mo), and safe tank relocation in Bengaluru.",
   alternates: {
     canonical: `${BASE_URL}/maintenance`,
   },
@@ -51,7 +42,7 @@ export default function MaintenanceHubPage() {
     "@type": "OfferCatalog",
     name: "Creators Aquarium Maintenance & AMC Plans Bengaluru",
     description:
-      "Single-visit aquarium cleaning, planted care, marine fish-only servicing, monthly AMC plans, and tank relocation in Bengaluru.",
+      "Single-visit aquarium cleaning, planted care, marine fish servicing, monthly AMC plans, and tank relocation in Bengaluru.",
     itemListElement: MAINTENANCE_PLANS.map((plan, index) => ({
       "@type": "Offer",
       position: index + 1,
@@ -78,7 +69,7 @@ export default function MaintenanceHubPage() {
     {
       step: "03",
       title: "Water Testing",
-      desc: "We check pH, TDS, temperature (and salinity/nitrate where needed) and verify pumps/heaters.",
+      desc: "We check pH, TDS, KH, temperature (and salinity/nitrate where needed) and verify pumps/heaters.",
     },
     {
       step: "04",
@@ -108,7 +99,7 @@ export default function MaintenanceHubPage() {
               Aquarium Maintenance &amp; Monthly Plans
             </h1>
             <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
-              Disciplined cleaning, water parameter testing, filter servicing, and safe relocation across Bengaluru—with transparent starting prices and zero online checkout required.
+              Scheduled cleaning, parameter testing, filter media care, and safe relocation across Bengaluru—with transparent starting prices and zero online checkout required.
             </p>
           </div>
 
@@ -166,7 +157,7 @@ export default function MaintenanceHubPage() {
                     service={svc.title}
                     tankType={
                       svc.category === "Marine"
-                        ? "Marine Fish-Only"
+                        ? "Marine Fish"
                         : svc.category === "Planted"
                           ? "Planted"
                           : "Freshwater"
@@ -250,7 +241,7 @@ export default function MaintenanceHubPage() {
                           plan.id === "planted"
                             ? "Planted"
                             : plan.id === "marine"
-                              ? "Marine Fish-Only"
+                              ? "Marine Fish"
                               : "Freshwater"
                         }
                         className={`w-full py-3 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
@@ -362,12 +353,12 @@ export default function MaintenanceHubPage() {
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4">
-              <OpenQuoteModalButton
-                service="AQUARIUM MAINTENANCE"
-                className="px-7 py-3.5 rounded-lg bg-white hover:bg-neutral-200 text-[#0A0A0A] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+              <Link
+                href="/contact"
+                className="px-7 py-3.5 rounded-lg bg-white hover:bg-neutral-200 text-[#0A0A0A] text-xs font-bold uppercase tracking-wider transition-colors"
               >
-                Request Maintenance Quote
-              </OpenQuoteModalButton>
+                Open Booking Form
+              </Link>
 
               <a
                 href={getWhatsAppUrl(
@@ -378,15 +369,7 @@ export default function MaintenanceHubPage() {
                 className="px-7 py-3.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-white text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-colors"
               >
                 <MessageCircle className="w-4 h-4" />
-                <span>WhatsApp Us</span>
-              </a>
-
-              <a
-                href={`tel:${BRAND.phone.replace(/\s+/g, "")}`}
-                className="px-6 py-3.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-xs font-bold uppercase tracking-wider text-white flex items-center gap-2 transition-colors"
-              >
-                <Phone className="w-4 h-4" />
-                <span>Call: {BRAND.phoneDisplay}</span>
+                <span>WhatsApp Tank Photos</span>
               </a>
             </div>
           </div>

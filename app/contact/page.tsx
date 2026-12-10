@@ -9,13 +9,6 @@ export const metadata: Metadata = {
   title: "Contact & Book Aquarium Service Bengaluru",
   description:
     "Request an aquarium setup or maintenance quote in Bengaluru, or message us directly on WhatsApp. Call +91 92063 36482 (9 AM – 7:30 PM).",
-  keywords: [
-    "contact aquarium cleaner Bangalore",
-    "book fish tank service Bengaluru",
-    "aquarium maintenance phone number Bangalore",
-    "aquarium cleaning WhatsApp Bengaluru",
-    "Creators Aquarium phone",
-  ],
   alternates: {
     canonical: `${BASE_URL}/contact`,
   },

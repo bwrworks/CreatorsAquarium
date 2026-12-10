@@ -27,13 +27,13 @@ export const FAQS: FAQItem[] = [
     category: "Service",
     question: "What maintenance services do you offer?",
     answer:
-      "We provide single visits (from ₹799/visit for routine care) and scheduled monthly AMC plans (from ₹1,499/mo) for freshwater, planted, and marine fish-only systems across Bengaluru.",
+      "We provide single visits (from ₹799/visit for routine care) and scheduled monthly AMC plans (from ₹1,499/mo) for freshwater, planted, and marine fish systems across Bengaluru.",
   },
   {
     category: "Process",
     question: "What is the Service Report?",
     answer:
-      "After each maintenance visit, our technician delivers a digital report to your WhatsApp documenting tested water metrics (pH, TDS, temperature), completed checklist items, and care notes.",
+      "After each maintenance visit, our technician delivers a digital report to your WhatsApp documenting tested water metrics (pH, TDS, KH, temperature), completed checklist items, and care notes.",
   },
   {
     category: "Safety",

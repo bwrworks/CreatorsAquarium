@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Creators Aquarium | Custom Aquariums & Maintenance Bengaluru",
     short_name: "Creators Aquarium",
     description:
-      "Custom aquarium design, turnkey setup (1 ft – 6 ft), and disciplined maintenance across Bengaluru.",
+      "Custom aquarium design, turnkey setup (1 ft – 6 ft), scheduled cleaning, AMC plans, and water testing across Bengaluru.",
     start_url: "/",
     display: "standalone",
     background_color: "#050505",

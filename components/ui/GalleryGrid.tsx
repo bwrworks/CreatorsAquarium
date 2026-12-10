@@ -51,7 +51,7 @@ export function GalleryGrid({ items }: GalleryGridProps) {
                 src={item.image}
                 alt={item.title}
                 fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 480px"
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
               <div className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-white/95 backdrop-blur-sm border border-neutral-200 text-[10px] uppercase font-bold text-[#0A0A0A] shadow-xs">

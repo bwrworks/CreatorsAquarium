@@ -26,7 +26,7 @@ export function Footer() {
             </Link>
 
             <p className="text-xs text-neutral-400 leading-relaxed max-w-sm">
-              Custom aquarium design, turnkey installation (1 ft – 6 ft), and disciplined ongoing maintenance across Bengaluru.
+              Custom aquarium design, installation (1 ft – 6 ft), scheduled maintenance, and digital water testing across Bengaluru.
             </p>
 
             <div className="pt-1 space-y-2 text-xs text-neutral-400">
@@ -100,8 +100,13 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/#reviews" className="hover:text-white transition-colors">
-                  Client Reviews
+                <Link href="/#builds" className="hover:text-white transition-colors">
+                  Build Breakdowns
+                </Link>
+              </li>
+              <li>
+                <Link href="/#sample-report" className="hover:text-white transition-colors">
+                  Sample Service Report
                 </Link>
               </li>
               <li>
