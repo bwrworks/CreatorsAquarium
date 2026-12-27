@@ -26,7 +26,7 @@ export function Footer() {
             </Link>
 
             <p className="text-xs text-neutral-400 leading-relaxed max-w-sm">
-              Custom aquarium design, installation (1 ft – 6 ft), scheduled maintenance, and digital water testing across Bengaluru.
+              Custom aquarium design, installation (1 ft – 6 ft), scheduled maintenance, and digital water testing across North &amp; East Bengaluru — within 15 km of Kammanahalli.
             </p>
 
             <div className="pt-1 space-y-2 text-xs text-neutral-400">

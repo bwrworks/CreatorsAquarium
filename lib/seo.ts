@@ -44,14 +44,15 @@ export function getLocalBusinessSchema() {
     logo: `${BASE_URL}/brand/icon.png`,
     address: {
       "@type": "PostalAddress",
+      streetAddress: "Kammanahalli",
       addressLocality: "Bengaluru",
       addressRegion: "Karnataka",
       addressCountry: "IN",
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: "12.9716",
-      longitude: "77.5946",
+      latitude: "13.0150",
+      longitude: "77.6380",
     },
     openingHoursSpecification: [
       {
@@ -70,7 +71,7 @@ export function getLocalBusinessSchema() {
       },
     ],
     priceRange: "₹799 - Custom Quote",
-    areaServed: BENGALURU_LOCALITIES.map((locality) => ({
+    areaServed: BENGALURU_LOCALITIES.filter((l) => l !== "Other Bengaluru Area").map((locality) => ({
       "@type": "AdministrativeArea",
       name: `${locality}, Bengaluru`,
     })),
