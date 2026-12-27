@@ -18,14 +18,14 @@ import { generateBreadcrumbSchema, BASE_URL } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Aquarium Maintenance & Cleaning in Kammanahalli, North Bengaluru",
   description:
-    "Aquarium cleaning (from ₹799), planted care, marine fish upkeep, monthly AMC plans (from ₹1,499/mo), and safe tank relocation across North & East Bengaluru, within 15 km of Kammanahalli.",
+    "Aquarium cleaning (from ₹1,000 + transportation), deep cleaning (from ₹2,000 + transportation), planted replanting (from ₹2,999 + transportation), marine fish upkeep, monthly AMC plans (from ₹1,499/mo + transportation), and safe tank relocation across North & East Bengaluru, within 15 km of Kammanahalli.",
   alternates: {
     canonical: `${BASE_URL}/maintenance`,
   },
   openGraph: {
     title: "Aquarium Maintenance & Cleaning in Kammanahalli, North Bengaluru | Creators Aquarium",
     description:
-      "Routine cleaning from ₹799, monthly AMC plans from ₹1,499, and safe aquarium relocation across North & East Bengaluru, within 15 km of Kammanahalli.",
+      "Routine cleaning from ₹1,000 + transportation, deep cleaning from ₹2,000 + transportation, monthly AMC plans from ₹1,499 + transportation, and safe aquarium relocation across North & East Bengaluru, within 15 km of Kammanahalli.",
     url: `${BASE_URL}/maintenance`,
     images: [`${BASE_URL}/images/scapes/moss-mountain-planted-aquascape.jpg`],
   },
@@ -47,7 +47,7 @@ export default function MaintenanceHubPage() {
       "@type": "Offer",
       position: index + 1,
       name: plan.name,
-      description: `${plan.cadence} for ${plan.targetTank}.`,
+      description: `${plan.cadence} for ${plan.targetTank}. Transportation extra.`,
       price: plan.priceMonthly.replace(/[^\d]/g, ""),
       priceCurrency: "INR",
       availability: "https://schema.org/InStock",
@@ -99,7 +99,7 @@ export default function MaintenanceHubPage() {
               Aquarium Maintenance &amp; Monthly Plans
             </h1>
             <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
-              Scheduled cleaning, parameter testing, filter media care, and safe relocation across Bengaluru—with transparent starting prices and zero online checkout required.
+              Scheduled cleaning, parameter testing, filter media care, and safe relocation across Bengaluru—with transparent starting prices (transportation extra on all services) and zero online checkout required.
             </p>
           </div>
 
@@ -217,7 +217,7 @@ export default function MaintenanceHubPage() {
                           <span className="text-3xl font-bold text-[#0A0A0A]">
                             {plan.priceMonthly}
                           </span>
-                          <span className="text-xs text-neutral-500">/ month</span>
+                          <span className="text-xs text-neutral-500">/ month + transportation</span>
                         </div>
                         <span className="block text-[11px] text-neutral-600 mt-1">
                           {plan.targetTank}
@@ -266,7 +266,7 @@ export default function MaintenanceHubPage() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-neutral-200 pb-6">
               <div className="space-y-1.5">
                 <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-neutral-500">
-                  INTRA-BENGALURU TANK SHIFTING · FROM ₹1,999
+                  INTRA-BENGALURU TANK SHIFTING · FROM ₹1,999 + TRANSPORTATION
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-serif text-[#0A0A0A] font-bold">
                   Safe Aquarium Relocation

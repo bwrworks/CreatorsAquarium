@@ -74,17 +74,17 @@ export default function NewSetupPage() {
   const labourTiers = [
     {
       title: "Freshwater Community Setup",
-      price: "from ₹2,999",
+      price: "from ₹2,999 + transportation",
       desc: "Cabinet leveling, filtration assembly, gravel/sand layout, water conditioning, and biological seeding.",
     },
     {
       title: "Planted Nature Aquascape",
-      price: "from ₹6,999",
+      price: "from ₹6,999 + transportation",
       desc: "Aquasoil grading, stone/driftwood hardscaping, aquatic planting, CO₂ regulator tuning, and lighting setup.",
     },
     {
       title: "Marine Fish Setup",
-      price: "from ₹12,999",
+      price: "from ₹12,999 + transportation",
       desc: "Sump plumbing, skimmer commissioning, optical salinity calibration, rock bonding, and saltwater cycle start.",
     },
   ];

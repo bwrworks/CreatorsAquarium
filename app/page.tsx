@@ -89,11 +89,11 @@ export default function HomePage() {
                   </div>
                   <div className="flex items-center gap-2 text-xs font-semibold text-[#0A0A0A]">
                     <CheckCircle2 className="w-4 h-4 text-[#0A0A0A] flex-shrink-0" />
-                    <span>Cleaning from ₹799 / visit</span>
+                    <span>Cleaning from ₹1,000 / visit + transportation</span>
                   </div>
                   <div className="flex items-center gap-2 text-xs font-semibold text-[#0A0A0A]">
                     <CheckCircle2 className="w-4 h-4 text-[#0A0A0A] flex-shrink-0" />
-                    <span>Monthly AMC from ₹1,499</span>
+                    <span>Monthly AMC from ₹1,499 + transportation</span>
                   </div>
                   <div className="flex items-center gap-2 text-xs font-semibold text-[#0A0A0A]">
                     <CheckCircle2 className="w-4 h-4 text-[#0A0A0A] flex-shrink-0" />

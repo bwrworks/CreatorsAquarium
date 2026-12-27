@@ -70,7 +70,7 @@ export function getLocalBusinessSchema() {
         closes: "19:30",
       },
     ],
-    priceRange: "₹799 - Custom Quote",
+    priceRange: "₹1,000 - Custom Quote",
     areaServed: BENGALURU_LOCALITIES.filter((l) => l !== "Other Bengaluru Area").map((locality) => ({
       "@type": "AdministrativeArea",
       name: `${locality}, Bengaluru`,
@@ -96,7 +96,7 @@ export function getLocalBusinessSchema() {
             "@type": "Service",
             name: "Custom Aquarium Design, Setup & Commissioning",
             description:
-              "Turnkey custom aquarium design, sourcing, stand fabrication, plumbing, and commissioning from 1 ft to 6 ft across Bengaluru.",
+              "Turnkey custom aquarium design, sourcing, stand fabrication, plumbing, and commissioning from 1 ft to 6 ft across North & East Bengaluru. Transportation extra.",
             url: `${BASE_URL}/setup`,
           },
           price: "2999",
@@ -106,24 +106,24 @@ export function getLocalBusinessSchema() {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "Aquarium Routine Maintenance & Deep Cleaning",
+            name: "Aquarium Routine Maintenance & Cleaning",
             description:
-              "Scheduled partial water changes, filter maintenance, glass detailing, and water testing across Bengaluru.",
+              "Scheduled partial water changes, filter maintenance, glass detailing, and water testing across North & East Bengaluru. Transportation extra. Deep cleaning from ₹2,000 + transportation.",
             url: `${BASE_URL}/maintenance`,
           },
-          price: "799",
+          price: "1000",
           priceCurrency: "INR",
         },
         {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "Planted Aquarium & Aquascaping Care",
+            name: "Planted Aquarium Care & Replanting",
             description:
-              "Specialist botanical trimming, CO2 system tuning, fertilizer management, and algae control in Bengaluru.",
+              "Specialist botanical trimming, replanting, CO2 system tuning, fertilizer management, and algae control in North & East Bengaluru. Transportation extra.",
             url: `${BASE_URL}/maintenance`,
           },
-          price: "1499",
+          price: "2999",
           priceCurrency: "INR",
         },
         {
@@ -132,7 +132,7 @@ export function getLocalBusinessSchema() {
             "@type": "Service",
             name: "Marine Fish Saltwater Care",
             description:
-              "Optical salinity calibration, protein skimmer maintenance, and sump hygiene across Bengaluru.",
+              "Optical salinity calibration, protein skimmer maintenance, and sump hygiene across North & East Bengaluru. Transportation extra.",
             url: `${BASE_URL}/maintenance`,
           },
           price: "2499",
@@ -144,7 +144,7 @@ export function getLocalBusinessSchema() {
             "@type": "Service",
             name: "Aquarium Relocation & Safe Shifting",
             description:
-              "Safe tank shifting across Bengaluru with aerated livestock transit containers and biological media preservation.",
+              "Safe tank shifting across Bengaluru with aerated livestock transit containers and biological media preservation. Transportation extra.",
             url: `${BASE_URL}/maintenance#relocation`,
           },
           price: "1999",

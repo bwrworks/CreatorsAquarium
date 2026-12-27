@@ -32,7 +32,7 @@ export async function generateMetadata({
 
   return {
     title: area.headline,
-    description: `${area.summary} Cleaning from ₹799/visit, AMC plans from ₹1,499/mo, and custom setups (1 ft – 6 ft).`,
+    description: `${area.summary} Cleaning from ₹1,000/visit + transportation, AMC plans from ₹1,499/mo + transportation, and custom setups (1 ft – 6 ft).`,
     alternates: {
       canonical: `${BASE_URL}/areas/${area.slug}`,
     },
@@ -164,7 +164,7 @@ export default async function AreaDetailPage({
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
                 <Link href="/maintenance" className="hover:underline inline-flex items-center gap-1">
-                  <span>Maintenance from ₹799 &amp; AMC Plans</span>
+                  <span>Maintenance from ₹1,000 + transportation &amp; AMC Plans</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
                 <Link href="/gallery" className="hover:underline inline-flex items-center gap-1">

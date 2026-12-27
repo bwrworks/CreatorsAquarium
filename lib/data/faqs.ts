@@ -27,7 +27,7 @@ export const FAQS: FAQItem[] = [
     category: "Service",
     question: "What maintenance services do you offer?",
     answer:
-      "We provide single visits (from ₹799/visit for routine care) and scheduled monthly AMC plans (from ₹1,499/mo) for freshwater, planted, and marine fish systems across Bengaluru.",
+      "We provide single visits (from ₹1,000/visit + transportation for routine cleaning, from ₹2,000 + transportation for deep cleaning, and from ₹2,999 + transportation for planted replanting) and scheduled monthly AMC plans (from ₹1,499/mo + transportation) for freshwater, planted, and marine fish systems across North & East Bengaluru. Transportation is extra on all services.",
   },
   {
     category: "Process",
