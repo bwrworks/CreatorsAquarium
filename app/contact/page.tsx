@@ -1,7 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import { Phone, MessageCircle, Mail, MapPin, Clock } from "lucide-react";
-import { BRAND, BENGALURU_LOCALITIES, getWhatsAppUrl } from "@/lib/constants";
+import { BRAND, SERVICE_AREA, SERVICE_HUBS, getWhatsAppUrl } from "@/lib/constants";
 import { ContactForm } from "@/components/ui/ContactForm";
 import { generateBreadcrumbSchema, BASE_URL } from "@/lib/seo";
 
@@ -151,11 +151,11 @@ export default function ContactPage() {
                 <div className="flex items-center gap-2">
                   <MapPin className="w-4 h-4 text-[#0A0A0A]" />
                   <h3 className="text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
-                    Bengaluru Service Coverage
+                    Service Area — North &amp; East Bengaluru
                   </h3>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
-                  {BENGALURU_LOCALITIES.filter((l) => l !== "Other Bengaluru Area").map((loc) => (
+                  {SERVICE_HUBS.map((loc) => (
                     <span
                       key={loc}
                       className="px-2.5 py-1 rounded-md bg-white border border-neutral-200 text-[11px] font-medium text-[#0A0A0A]"
@@ -164,6 +164,9 @@ export default function ContactPage() {
                     </span>
                   ))}
                 </div>
+                <p className="text-[11px] text-neutral-500 leading-relaxed">
+                  {SERVICE_AREA.summary} Not sure if your neighbourhood is covered? Message us on WhatsApp and we will confirm.
+                </p>
               </div>
             </div>
 

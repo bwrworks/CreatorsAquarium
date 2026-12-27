@@ -10,7 +10,7 @@ import {
   ShieldCheck,
   MapPin,
 } from "lucide-react";
-import { BRAND, BENGALURU_LOCALITIES, getWhatsAppUrl } from "@/lib/constants";
+import { BRAND, SERVICE_AREA, SERVICE_HUBS, getWhatsAppUrl } from "@/lib/constants";
 import { GALLERY_ITEMS } from "@/lib/data/gallery";
 import { BENGALURU_AREAS } from "@/lib/data/areas";
 import { FAQS } from "@/lib/data/faqs";
@@ -25,7 +25,7 @@ import { BASE_URL, generateFAQSchema } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Custom Aquarium Design, Turnkey Setup & Maintenance Bengaluru",
   description:
-    "Creators Aquarium designs, builds, and installs custom freshwater, planted, and marine fish aquariums from 1 ft to 6 ft, with scheduled water changes and digital testing reports across Bengaluru.",
+    "Creators Aquarium designs, builds, and installs custom freshwater, planted, and marine fish aquariums from 1 ft to 6 ft, with scheduled water changes and digital testing reports across North & East Bengaluru, within 15 km of Kammanahalli.",
   alternates: {
     canonical: BASE_URL,
   },
@@ -70,7 +70,7 @@ export default function HomePage() {
               <div className="lg:col-span-6 space-y-5">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-100 border border-neutral-300 text-[11px] font-bold uppercase tracking-[0.12em] text-[#0A0A0A]">
                   <span className="w-2 h-2 rounded-full bg-[#0A0A0A]" />
-                  Bengaluru Custom Aquariums &amp; Maintenance
+                  North &amp; East Bengaluru · Based in Kammanahalli
                 </div>
 
                 <div className="space-y-3">
@@ -78,7 +78,7 @@ export default function HomePage() {
                     Living Aquariums, Built &amp; Maintained Properly.
                   </h1>
                   <p className="text-base sm:text-lg text-neutral-600 leading-relaxed max-w-xl">
-                    Custom freshwater, planted, and marine fish aquariums from 1 ft to 6 ft—plus scheduled cleaning, AMC plans, and safe tank relocation across Bengaluru.
+                    Custom freshwater, planted, and marine fish aquariums from 1 ft to 6 ft—plus scheduled cleaning, AMC plans, and safe tank relocation across North &amp; East Bengaluru.
                   </p>
                 </div>
 
@@ -274,25 +274,25 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 6. BENGALURU COVERAGE & FAQ */}
+        {/* 6. SERVICE AREA · 15 KM RADIUS & FAQ */}
         <section id="faq" className="py-12 bg-neutral-50 border-b border-neutral-200">
           <div className="w-full px-4 sm:px-8 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-5 space-y-4">
               <div className="space-y-2">
                 <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-neutral-500 flex items-center gap-1.5">
                   <MapPin className="w-3.5 h-3.5 text-[#0A0A0A]" />
-                  BENGALURU COVERAGE
+                  SERVICE AREA · 15 KM RADIUS
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-serif text-[#0A0A0A] font-bold">
-                  Local Service Guides Across Bengaluru
+                  Based in Kammanahalli, Serving North &amp; East Bengaluru
                 </h2>
                 <p className="text-xs sm:text-sm text-neutral-600">
-                  Homes, apartments, clinics, and offices served 7 days a week ({BRAND.hours}). Select a major zone below for local water and tank notes:
+                  {SERVICE_AREA.summary} Homes, apartments, clinics, and offices served 7 days a week ({BRAND.hours}). Select a major hub below for local water and tank notes — nearby neighbourhoods within the radius are covered too, just ask:
                 </p>
               </div>
 
               <div className="flex flex-wrap gap-2">
-                {BENGALURU_LOCALITIES.filter((l) => l !== "Other Bengaluru Area").map((areaName) => {
+                {SERVICE_HUBS.map((areaName) => {
                   const slug = areaSlugByName.get(areaName);
                   if (slug) {
                     return (

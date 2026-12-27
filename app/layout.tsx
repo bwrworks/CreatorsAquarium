@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     template: "%s | Creators Aquarium",
   },
   description:
-    "We design, source, build and install complete custom aquariums from 1 ft to 6 ft, with scheduled water changes, parameter testing, and ongoing care across Bengaluru.",
+    "We design, source, build and install complete custom aquariums from 1 ft to 6 ft, with scheduled water changes, parameter testing, and ongoing care across North & East Bengaluru, within 15 km of Kammanahalli.",
   authors: [{ name: "Creators Aquarium" }],
   creator: "Creators Aquarium",
   publisher: "Creators Aquarium",
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     url: "https://www.creatorsaquarium.com",
     title: "Creators Aquarium | Custom Aquarium Design, Setup & Maintenance",
     description:
-      "Custom aquariums built from 1 ft to 6 ft with scheduled maintenance, water testing, and digital logs across Bengaluru.",
+      "Custom aquariums built from 1 ft to 6 ft with scheduled maintenance, water testing, and digital logs across North & East Bengaluru.",
     siteName: "Creators Aquarium",
     images: [
       {
@@ -84,14 +84,14 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Creators Aquarium | Custom Aquarium Design & Care Bengaluru",
     description:
-      "Custom aquariums built from 1 ft to 6 ft with scheduled maintenance, water testing, and digital logs across Bengaluru.",
+      "Custom aquariums built from 1 ft to 6 ft with scheduled maintenance, water testing, and digital logs across North & East Bengaluru.",
     images: ["https://www.creatorsaquarium.com/images/scapes/moss-mountain-planted-aquascape.jpg"],
   },
   other: {
     "geo.region": "IN-KA",
-    "geo.placename": "Bengaluru",
-    "geo.position": "12.9716;77.5946",
-    ICBM: "12.9716, 77.5946",
+    "geo.placename": "Kammanahalli, Bengaluru",
+    "geo.position": "13.0150;77.6380",
+    ICBM: "13.0150, 77.6380",
   },
 };
 

@@ -3,36 +3,82 @@ export const BRAND = {
   tagline: "Where Oceans Meet Nature",
   businessSubtitle: "Custom Aquarium Design, Setup & Maintenance",
   heroDescription:
-    "We design, source, build, and install custom aquariums from 1 ft to 6 ft, with scheduled maintenance and water parameter logs across Bengaluru.",
+    "We design, source, build, and install custom aquariums from 1 ft to 6 ft, with scheduled maintenance and water parameter logs across North & East Bengaluru.",
   phone: "+91 9206336482",
   phoneDisplay: "+91 92063 36482",
   whatsappNumber: "919206336482",
   email: "contact@creatorsaquarium.com",
-  city: "Bengaluru, Karnataka, India",
-  address: "Bengaluru, Karnataka",
+  city: "Kammanahalli, Bengaluru, Karnataka, India",
+  address: "Kammanahalli, Bengaluru, Karnataka",
   hours: "Monday – Sunday: 9:00 AM – 7:30 PM",
 };
 
-export const BENGALURU_LOCALITIES = [
+// Based in Kammanahalli; on-site service within a 15 km radius
+// covering North & East Bengaluru.
+export const SERVICE_AREA = {
+  base: "Kammanahalli",
+  radiusKm: 15,
+  summary:
+    "Serving North & East Bengaluru — Kammanahalli, Kalyan Nagar, Hebbal, Hennur, Thanisandra, Whitefield, Indiranagar and nearby areas within 15 km.",
+};
+
+// Main hubs shown in visible copy (full list stays in forms/schema).
+export const SERVICE_HUBS = [
+  "Kammanahalli",
+  "Kalyan Nagar",
+  "Hebbal",
+  "Hennur",
+  "Thanisandra",
+  "Yelahanka",
   "Indiranagar",
+  "KR Puram",
+  "Whitefield",
+  "Marathahalli",
   "Koramangala",
   "HSR Layout",
+];
+
+// Every locality within 15 km of Kammanahalli — used for the booking
+// form dropdowns and LocalBusiness schema areaServed.
+export const BENGALURU_LOCALITIES = [
+  "Kammanahalli",
+  "Kalyan Nagar",
+  "HRBR Layout",
+  "Banaswadi",
+  "Horamavu",
+  "Hennur",
+  "Kothanur",
+  "Thanisandra",
+  "Nagavara",
+  "Hebbal",
+  "Jakkur",
+  "Sahakara Nagar",
+  "RT Nagar",
+  "Sanjay Nagar",
+  "Yelahanka",
+  "Manyata Tech Park",
+  "Bagalur",
+  "Lingarajapuram",
+  "Cox Town",
+  "Frazer Town",
+  "Ulsoor",
+  "Indiranagar",
+  "CV Raman Nagar",
+  "KR Puram",
+  "Ramamurthy Nagar",
+  "Mahadevapura",
   "Whitefield",
-  "JP Nagar",
-  "Jayanagar",
-  "Electronic City",
+  "Marathahalli",
+  "Old Airport Road",
+  "Domlur",
+  "HAL",
   "Bellandur",
   "Sarjapur Road",
-  "Hebbal",
+  "HSR Layout",
+  "Koramangala",
+  "MG Road",
+  "Shivajinagar",
   "Malleshwaram",
-  "Sadashivanagar",
-  "Yelahanka",
-  "Bannerghatta Road",
-  "Marathahalli",
-  "BTM Layout",
-  "Kalyan Nagar",
-  "Richmond Town",
-  "MG Road / Central",
   "Other Bengaluru Area",
 ];
 

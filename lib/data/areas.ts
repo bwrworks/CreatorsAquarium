@@ -10,6 +10,51 @@ export interface BengaluruArea {
 
 export const BENGALURU_AREAS: BengaluruArea[] = [
   {
+    slug: "kammanahalli",
+    name: "Kammanahalli",
+    nearbyAreas: ["Kalyan Nagar", "HRBR Layout", "Banaswadi", "Horamavu"],
+    headline: "Aquarium Setup & Maintenance in Kammanahalli, Bengaluru",
+    summary:
+      "Our home base. Custom aquarium installations, planted aquascape care, and scheduled tank cleaning across Kammanahalli, Kalyan Nagar, and HRBR Layout homes, cafes, and clinics.",
+    commonTankNeeds: [
+      "Custom freshwater, planted, and marine setups from 1 ft to 6 ft",
+      "Scheduled cleaning and monthly AMC plans with WhatsApp water reports",
+      "Fastest technician slots — we are based in the neighbourhood",
+    ],
+    waterNote:
+      "Kammanahalli homes mix Cauvery and borewell supply; we test TDS, KH, and pH on every visit before conditioning replacement water.",
+  },
+  {
+    slug: "hebbal",
+    name: "Hebbal",
+    nearbyAreas: ["Thanisandra", "Nagavara", "Sahakara Nagar", "RT Nagar"],
+    headline: "Aquarium Setup & Maintenance in Hebbal, Bengaluru",
+    summary:
+      "Turnkey custom aquariums and routine tank servicing for Hebbal, Thanisandra, and Manyata Tech Park area apartments, villas, and offices.",
+    commonTankNeeds: [
+      "Statement living-room and office lobby displays (3 ft – 6 ft)",
+      "Monthly AMC plans for busy professionals — cleaning, testing, reports",
+      "Safe tank relocation when shifting within North Bengaluru",
+    ],
+    waterNote:
+      "North Bengaluru borewell water often runs hard; we measure TDS and KH on site and advise RO blending for sensitive planted and marine systems.",
+  },
+  {
+    slug: "hennur",
+    name: "Hennur",
+    nearbyAreas: ["Kothanur", "Horamavu", "Thanisandra", "Bagalur"],
+    headline: "Aquarium Service & Custom Builds in Hennur, Bengaluru",
+    summary:
+      "Custom aquarium design, installation, and scheduled maintenance across Hennur, Kothanur, and Horamavu gated communities and independent homes.",
+    commonTankNeeds: [
+      "Planted nature aquascapes with CO₂ tuning and trimming",
+      "Canister filtration and quiet sump setups for bedrooms and studies",
+      "Bi-weekly cleaning with digital water-parameter logs",
+    ],
+    waterNote:
+      "We check pH, TDS, KH, and nitrate during every Hennur visit and condition new water to match your tank before refilling.",
+  },
+  {
     slug: "indiranagar",
     name: "Indiranagar",
     nearbyAreas: ["HAL 2nd Stage", "Domlur", "Ulsoor", "CV Raman Nagar"],
