@@ -311,7 +311,7 @@ export function ContactForm() {
               onChange={(e) => setBudgetRange(e.target.value)}
               className={inputClass}
             >
-              <option value="Maintenance (₹799–₹3,999)">Maintenance (₹799–₹3,999)</option>
+              <option value="Maintenance (₹1,000–₹3,999 + transportation)">Maintenance (₹1,000–₹3,999 + transportation)</option>
               <option value="Under ₹25,000">Setup Under ₹25,000</option>
               <option value="₹25,000–₹50,000">Setup ₹25,000–₹50,000</option>
               <option value="₹50,000–₹1,00,000">Setup ₹50,000–₹1,00,000</option>
@@ -335,12 +335,12 @@ export function ContactForm() {
               onChange={(e) => setService(e.target.value)}
               className={inputClass}
             >
-              <option value="AQUARIUM MAINTENANCE">Routine Cleaning (from ₹799)</option>
-              <option value="DEEP CLEANING">Deep Clean (from ₹1,499)</option>
-              <option value="PLANTED AQUARIUM CARE">Planted Care (from ₹1,499)</option>
-              <option value="MARINE FISH CARE">Marine Fish Care (from ₹2,499)</option>
+              <option value="AQUARIUM MAINTENANCE">Routine Cleaning (from ₹1,000 + transportation)</option>
+              <option value="DEEP CLEANING">Deep Clean (from ₹2,000 + transportation)</option>
+              <option value="PLANTED AQUARIUM CARE">Planted Care & Replanting (from ₹2,999 + transportation)</option>
+              <option value="MARINE FISH CARE">Marine Fish Care (from ₹2,499 + transportation)</option>
               <option value="SETUP & INSTALLATION">New Setup &amp; Build</option>
-              <option value="RELOCATION">Tank Relocation (from ₹1,999)</option>
+              <option value="RELOCATION">Tank Relocation (from ₹1,999 + transportation)</option>
               <option value="MONTHLY AMC PLAN">Monthly AMC Plan</option>
             </select>
           </div>

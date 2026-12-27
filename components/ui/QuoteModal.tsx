@@ -41,12 +41,12 @@ function normalizeAquariumType(val: string): string {
 
 function normalizeMaintenanceService(service: string): string {
   const upper = service.toUpperCase();
-  if (upper.includes("PLANTED")) return "Planted Care & Trimming (from ₹1,499)";
-  if (upper.includes("MARINE")) return "Marine Fish Care (from ₹2,499)";
-  if (upper.includes("RELOCATION")) return "Aquarium Relocation (from ₹1,999)";
+  if (upper.includes("PLANTED")) return "Planted Care, Trimming & Replanting (from ₹2,999 + transportation)";
+  if (upper.includes("MARINE")) return "Marine Fish Care (from ₹2,499 + transportation)";
+  if (upper.includes("RELOCATION")) return "Aquarium Relocation (from ₹1,999 + transportation)";
   if (upper.includes("AMC") || upper.includes("PLAN")) return "Monthly AMC Plan Consultation";
-  if (upper.includes("DEEP")) return "Deep Clean & Overhaul (from ₹1,499)";
-  return "Routine Maintenance (from ₹799)";
+  if (upper.includes("DEEP")) return "Deep Clean & Overhaul (from ₹2,000 + transportation)";
+  return "Routine Maintenance (from ₹1,000 + transportation)";
 }
 
 interface QuoteModalFormProps {
@@ -554,20 +554,20 @@ ${notes ? `Notes: ${notes}\n` : ""}I can also share photos of my tank here on Wh
                 onChange={(e) => setMaintenanceService(e.target.value)}
                 className={inputClass}
               >
-                <option value="Routine Maintenance (from ₹799)">
-                  Routine Maintenance (from ₹799)
+                <option value="Routine Maintenance (from ₹1,000 + transportation)">
+                  Routine Maintenance (from ₹1,000 + transportation)
                 </option>
-                <option value="Deep Clean & Overhaul (from ₹1,499)">
-                  Deep Clean &amp; Overhaul (from ₹1,499)
+                <option value="Deep Clean & Overhaul (from ₹2,000 + transportation)">
+                  Deep Clean &amp; Overhaul (from ₹2,000 + transportation)
                 </option>
-                <option value="Planted Care & Trimming (from ₹1,499)">
-                  Planted Care &amp; Trimming (from ₹1,499)
+                <option value="Planted Care, Trimming & Replanting (from ₹2,999 + transportation)">
+                  Planted Care, Trimming &amp; Replanting (from ₹2,999 + transportation)
                 </option>
-                <option value="Marine Fish Care (from ₹2,499)">
-                  Marine Fish Care (from ₹2,499)
+                <option value="Marine Fish Care (from ₹2,499 + transportation)">
+                  Marine Fish Care (from ₹2,499 + transportation)
                 </option>
-                <option value="Aquarium Relocation (from ₹1,999)">
-                  Aquarium Relocation (from ₹1,999)
+                <option value="Aquarium Relocation (from ₹1,999 + transportation)">
+                  Aquarium Relocation (from ₹1,999 + transportation)
                 </option>
                 <option value="Monthly AMC Plan Consultation">
                   Monthly AMC Plan Consultation
