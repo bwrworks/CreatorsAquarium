@@ -55,6 +55,81 @@ export const BENGALURU_AREAS: BengaluruArea[] = [
       "We check pH, TDS, KH, and nitrate during every Hennur visit and condition new water to match your tank before refilling.",
   },
   {
+    slug: "kalyan-nagar",
+    name: "Kalyan Nagar",
+    nearbyAreas: ["Kammanahalli", "HRBR Layout", "Banaswadi", "Horamavu"],
+    headline: "Aquarium Setup & Maintenance in Kalyan Nagar, Bengaluru",
+    summary:
+      "Minutes from our Kammanahalli base — custom aquarium builds, planted aquascape care, and scheduled tank cleaning across Kalyan Nagar and HRBR Layout homes, cafes, and clinics.",
+    commonTankNeeds: [
+      "Custom freshwater, planted, and marine setups from 1 ft to 6 ft",
+      "Scheduled cleaning and monthly AMC plans with WhatsApp water reports",
+      "Priority technician slots — Kalyan Nagar is in our home neighbourhood",
+    ],
+    waterNote:
+      "Kalyan Nagar supply mixes Cauvery and borewell water; we test TDS, KH, and pH on every visit before conditioning replacement water.",
+  },
+  {
+    slug: "thanisandra",
+    name: "Thanisandra",
+    nearbyAreas: ["Nagavara", "Hebbal", "Manyata Tech Park", "Kothanur"],
+    headline: "Aquarium Setup & Maintenance in Thanisandra, Bengaluru",
+    summary:
+      "Turnkey custom aquariums and routine tank servicing for Thanisandra and Manyata Tech Park area apartments, gated communities, and offices.",
+    commonTankNeeds: [
+      "Statement living-room and office lobby displays (3 ft – 6 ft)",
+      "Monthly AMC plans for busy professionals — cleaning, testing, reports",
+      "Safe tank relocation when shifting within North Bengaluru",
+    ],
+    waterNote:
+      "Thanisandra borewell water often runs hard; we measure TDS and KH on site and advise RO blending for sensitive planted and marine systems.",
+  },
+  {
+    slug: "yelahanka",
+    name: "Yelahanka",
+    nearbyAreas: ["Jakkur", "Sahakara Nagar", "Bagalur", "Hebbal"],
+    headline: "Aquarium Service & Custom Builds in Yelahanka, Bengaluru",
+    summary:
+      "Custom aquarium design, installation, and scheduled maintenance across Yelahanka, Jakkur, and Sahakara Nagar homes and gated communities.",
+    commonTankNeeds: [
+      "Planted nature aquascapes with CO₂ tuning and trimming",
+      "Canister filtration and quiet sump setups for bedrooms and studies",
+      "Bi-weekly cleaning with digital water-parameter logs",
+    ],
+    waterNote:
+      "We check pH, TDS, KH, and nitrate during every Yelahanka visit and condition new water to match your tank before refilling.",
+  },
+  {
+    slug: "kr-puram",
+    name: "KR Puram",
+    nearbyAreas: ["Ramamurthy Nagar", "Mahadevapura", "TC Palya", "Horamavu"],
+    headline: "Aquarium Setup & Maintenance in KR Puram, Bengaluru",
+    summary:
+      "Custom aquarium installations, algae deep cleaning, and monthly maintenance plans for KR Puram and Ramamurthy Nagar residences and offices.",
+    commonTankNeeds: [
+      "Deep-cleaning overhauls for algae-heavy freshwater community tanks",
+      "Custom cabinetry and moisture-sealed stands for 3 ft – 5 ft living room builds",
+      "Monthly AMC maintenance plans (1, 2, or 4 visits/month)",
+    ],
+    waterNote:
+      "KR Puram properties frequently rely on borewell water; we test TDS and KH before water replacement and condition new water to protect fish and plants.",
+  },
+  {
+    slug: "marathahalli",
+    name: "Marathahalli",
+    nearbyAreas: ["Whitefield", "Mahadevapura", "HAL", "Bellandur"],
+    headline: "Aquarium Service & Custom Builds in Marathahalli, Bengaluru",
+    summary:
+      "Routine tank cleaning, monthly AMC visits, and turnkey custom setups for Marathahalli apartments, gated communities, and corporate offices.",
+    commonTankNeeds: [
+      "Low-iron rimless planted tanks (2 ft – 4 ft) for apartments and living rooms",
+      "Hard-water scale & high-TDS management common in East Bengaluru borewell supply",
+      "Safe intra-Bengaluru tank relocation when shifting apartments",
+    ],
+    waterNote:
+      "Many Marathahalli apartments run on high-TDS borewell water; we check TDS and KH before water replacement and advise RO blending when keeping sensitive planted species.",
+  },
+  {
     slug: "indiranagar",
     name: "Indiranagar",
     nearbyAreas: ["HAL 2nd Stage", "Domlur", "Ulsoor", "CV Raman Nagar"],

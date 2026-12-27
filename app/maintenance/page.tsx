@@ -16,16 +16,16 @@ import { OpenQuoteModalButton } from "@/components/ui/OpenQuoteModalButton";
 import { generateBreadcrumbSchema, BASE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Aquarium Maintenance, AMC Plans & Relocation",
+  title: "Aquarium Maintenance & Cleaning in Kammanahalli, North Bengaluru",
   description:
-    "Aquarium cleaning (from ₹799), planted care, marine fish upkeep, monthly AMC plans (from ₹1,499/mo), and safe tank relocation in Bengaluru.",
+    "Aquarium cleaning (from ₹799), planted care, marine fish upkeep, monthly AMC plans (from ₹1,499/mo), and safe tank relocation across North & East Bengaluru, within 15 km of Kammanahalli.",
   alternates: {
     canonical: `${BASE_URL}/maintenance`,
   },
   openGraph: {
-    title: "Aquarium Maintenance, Monthly Plans & Relocation Bengaluru | Creators Aquarium",
+    title: "Aquarium Maintenance & Cleaning in Kammanahalli, North Bengaluru | Creators Aquarium",
     description:
-      "Routine cleaning from ₹799, monthly AMC plans from ₹1,499, and safe aquarium relocation across Bengaluru.",
+      "Routine cleaning from ₹799, monthly AMC plans from ₹1,499, and safe aquarium relocation across North & East Bengaluru, within 15 km of Kammanahalli.",
     url: `${BASE_URL}/maintenance`,
     images: [`${BASE_URL}/images/scapes/moss-mountain-planted-aquascape.jpg`],
   },

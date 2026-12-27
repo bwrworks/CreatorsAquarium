@@ -23,7 +23,7 @@ import { OpenQuoteModalButton } from "@/components/ui/OpenQuoteModalButton";
 import { BASE_URL, generateFAQSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Custom Aquarium Design, Turnkey Setup & Maintenance Bengaluru",
+  title: "Custom Aquarium Design, Setup & Maintenance in Kammanahalli, North Bengaluru",
   description:
     "Creators Aquarium designs, builds, and installs custom freshwater, planted, and marine fish aquariums from 1 ft to 6 ft, with scheduled water changes and digital testing reports across North & East Bengaluru, within 15 km of Kammanahalli.",
   alternates: {
